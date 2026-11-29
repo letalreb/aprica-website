@@ -46,7 +46,7 @@ export default function HomePage() {
           Uno chalet di larice ai piedi del bosco
         </h1>
         <p className="mt-5 max-w-xl text-lg text-crema/85 leading-relaxed">
-          Quattro appartamenti indipendenti ad Aprica, a 800 metri dagli impianti.
+          Quattro appartamenti, ognuno con la sua porta, il suo box e il suo pezzo di terrazzo. Le piste sono a dieci minuti a piedi.
         </p>
         <div className="mt-8 flex flex-col sm:flex-row gap-3">
           <a href="#appartamenti" className="inline-flex justify-center bg-oro text-notte px-8 py-4 font-semibold hover:bg-oro-chiaro">
@@ -84,10 +84,10 @@ export default function HomePage() {
         position="center 60%"
       >
         <h2 className="font-serif text-crema text-[2.75rem] md:text-7xl font-medium leading-[0.98] max-w-3xl text-balance">
-          Il caffè del mattino guardando la valle
+          Colazione fuori, quando il tempo lo permette
         </h2>
         <p className="mt-4 max-w-xl text-lg text-crema/85">
-          Ogni appartamento ha il suo terrazzo o spazio esterno, con il bosco alle spalle.
+          Ogni appartamento ha il suo terrazzo o spazio esterno. Dietro c’è il bosco, davanti la valle.
         </p>
         <div className={kicker}>
           <span>{totalBeds} posti letto</span>
@@ -120,7 +120,7 @@ export default function HomePage() {
         >
           <h2 className="font-serif text-crema text-[2.75rem] md:text-7xl font-medium leading-[0.98]">Gli appartamenti</h2>
           <p className="mt-4 max-w-xl text-lg text-crema/85">
-            Due bilocali da 4 posti e due appartamenti da 6, ognuno con il suo ingresso e il suo box.
+            Due bilocali da quattro posti e due trilocali da sei. Scegliete in base a quanti siete: le dotazioni sono le stesse.
           </p>
         </FullPhoto>
       </div>
@@ -163,7 +163,7 @@ export default function HomePage() {
           A dieci minuti a piedi dalle piste
         </h2>
         <p className="mt-4 max-w-xl text-lg text-crema/85">
-          In una via tranquilla ai piedi del bosco, a due passi dal centro di Aprica.
+          Si esce di casa con gli sci in spalla e si arriva alla funivia. Il centro è a 200 metri, il bar proprio sotto casa.
         </p>
       </FullPhoto>
       <section aria-labelledby="location-heading" className="container mx-auto px-6 md:px-12 pb-16 md:pb-24">
@@ -184,9 +184,9 @@ export default function HomePage() {
       <section className="bg-notte-profonda border-t border-oro/30">
         <div className="container mx-auto px-6 md:px-12 py-16 md:py-24 grid md:grid-cols-2 gap-8 items-end">
           <div>
-            <h2 className="font-serif text-[2.6rem] md:text-6xl font-medium leading-[1.02]">Scrivici per le date</h2>
+            <h2 className="font-serif text-[2.6rem] md:text-6xl font-medium leading-[1.02]">Scriveteci per le date</h2>
             <p className="mt-4 text-lg text-crema/80 max-w-[48ch]">
-              Dicci quando vorresti venire e in quanti siete: ti rispondiamo con disponibilità e prezzo.
+              Diteci le date e in quanti siete. Vi risponde una persona, non un sistema di prenotazione.
             </p>
           </div>
           <div className="flex flex-col sm:flex-row gap-3 md:justify-end">

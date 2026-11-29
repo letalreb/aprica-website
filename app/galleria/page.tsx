@@ -4,7 +4,7 @@ import ImageGallery from '@/components/ImageGallery';
 
 export const metadata: Metadata = {
   title: 'Galleria Foto - Appartamenti Indipendenti Aprica',
-  description: 'Scopri le foto dei nostri appartamenti indipendenti ad Aprica. Interni moderni, viste panoramiche sulle montagne e servizi di qualità.',
+  description: 'Scopri le foto dei nostri appartamenti indipendenti ad Aprica. La casa, gli appartamenti e la vista, in tutte le stagioni.',
   alternates: {
     canonical: '/galleria/',
   },
@@ -231,8 +231,7 @@ export default function GalleriaPage() {
             Galleria Fotografica
           </h1>
           <p className="text-xl text-gray-100 max-w-3xl mx-auto drop-shadow-md">
-            Scopri i nostri appartamenti attraverso le immagini. Interni accoglienti, 
-            vista sulle montagne e dotazioni moderne per una vacanza indimenticabile.
+            La casa, gli appartamenti e quello che si vede dalle finestre, in tutte le stagioni.
           </p>
         </div>
       </section>
@@ -248,14 +247,14 @@ export default function GalleriaPage() {
             <div className="relative glass border-2 border-white/20 rounded-3xl p-12 shadow-2xl">
               <div className="inline-block mb-4">
                 <span className="inline-flex items-center px-4 py-2 rounded-full bg-mountain-sunset/20 text-mountain-sunset text-sm font-bold backdrop-blur-sm">
-                  ✨ Prenota Ora
+                  Contatti
                 </span>
               </div>
               <h2 className="text-4xl font-bold mb-4 bg-gradient-to-r from-mountain-pine to-mountain-sunset bg-clip-text text-transparent">
-                Ti piace quello che vedi?
+                Vi piace?
               </h2>
               <p className="text-xl mb-8 text-gray-700">
-                Prenota ora il tuo appartamento ad Aprica
+                Guardate gli appartamenti uno per uno e scegliete quello giusto per voi.
               </p>
               <a
                 href="/appartamenti"

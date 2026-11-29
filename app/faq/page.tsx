@@ -94,7 +94,7 @@ export default function FAQPage() {
             Domande Frequenti
           </h1>
           <p className="text-xl text-gray-100 max-w-3xl mx-auto drop-shadow-md">
-            Risposte alle domande più comuni sulle nostre case vacanze ad Aprica
+            Le domande che ci fanno più spesso prima di prenotare
           </p>
         </div>
       </section>
@@ -128,7 +128,7 @@ export default function FAQPage() {
               </span>
             </div>
             <h2 className="text-3xl font-bold mb-4 bg-gradient-to-r from-mountain-pine to-mountain-wood bg-clip-text text-transparent">Altre Domande?</h2>
-            <p className="mb-8 text-gray-700">Non esitare a contattarci per qualsiasi informazione.</p>
+            <p className="mb-8 text-gray-700">Scriveteci, vi rispondiamo noi.</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
                 href="mailto:info@apricamountainlodge.it"

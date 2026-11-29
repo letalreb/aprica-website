@@ -279,8 +279,8 @@ export default function AppartamentoPage({ params }: { params: { slug: string } 
         <section className="bg-gradient-to-br from-mountain-pine to-mountain-wood text-white p-8 rounded-lg text-center shadow-lg">
           <h2 className="text-2xl md:text-3xl font-bold mb-4">Prenota {apartment.nome}</h2>
           <p className="mb-6 text-gray-100">
-            Contattaci per verificare la disponibilità e ricevere un preventivo
-            personalizzato.
+            Diteci le date e in quanti siete: vi rispondiamo con disponibilità e
+            prezzo.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a

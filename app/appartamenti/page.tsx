@@ -55,7 +55,7 @@ export default function AppartamentiPage() {
         <div className="container mx-auto px-4 text-center relative z-10">
           <div className="inline-block mb-4">
             <span className="inline-flex items-center px-4 py-2 rounded-full bg-notte/60 border border-oro/50 text-oro text-sm font-semibold">
-              🏔️ {appartamenti.length} Soluzioni Esclusive
+              {appartamenti.length} appartamenti, {totalBeds} posti letto
             </span>
           </div>
           <h1 className="text-5xl md:text-6xl font-bold mb-6 drop-shadow-lg">I Nostri Appartamenti</h1>
@@ -91,15 +91,15 @@ export default function AppartamentiPage() {
           <div className="text-center mb-16">
             <div className="inline-block mb-4">
               <span className="inline-flex items-center px-4 py-2 rounded-full bg-mountain-sunset/10 text-mountain-sunset text-sm font-semibold">
-                ✨ Tutti i Comfort
+                In tutti e quattro
               </span>
             </div>
             <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-mountain-pine to-mountain-wood bg-clip-text text-transparent">
-              Servizi Comuni a Tutti gli Appartamenti
+              Cosa trovate in ogni appartamento
             </h2>
             <p className="text-center text-gray-600 mb-12 max-w-3xl mx-auto text-lg">
-              Tutti gli appartamenti sono finemente ristrutturati e arredati, corredati da lavastoviglie,
-              lavatrice, frigorifero, posto auto e box garage, terrazzo
+              Le dotazioni sono le stesse ovunque, cambia solo lo spazio: scegliete in base a quanti siete,
+              non a cosa vi serve.
             </p>
           </div>
           <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
@@ -107,56 +107,56 @@ export default function AppartamentiPage() {
               <div className="flex justify-center mb-4"><IconWasher className="w-12 h-12 text-mountain-pine" size={48} /></div>
               <h3 className="font-bold text-xl mb-2 text-mountain-pine">Lavatrice e Lavastoviglie</h3>
               <p className="text-gray-700">
-                Elettrodomestici moderni per il massimo comfort durante il soggiorno
+                Per lavare i piatti e i vestiti senza pensarci
               </p>
             </div>
             <div className="bg-white p-6 rounded-xl shadow-lg text-center hover:shadow-2xl transition-shadow">
               <div className="flex justify-center mb-4"><IconWifi className="w-12 h-12 text-mountain-pine" size={48} /></div>
               <h3 className="font-bold text-xl mb-2 text-mountain-pine">Wi-Fi Veloce</h3>
               <p className="text-gray-700">
-                Connessione internet ad alta velocità in tutti gli appartamenti
+                Abbastanza veloce per lavorare o per guardare un film
               </p>
             </div>
             <div className="bg-white p-6 rounded-xl shadow-lg text-center hover:shadow-2xl transition-shadow">
               <div className="flex justify-center mb-4"><IconTv className="w-12 h-12 text-mountain-pine" size={48} /></div>
               <h3 className="font-bold text-xl mb-2 text-mountain-pine">Netflix e TV</h3>
               <p className="text-gray-700">
-                Smart TV con Netflix per il vostro intrattenimento
+                Per le sere in cui fuori nevica
               </p>
             </div>
             <div className="bg-white p-6 rounded-xl shadow-lg text-center hover:shadow-2xl transition-shadow">
               <div className="flex justify-center mb-4"><IconShower className="w-12 h-12 text-mountain-pine" size={48} /></div>
               <h3 className="font-bold text-xl mb-2 text-mountain-pine">Bagno Elegante</h3>
               <p className="text-gray-700">
-                Bagni moderni con doccia, curati nei minimi dettagli
+                Bagni nuovi, con doccia
               </p>
             </div>
             <div className="bg-white p-6 rounded-xl shadow-lg text-center hover:shadow-2xl transition-shadow">
               <div className="flex justify-center mb-4"><IconGarage className="w-12 h-12 text-mountain-pine" size={48} /></div>
               <h3 className="font-bold text-xl mb-2 text-mountain-pine">Garage Privato</h3>
               <p className="text-gray-700">
-                Box auto coperto per ogni appartamento
+                Un box chiuso per ogni appartamento: l’auto resta all’asciutto
               </p>
             </div>
             <div className="bg-white p-6 rounded-xl shadow-lg text-center hover:shadow-2xl transition-shadow">
               <div className="text-5xl mb-4">🍳</div>
               <h3 className="font-bold text-xl mb-2 text-mountain-pine">Cucina Completa</h3>
               <p className="text-gray-700">
-                Piano cottura a induzione e tutti gli utensili necessari
+                Piano a induzione, pentole e stoviglie
               </p>
             </div>
             <div className="bg-white p-6 rounded-xl shadow-lg text-center hover:shadow-2xl transition-shadow">
               <div className="text-5xl mb-4">🧊</div>
               <h3 className="font-bold text-xl mb-2 text-mountain-pine">Frigorifero</h3>
               <p className="text-gray-700">
-                Frigorifero capiente in ogni appartamento
+                Abbastanza grande per la spesa di una settimana
               </p>
             </div>
             <div className="bg-white p-6 rounded-xl shadow-lg text-center hover:shadow-2xl transition-shadow">
               <div className="text-5xl mb-4">🌄</div>
               <h3 className="font-bold text-xl mb-2 text-mountain-pine">Terrazzo</h3>
               <p className="text-gray-700">
-                Terrazzo o balcone con vista panoramica sulle montagne
+                Terrazzo o balcone, con la montagna davanti
               </p>
             </div>
           </div>
@@ -168,13 +168,13 @@ export default function AppartamentiPage() {
               <div className="relative glass border-2 border-white/30 p-10 rounded-2xl shadow-xl">
                 <div className="inline-block mb-3">
                   <span className="inline-flex items-center px-4 py-2 rounded-full bg-mountain-sunset/20 text-mountain-sunset text-sm font-bold">
-                    ✨ Nuova Costruzione
+                    Appena finiti
                   </span>
                 </div>
                 <p className="text-lg leading-relaxed text-gray-800">
                   <strong className="text-2xl block mb-3 text-mountain-pine">Appena ultimata!</strong>
-                  Ambienti nuovi, curati nei dettagli e progettati per farvi sentire subito a casa.
-                  Il perfetto equilibrio tra comfort moderno e fascino alpino.
+                  I lavori sono finiti da poco: tutto è nuovo, dai pavimenti alle cucine.
+                  In alcuni appartamenti è rimasto a vista un muro in pietra.
                 </p>
               </div>
             </div>
@@ -189,12 +189,12 @@ export default function AppartamentiPage() {
           <div className="relative glass border-2 border-white/20 rounded-3xl p-12 shadow-2xl text-center">
             <div className="inline-block mb-4">
               <span className="inline-flex items-center px-4 py-2 rounded-full bg-mountain-sunset/20 text-mountain-sunset text-sm font-bold backdrop-blur-sm">
-                🏔️ Disponibilità Limitata
+                Contatti
               </span>
             </div>
-            <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-mountain-pine via-mountain-wood to-mountain-sunset bg-clip-text text-transparent">Hai trovato l'appartamento perfetto?</h2>
+            <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-mountain-pine via-mountain-wood to-mountain-sunset bg-clip-text text-transparent">Avete scelto?</h2>
             <p className="text-xl mb-8 text-gray-700">
-              Contattaci per verificare la disponibilità e ricevere un preventivo personalizzato
+              Diteci le date e in quanti siete: vi rispondiamo con disponibilità e prezzo.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
