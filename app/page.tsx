@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import appartamentiData from '@/data/appartamenti.json';
 import locales from '@/locales/it.json';
 import FullPhoto from '@/components/FullPhoto';
+import HomeSlideshow from '@/components/HomeSlideshow';
 
 export const metadata: Metadata = {
   title: 'Appartamenti Indipendenti ad Aprica',
@@ -72,6 +73,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Slideshow */}
+      <HomeSlideshow />
 
       {/* 3. Terrazza */}
       <FullPhoto
