@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Logo from '@/components/Logo';
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -60,7 +59,7 @@ export default function Header() {
       >
         <div className="flex justify-between items-center">
           <a href="/" aria-label="Torna alla home" className="hover:opacity-80 transition-opacity">
-            <Logo className="h-12 md:h-14 w-auto brightness-0 invert opacity-95" />
+            <img src="/images/brand/insegna-hollywood-header.webp" alt="Hollywood, case vacanza ad Aprica" width={420} height={177} className="h-12 md:h-16 w-auto drop-shadow-[0_4px_10px_rgba(0,0,0,0.5)]" />
           </a>
 
           {/* Desktop Menu */}
