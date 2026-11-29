@@ -1,6 +1,6 @@
 import type { Config } from 'tailwindcss'
 
-// Palette presa dalla facciata della casa: zoccolo in intonaco, larice, davanzali in pietra, tetto in ardesia.
+// Stile "Baita di sera": ardesia calda, crema, oro e larice.
 const config: Config = {
   content: [
     './pages/**/*.{js,ts,jsx,tsx,mdx}',
@@ -10,29 +10,29 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        intonaco: '#EFEEEA',
-        larice: { DEFAULT: '#A85A24', chiaro: '#C77A3A', scuro: '#7A3F17' },
-        oro: '#D9A23B',
-        abete: { DEFAULT: '#22382C', chiaro: '#355543' },
-        pietra: '#8A877F',
-        ardesia: '#2A2826',
-        // alias storici: le pagine esistenti ereditano la nuova palette
+        notte: { DEFAULT: '#211D19', profonda: '#18150F' },
+        legno: '#2C2621',
+        crema: '#EDE6DA',
+        cenere: '#A99F91',
+        oro: { DEFAULT: '#D4A04A', chiaro: '#E3B867' },
+        larice: '#B8692E',
+        // alias storici: le pagine interne ereditano la palette scura
         mountain: {
-          pine: '#22382C',
-          wood: '#A85A24',
-          stone: '#6E6B64',
-          sunset: '#A85A24',
-          snow: '#EFEEEA',
-          fog: '#E2DFD8',
+          pine: '#2C2621',
+          wood: '#3A3029',
+          stone: '#A99F91',
+          sunset: '#D4A04A',
+          snow: '#211D19',
+          fog: '#3A3029',
         },
       },
       fontFamily: {
-        serif: ['Alegreya', 'Georgia', 'serif'],
-        sans: ['"Alegreya Sans"', 'system-ui', 'sans-serif'],
+        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+        sans: ['"Libre Franklin"', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
-        elegant: '0 12px 32px -12px rgba(42, 40, 38, 0.35)',
-        'elegant-lg': '0 24px 48px -16px rgba(42, 40, 38, 0.4)',
+        elegant: '0 18px 40px -18px rgba(0,0,0,0.7)',
+        'elegant-lg': '0 28px 60px -20px rgba(0,0,0,0.75)',
       },
     },
   },

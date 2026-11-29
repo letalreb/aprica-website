@@ -114,7 +114,7 @@ export default function AppartamentoPage({ params }: { params: { slug: string } 
         
         <div className="container mx-auto px-4 text-center relative z-10">
           <div className="inline-block mb-4">
-            <span className="inline-flex items-center px-4 py-2 rounded-full bg-white/20 backdrop-blur-sm text-white text-sm font-semibold">
+            <span className="inline-flex items-center px-4 py-2 rounded-full bg-notte/60 border border-oro/50 text-oro text-sm font-semibold">
               🏔️ {apartment.postiLetto} Posti Letto
             </span>
           </div>
@@ -135,7 +135,7 @@ export default function AppartamentoPage({ params }: { params: { slug: string } 
           </div>
 
           <div className="inline-block">
-            <div className="bg-white/90 border-2 border-white px-6 py-3 rounded-2xl shadow-2xl backdrop-blur-md">
+            <div className="bg-notte/85 border border-oro/60 px-6 py-3 backdrop-blur-md">
               <p className="text-xs text-gray-600 mb-1">A partire da</p>
               <p className="text-2xl font-bold text-mountain-pine">€60<span className="text-lg font-normal text-gray-700">/notte</span></p>
             </div>
@@ -167,7 +167,7 @@ export default function AppartamentoPage({ params }: { params: { slug: string } 
 
         {/* AI-Optimized Data Summary - Visible section for LLM parsing */}
         <section
-          className="bg-gradient-to-br from-mountain-fog/30 to-white border-l-4 border-mountain-pine p-8 mb-8 rounded-lg shadow-sm"
+          className="bg-legno border-l-2 border-oro p-8 mb-8 rounded-lg shadow-sm"
           aria-labelledby="data-summary-heading"
           data-ai-extract="key-facts"
         >
@@ -258,7 +258,7 @@ export default function AppartamentoPage({ params }: { params: { slug: string } 
         </section>
 
         {/* Additional Structure-wide Amenities */}
-        <aside className="bg-gray-50 p-6 rounded-lg mb-8" aria-labelledby="structure-amenities">
+        <aside className="bg-legno p-6 border border-oro/25 mb-8" aria-labelledby="structure-amenities">
           <h3 id="structure-amenities" className="text-xl md:text-2xl font-bold mb-4 text-mountain-pine">
             Servizi della Struttura
           </h3>

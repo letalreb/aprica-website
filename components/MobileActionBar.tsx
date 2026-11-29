@@ -1,14 +1,14 @@
 export default function MobileActionBar() {
   return (
     <div
-      className="md:hidden fixed bottom-0 left-0 right-0 z-40 pb-safe bg-white/95 backdrop-blur-md border-t border-gray-200 shadow-[0_-4px_20px_rgba(0,0,0,0.08)]"
+      className="md:hidden fixed bottom-0 left-0 right-0 z-40 pb-safe bg-notte/95 backdrop-blur-md border-t border-oro/30"
       role="region"
       aria-label="Contatti rapidi"
     >
-      <div className="grid grid-cols-3 divide-x divide-gray-200">
+      <div className="grid grid-cols-3 divide-x divide-oro/20">
         <a
           href="tel:+390342123456"
-          className="flex flex-col items-center justify-center gap-1 py-3 text-mountain-pine active:bg-gray-100"
+          className="flex flex-col items-center justify-center gap-1 py-3 text-crema active:bg-legno"
           aria-label="Chiama Aprica Mountain Lodge"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -25,7 +25,7 @@ export default function MobileActionBar() {
           href="https://wa.me/393331234567"
           target="_blank"
           rel="noopener noreferrer"
-          className="flex flex-col items-center justify-center gap-1 py-3 text-green-600 active:bg-gray-100"
+          className="flex flex-col items-center justify-center gap-1 py-3 text-oro active:bg-legno"
           aria-label="Scrivi su WhatsApp"
         >
           <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -35,7 +35,7 @@ export default function MobileActionBar() {
         </a>
         <a
           href="mailto:info@apricamountainlodge.it"
-          className="flex flex-col items-center justify-center gap-1 py-3 text-mountain-wood active:bg-gray-100"
+          className="flex flex-col items-center justify-center gap-1 py-3 text-crema active:bg-legno"
           aria-label="Invia una email"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

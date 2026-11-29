@@ -49,18 +49,18 @@ export default function Header() {
         isHidden ? '-translate-y-full' : 'translate-y-0'
       } ${
         isScrolled
-          ? 'bg-mountain-pine/95 backdrop-blur-md shadow-lg'
-          : 'bg-gradient-to-b from-ardesia/50 to-transparent'
+          ? 'bg-notte/95 backdrop-blur-md border-b border-oro/25'
+          : 'bg-transparent'
       }`}
     >
       <nav
         role="navigation"
         aria-label="Navigazione principale"
-        className="container mx-auto px-6 py-4"
+        className="container mx-auto px-8 md:px-12 py-5"
       >
         <div className="flex justify-between items-center">
           <a href="/" aria-label="Torna alla home" className="hover:opacity-80 transition-opacity">
-            <Logo className="h-16 w-auto brightness-0 invert" />
+            <Logo className="h-12 md:h-14 w-auto brightness-0 invert opacity-95" />
           </a>
 
           {/* Desktop Menu */}
@@ -69,7 +69,7 @@ export default function Header() {
               <a
                 href="/"
                 role="menuitem"
-                className="text-white hover:text-oro transition-colors text-base font-medium"
+                className="text-crema hover:text-oro transition-colors text-sm font-medium"
               >
                 Home
               </a>
@@ -78,7 +78,7 @@ export default function Header() {
               <a
                 href="/appartamenti"
                 role="menuitem"
-                className="text-white hover:text-oro transition-colors text-base font-medium"
+                className="text-crema hover:text-oro transition-colors text-sm font-medium"
               >
                 Appartamenti
               </a>
@@ -87,7 +87,7 @@ export default function Header() {
               <a
                 href="/galleria"
                 role="menuitem"
-                className="text-white hover:text-oro transition-colors text-base font-medium"
+                className="text-crema hover:text-oro transition-colors text-sm font-medium"
               >
                 Galleria
               </a>
@@ -96,7 +96,7 @@ export default function Header() {
               <a
                 href="/faq"
                 role="menuitem"
-                className="text-white hover:text-oro transition-colors text-base font-medium"
+                className="text-crema hover:text-oro transition-colors text-sm font-medium"
               >
                 FAQ
               </a>
@@ -105,7 +105,7 @@ export default function Header() {
               <a
                 href="mailto:info@apricamountainlodge.it"
                 role="menuitem"
-                className="bg-oro text-ardesia px-5 py-2.5 rounded-md hover:bg-[#E6B45A] text-base font-bold"
+                className="border border-oro text-oro px-5 py-2 hover:bg-oro hover:text-notte text-sm font-semibold"
               >
                 Contatti
               </a>
@@ -143,13 +143,13 @@ export default function Header() {
             mobileMenuOpen ? 'max-h-96 opacity-100 mt-4' : 'max-h-0 opacity-0'
           }`}
         >
-          <ul className="flex flex-col gap-4 py-4 bg-abete/95 backdrop-blur-md rounded-md px-4" role="menu">
+          <ul className="flex flex-col gap-4 py-4 bg-notte/95 backdrop-blur-md border border-oro/30 px-4" role="menu">
             <li role="none">
               <a
                 href="/"
                 role="menuitem"
                 onClick={closeMobileMenu}
-                className="block text-white hover:text-white/80 transition-colors text-base font-medium py-2"
+                className="block text-crema hover:text-oro transition-colors text-base font-medium py-2"
               >
                 Home
               </a>
@@ -159,7 +159,7 @@ export default function Header() {
                 href="/appartamenti"
                 role="menuitem"
                 onClick={closeMobileMenu}
-                className="block text-white hover:text-white/80 transition-colors text-base font-medium py-2"
+                className="block text-crema hover:text-oro transition-colors text-base font-medium py-2"
               >
                 Appartamenti
               </a>
@@ -169,7 +169,7 @@ export default function Header() {
                 href="/galleria"
                 role="menuitem"
                 onClick={closeMobileMenu}
-                className="block text-white hover:text-white/80 transition-colors text-base font-medium py-2"
+                className="block text-crema hover:text-oro transition-colors text-base font-medium py-2"
               >
                 Galleria
               </a>
@@ -179,7 +179,7 @@ export default function Header() {
                 href="/faq"
                 role="menuitem"
                 onClick={closeMobileMenu}
-                className="block text-white hover:text-white/80 transition-colors text-base font-medium py-2"
+                className="block text-crema hover:text-oro transition-colors text-base font-medium py-2"
               >
                 FAQ
               </a>
@@ -189,7 +189,7 @@ export default function Header() {
                 href="mailto:info@apricamountainlodge.it"
                 role="menuitem"
                 onClick={closeMobileMenu}
-                className="block bg-oro text-ardesia px-5 py-3 rounded-md text-base font-bold text-center"
+                className="block bg-oro text-notte px-5 py-3 text-base font-semibold text-center"
               >
                 Contatti
               </a>

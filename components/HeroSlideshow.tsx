@@ -31,7 +31,8 @@ export default function HeroSlideshow() {
   }, [auto]);
 
   return (
-    <section className="relative h-[92svh] min-h-[560px] w-full overflow-hidden bg-ardesia" aria-label="Foto della casa">
+    <section className="relative h-[92svh] min-h-[580px] w-full overflow-hidden bg-notte p-3 md:p-4" aria-label="Foto della casa">
+      <div className="relative h-full w-full overflow-hidden">
       {slides.map((s, i) => (
         <img
           key={s.src}
@@ -47,27 +48,28 @@ export default function HeroSlideshow() {
         />
       ))}
 
-      <div className="absolute inset-0 bg-gradient-to-t from-ardesia/90 via-ardesia/30 to-ardesia/40" aria-hidden="true" />
-      <div className="absolute inset-0 bg-gradient-to-r from-ardesia/60 via-ardesia/10 to-transparent" aria-hidden="true" />
+      <div className="absolute inset-0 bg-gradient-to-t from-notte/95 via-notte/35 to-notte/45" aria-hidden="true" />
+      <div className="absolute inset-0 bg-gradient-to-r from-notte/60 via-transparent to-transparent" aria-hidden="true" />
+      <div className="absolute inset-3 md:inset-4 border border-oro/55 pointer-events-none" aria-hidden="true" />
 
       <div className="absolute inset-x-0 bottom-0">
-        <div className="container mx-auto px-6 pb-16 md:pb-20">
-          <h1 className="font-serif text-white text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold leading-[0.95] max-w-4xl text-balance [text-shadow:0_2px_24px_rgba(0,0,0,0.35)]">
-            Quattro appartamenti in uno chalet di larice, ad Aprica
+        <div className="container mx-auto px-8 md:px-12 pb-14 md:pb-20">
+          <h1 className="font-serif text-crema text-5xl sm:text-6xl md:text-7xl lg:text-[6.5rem] font-medium leading-[0.95] tracking-[-0.01em] max-w-4xl text-balance">
+            Uno chalet di larice ai piedi del bosco
           </h1>
-          <p className="mt-6 max-w-xl text-lg md:text-xl text-white/90 leading-relaxed">
-            Ingresso indipendente, box auto e terrazzo. Gli impianti sono a 800 metri, il centro a 200.
+          <p className="mt-6 max-w-xl text-lg text-crema/85 leading-relaxed">
+            Quattro appartamenti indipendenti ad Aprica, a 800 metri dagli impianti. Ognuno con il suo ingresso, il suo box e il suo terrazzo.
           </p>
           <div className="mt-10 flex flex-col sm:flex-row gap-3">
             <a
               href="/appartamenti"
-              className="inline-flex justify-center items-center bg-oro text-ardesia px-8 py-4 rounded-md font-bold text-lg hover:bg-[#E6B45A]"
+              className="inline-flex justify-center items-center bg-oro text-notte px-8 py-4 font-semibold hover:bg-oro-chiaro"
             >
               Vedi gli appartamenti
             </a>
             <a
               href="mailto:info@apricamountainlodge.it"
-              className="inline-flex justify-center items-center border-2 border-white/80 text-white px-8 py-4 rounded-md font-bold text-lg hover:bg-white/10"
+              className="inline-flex justify-center items-center border border-crema/50 text-crema px-8 py-4 font-semibold hover:border-oro hover:text-oro"
             >
               Chiedi le date libere
             </a>
@@ -84,20 +86,21 @@ export default function HeroSlideshow() {
                 }}
                 aria-label={`Mostra foto ${i + 1} di ${slides.length}`}
                 aria-current={i === current}
-                className={`h-1.5 rounded-full transition-all ${i === current ? 'w-10 bg-white' : 'w-5 bg-white/45 hover:bg-white/70'}`}
+                className={`h-px py-[3px] bg-clip-content transition-all ${i === current ? 'w-10 bg-oro' : 'w-5 bg-crema/40 hover:bg-crema/70'}`}
               />
             ))}
             {!reduced && (
               <button
                 type="button"
                 onClick={() => setPlaying((p) => !p)}
-                className="ml-3 text-sm text-white/80 underline underline-offset-4 hover:text-white"
+                className="ml-3 text-sm text-crema/70 underline underline-offset-4 hover:text-oro"
               >
                 {auto ? 'Ferma le foto' : 'Riprendi le foto'}
               </button>
             )}
           </div>
         </div>
+      </div>
       </div>
     </section>
   );

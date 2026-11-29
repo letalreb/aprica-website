@@ -54,7 +54,7 @@ export default function AppartamentiPage() {
         
         <div className="container mx-auto px-4 text-center relative z-10">
           <div className="inline-block mb-4">
-            <span className="inline-flex items-center px-4 py-2 rounded-full bg-white/20 backdrop-blur-sm text-white text-sm font-semibold">
+            <span className="inline-flex items-center px-4 py-2 rounded-full bg-notte/60 border border-oro/50 text-oro text-sm font-semibold">
               🏔️ {appartamenti.length} Soluzioni Esclusive
             </span>
           </div>
@@ -67,7 +67,7 @@ export default function AppartamentiPage() {
           </p>
 
           <div className="inline-block">
-            <div className="bg-white/90 border-2 border-white px-6 py-3 rounded-2xl shadow-2xl backdrop-blur-md">
+            <div className="bg-notte/85 border border-oro/60 px-6 py-3 backdrop-blur-md">
               <p className="text-xs text-gray-600 mb-1">A partire da</p>
               <p className="text-2xl font-bold text-mountain-pine">€60<span className="text-lg font-normal text-gray-700">/notte</span></p>
             </div>
@@ -93,7 +93,7 @@ export default function AppartamentiPage() {
       </section>
 
       {/* Common Features */}
-      <section className="py-20 bg-gradient-to-b from-white via-mountain-fog/30 to-white">
+      <section className="py-20 bg-notte">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
             <div className="inline-block mb-4">

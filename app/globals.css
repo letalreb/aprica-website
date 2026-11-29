@@ -1,17 +1,14 @@
-@import '@fontsource/alegreya/500.css';
-@import '@fontsource/alegreya/700.css';
-@import '@fontsource/alegreya/500-italic.css';
-@import '@fontsource/alegreya-sans/400.css';
-@import '@fontsource/alegreya-sans/500.css';
-@import '@fontsource/alegreya-sans/700.css';
-
+@import '@fontsource/cormorant-garamond/500.css';
+@import '@fontsource/cormorant-garamond/600.css';
+@import '@fontsource/libre-franklin/400.css';
+@import '@fontsource/libre-franklin/600.css';
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 
 :root {
-  --foreground-rgb: 42, 40, 38;
+  --foreground-rgb: 237, 230, 218;
 }
 
 * {
@@ -24,7 +21,7 @@ html {
 
 body {
   color: rgb(var(--foreground-rgb));
-  background: #EFEEEA;
+  background: #211D19;
   font-feature-settings: 'kern' 1;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -203,18 +200,6 @@ button:focus-visible {
 }
 
 
-/* Le assi di larice della facciata: superficie per le sezioni "in legno" */
-.assi {
-  background-color: #A85A24;
-  background-image:
-    repeating-linear-gradient(180deg, rgba(255,220,170,0.07) 0 2px, rgba(0,0,0,0) 2px 36px, rgba(58,26,6,0.35) 36px 38px),
-    linear-gradient(90deg, rgba(255,214,160,0.06), rgba(0,0,0,0.05) 35%, rgba(255,214,160,0.04) 60%, rgba(0,0,0,0.06));
-}
-
-/* Linea dove l'intonaco incontra il legno, come sulla casa */
-.attacco {
-  border-top: 6px solid #2A2826;
-}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -223,3 +208,30 @@ button:focus-visible {
     scroll-behavior: auto !important;
   }
 }
+
+/* Cornice dorata: il dettaglio ricorrente dello stile */
+.cornice { position: relative; }
+.cornice::after {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(212, 160, 74, 0.55);
+  pointer-events: none;
+}
+
+/* Pagine interne scritte per lo sfondo chiaro: adattamento al tema scuro */
+.text-gray-600, .text-gray-700, .text-gray-800, .text-gray-900 { color: #D3CABC !important; }
+.text-gray-500 { color: #A99F91 !important; }
+.text-mountain-pine { color: #EDE6DA !important; }
+.text-mountain-wood { color: #D4A04A !important; }
+.bg-white { background-color: #2C2621 !important; }
+.border-gray-100, .border-gray-200 { border-color: rgba(212, 160, 74, 0.25) !important; }
+.bg-clip-text.text-transparent { background-image: none !important; color: #EDE6DA !important; -webkit-text-fill-color: #EDE6DA; }
+h1, h2, h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; }
+.glass { background: rgba(44, 38, 33, 0.92); border-color: rgba(212, 160, 74, 0.25); }
+.bg-aprica-snow { background-color: #2C2621 !important; }
+.text-aprica-blue, .text-aprica-green { color: #D4A04A !important; }
+/* pulsanti contatto colorati delle pagine interne: uniformati allo stile */
+.from-green-500, .from-blue-500, .from-gray-800 { --tw-gradient-from: #2C2621 var(--tw-gradient-from-position) !important; --tw-gradient-to: #2C2621 var(--tw-gradient-to-position) !important; --tw-gradient-stops: #2C2621, #2C2621 !important; border: 1px solid rgba(212,160,74,.6); color: #EDE6DA !important; }
+.bg-green-500, .bg-green-600, .bg-blue-500, .bg-blue-600, .bg-gray-800, .bg-gray-900 { background-color: #2C2621 !important; border: 1px solid rgba(212,160,74,.6); color: #EDE6DA !important; }
+.hover\:bg-green-600:hover, .hover\:bg-blue-600:hover, .hover\:bg-gray-900:hover { background-color: #3A3029 !important; }
