@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter } from 'next/font/google';
 import './globals.css';
 import Header from '@/components/Header';
 import MobileActionBar from '@/components/MobileActionBar';
@@ -11,14 +10,9 @@ import { Analytics } from '@vercel/analytics/next';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://aprica-website.vercel.app';
 
-const inter = Inter({ 
-  subsets: ['latin'],
-  display: 'swap',
-  fallback: ['system-ui', 'arial'],
-});
 
 export const viewport: Viewport = {
-  themeColor: '#1A3A2E',
+  themeColor: '#22382C',
   colorScheme: 'light',
   width: 'device-width',
   initialScale: 1,
@@ -119,7 +113,7 @@ export default function RootLayout({
         <RichDataGenerator data={organizationSchema} data-testid="organization-schema" />
         <RichDataGenerator data={lodgingSchema} data-testid="lodging-schema" />
       </head>
-      <body className={inter.className}>
+      <body className="font-sans text-ardesia antialiased">
         {/* Semantic HTML5 Structure */}
         <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-0 focus:left-0 bg-mountain-pine text-white px-4 py-2 z-50">
           Vai al contenuto principale
@@ -133,24 +127,23 @@ export default function RootLayout({
 
         <MobileActionBar />
 
-        <footer role="contentinfo" className="bg-mountain-pine text-white mt-20 pb-16 md:pb-0">
+        <footer role="contentinfo" className="assi attacco text-white pb-20 md:pb-0">
           <div className="container mx-auto px-6 py-16">
             <div className="grid md:grid-cols-4 gap-12 mb-12">
-              <section aria-labelledby="footer-about">
+              <section aria-labelledby="footer-about" className="md:col-span-1">
                 <div className="text-white mb-4">
-                  <div className="text-2xl font-bold mb-1">Aprica</div>
-                  <div className="text-sm text-mountain-fog">Mountain Lodge</div>
+                  <div className="font-serif text-3xl font-bold leading-none">Aprica Mountain Lodge</div>
                 </div>
-                <p className="text-gray-200 text-sm leading-relaxed">
+                <p className="text-white/90 text-sm leading-relaxed">
                   Case vacanze nel cuore di Aprica. 4 appartamenti accoglienti per 20 posti letto totali, a 800m dagli impianti sciistici.
                 </p>
               </section>
 
               <section aria-labelledby="footer-address">
-                <h3 id="footer-address" className="font-semibold mb-4 text-base text-white">
+                <h3 id="footer-address" className="font-serif font-bold mb-4 text-xl text-white">
                   Dove Siamo
                 </h3>
-                <address className="not-italic text-gray-200 text-sm leading-relaxed">
+                <address className="not-italic text-white/90 text-sm leading-relaxed">
                   Via Roma 123<br />
                   23031 Aprica (SO)<br />
                   Lombardia, Italia
@@ -158,14 +151,14 @@ export default function RootLayout({
               </section>
 
               <section aria-labelledby="footer-contacts">
-                <h3 id="footer-contacts" className="font-semibold mb-4 text-base text-white">
+                <h3 id="footer-contacts" className="font-serif font-bold mb-4 text-xl text-white">
                   Contatti
                 </h3>
                 <ul className="space-y-3 text-sm">
                   <li>
                     <a
                       href="tel:+390342123456"
-                      className="text-gray-200 hover:text-white transition flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-white/50 rounded px-1"
+                      className="text-white/90 hover:text-white transition flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-white/50 rounded px-1"
                     >
                       +39 0342 123456
                     </a>
@@ -173,7 +166,7 @@ export default function RootLayout({
                   <li>
                     <a
                       href="mailto:info@apricamountainlodge.it"
-                      className="text-gray-200 hover:text-white transition flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-white/50 rounded px-1"
+                      className="text-white/90 hover:text-white transition flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-white/50 rounded px-1"
                     >
                       info@apricamountainlodge.it
                     </a>
@@ -181,7 +174,7 @@ export default function RootLayout({
                   <li>
                     <a
                       href="https://wa.me/393331234567"
-                      className="text-gray-200 hover:text-white transition flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-white/50 rounded px-1"
+                      className="text-white/90 hover:text-white transition flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-white/50 rounded px-1"
                       target="_blank"
                       rel="noopener noreferrer"
                     >
@@ -191,7 +184,7 @@ export default function RootLayout({
                   <li>
                     <a
                       href="https://t.me/+393331234567"
-                      className="text-gray-200 hover:text-white transition flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-white/50 rounded px-1"
+                      className="text-white/90 hover:text-white transition flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-white/50 rounded px-1"
                       target="_blank"
                       rel="noopener noreferrer"
                     >
@@ -202,22 +195,22 @@ export default function RootLayout({
               </section>
 
               <section aria-labelledby="footer-links">
-                <h3 id="footer-links" className="font-semibold mb-4 text-base text-white">
+                <h3 id="footer-links" className="font-serif font-bold mb-4 text-xl text-white">
                   Esplora
                 </h3>
                 <ul className="space-y-3 text-sm">
                   <li>
-                    <a href="/" className="text-gray-200 hover:text-white transition focus:outline-none focus:ring-2 focus:ring-white/50 rounded px-1">
+                    <a href="/" className="text-white/90 hover:text-white transition focus:outline-none focus:ring-2 focus:ring-white/50 rounded px-1">
                       Home
                     </a>
                   </li>
                   <li>
-                    <a href="/appartamenti" className="text-gray-200 hover:text-white transition focus:outline-none focus:ring-2 focus:ring-white/50 rounded px-1">
+                    <a href="/appartamenti" className="text-white/90 hover:text-white transition focus:outline-none focus:ring-2 focus:ring-white/50 rounded px-1">
                       Appartamenti
                     </a>
                   </li>
                   <li>
-                    <a href="/faq" className="text-gray-200 hover:text-white transition focus:outline-none focus:ring-2 focus:ring-white/50 rounded px-1">
+                    <a href="/faq" className="text-white/90 hover:text-white transition focus:outline-none focus:ring-2 focus:ring-white/50 rounded px-1">
                       FAQ
                     </a>
                   </li>
@@ -225,8 +218,8 @@ export default function RootLayout({
               </section>
             </div>
 
-            <div className="border-t border-white/20 pt-8 text-center">
-              <p className="text-gray-300 text-sm">
+            <div className="border-t border-black/25 pt-8 text-center">
+              <p className="text-white/75 text-sm">
                 &copy; {new Date().getFullYear()} Aprica Mountain Lodge. Tutti i diritti riservati.
               </p>
             </div>

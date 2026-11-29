@@ -32,6 +32,11 @@ export const metadata: Metadata = {
 
 // Tutte le immagini disponibili organizzate per appartamento
 const allImages = [
+  // Esterni (foto reali, novembre 2026 e estate)
+  { src: '/images/esterni/chalet-foliage-autunno.webp', alt: 'Lo chalet in larice tra i boschi autunnali - Aprica Mountain Lodge' },
+  { src: '/images/esterni/terrazza-estate-relax.webp', alt: 'Terrazza con salotto esterno e vista sulla valle - Aprica Mountain Lodge' },
+  { src: '/images/esterni/facciata-balconi-autunno.webp', alt: 'Facciata con balconi in legno - Aprica Mountain Lodge' },
+  { src: '/images/esterni/esterno-terrazza-autunno.webp', alt: 'Ingresso indipendente sulla terrazza - Aprica Mountain Lodge' },
   // Immagini intro / panoramiche
   {
     src: '/images/intro/IMG_20251220_144315.jpg',

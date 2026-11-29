@@ -50,7 +50,7 @@ export default function Header() {
       } ${
         isScrolled
           ? 'bg-mountain-pine/95 backdrop-blur-md shadow-lg'
-          : 'bg-gradient-to-b from-black/30 to-transparent backdrop-blur-sm'
+          : 'bg-gradient-to-b from-ardesia/50 to-transparent'
       }`}
     >
       <nav
@@ -69,7 +69,7 @@ export default function Header() {
               <a
                 href="/"
                 role="menuitem"
-                className="text-white hover:text-white/80 transition-colors text-sm font-medium"
+                className="text-white hover:text-oro transition-colors text-base font-medium"
               >
                 Home
               </a>
@@ -78,7 +78,7 @@ export default function Header() {
               <a
                 href="/appartamenti"
                 role="menuitem"
-                className="text-white hover:text-white/80 transition-colors text-sm font-medium"
+                className="text-white hover:text-oro transition-colors text-base font-medium"
               >
                 Appartamenti
               </a>
@@ -87,7 +87,7 @@ export default function Header() {
               <a
                 href="/galleria"
                 role="menuitem"
-                className="text-white hover:text-white/80 transition-colors text-sm font-medium"
+                className="text-white hover:text-oro transition-colors text-base font-medium"
               >
                 Galleria
               </a>
@@ -96,7 +96,7 @@ export default function Header() {
               <a
                 href="/faq"
                 role="menuitem"
-                className="text-white hover:text-white/80 transition-colors text-sm font-medium"
+                className="text-white hover:text-oro transition-colors text-base font-medium"
               >
                 FAQ
               </a>
@@ -105,7 +105,7 @@ export default function Header() {
               <a
                 href="mailto:info@apricamountainlodge.it"
                 role="menuitem"
-                className="bg-white text-mountain-pine px-5 py-2.5 rounded-lg hover:bg-white/90 transition-all text-sm font-semibold shadow-sm"
+                className="bg-oro text-ardesia px-5 py-2.5 rounded-md hover:bg-[#E6B45A] text-base font-bold"
               >
                 Contatti
               </a>
@@ -143,7 +143,7 @@ export default function Header() {
             mobileMenuOpen ? 'max-h-96 opacity-100 mt-4' : 'max-h-0 opacity-0'
           }`}
         >
-          <ul className="flex flex-col gap-4 py-4 bg-black/80 backdrop-blur-md rounded-lg px-4" role="menu">
+          <ul className="flex flex-col gap-4 py-4 bg-abete/95 backdrop-blur-md rounded-md px-4" role="menu">
             <li role="none">
               <a
                 href="/"
@@ -189,7 +189,7 @@ export default function Header() {
                 href="mailto:info@apricamountainlodge.it"
                 role="menuitem"
                 onClick={closeMobileMenu}
-                className="block bg-white text-mountain-pine px-5 py-3 rounded-lg hover:bg-white/90 transition-all text-base font-semibold shadow-sm text-center"
+                className="block bg-oro text-ardesia px-5 py-3 rounded-md text-base font-bold text-center"
               >
                 Contatti
               </a>

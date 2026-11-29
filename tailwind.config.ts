@@ -1,5 +1,6 @@
 import type { Config } from 'tailwindcss'
 
+// Palette presa dalla facciata della casa: zoccolo in intonaco, larice, davanzali in pietra, tetto in ardesia.
 const config: Config = {
   content: [
     './pages/**/*.{js,ts,jsx,tsx,mdx}',
@@ -9,32 +10,29 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        intonaco: '#EFEEEA',
+        larice: { DEFAULT: '#A85A24', chiaro: '#C77A3A', scuro: '#7A3F17' },
+        oro: '#D9A23B',
+        abete: { DEFAULT: '#22382C', chiaro: '#355543' },
+        pietra: '#8A877F',
+        ardesia: '#2A2826',
+        // alias storici: le pagine esistenti ereditano la nuova palette
         mountain: {
-          pine: '#1A3A2E',
-          wood: '#8B5A3C',
-          stone: '#6B7280',
-          sunset: '#E67E50',
-          snow: '#FAFAFA',
-          fog: '#E5E7EB',
+          pine: '#22382C',
+          wood: '#A85A24',
+          stone: '#6E6B64',
+          sunset: '#A85A24',
+          snow: '#EFEEEA',
+          fog: '#E2DFD8',
         },
       },
-      animation: {
-        'fadeIn': 'fadeIn 0.6s ease-out',
-        'slideUp': 'slideUp 0.5s ease-out',
-      },
-      keyframes: {
-        fadeIn: {
-          '0%': { opacity: '0', transform: 'translateY(20px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
-        },
-        slideUp: {
-          '0%': { transform: 'translateY(100%)' },
-          '100%': { transform: 'translateY(0)' },
-        },
+      fontFamily: {
+        serif: ['Alegreya', 'Georgia', 'serif'],
+        sans: ['"Alegreya Sans"', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
-        'elegant': '0 10px 40px rgba(0, 0, 0, 0.1)',
-        'elegant-lg': '0 20px 60px rgba(0, 0, 0, 0.15)',
+        elegant: '0 12px 32px -12px rgba(42, 40, 38, 0.35)',
+        'elegant-lg': '0 24px 48px -16px rgba(42, 40, 38, 0.4)',
       },
     },
   },
