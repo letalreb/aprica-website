@@ -25,7 +25,6 @@ export default function ApartmentCard({ slug, nome, postiLetto, descrizione, ima
         <div className="flex flex-1 flex-col pt-5 pb-5 border-b border-oro/35">
           <div className="flex items-baseline justify-between gap-4">
             <h3 className="font-serif text-3xl font-semibold text-crema leading-none group-hover:text-oro transition-colors">{breve}</h3>
-            <span className="font-serif text-2xl text-oro whitespace-nowrap">da €60</span>
           </div>
           <p className="mt-2 text-sm text-cenere">
             {postiLetto} ospiti, {superficieMq} m²

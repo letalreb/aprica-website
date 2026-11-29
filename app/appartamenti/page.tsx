@@ -6,13 +6,13 @@ import { IconWasher, IconWifi, IconTv, IconShower, IconGarage } from '@/componen
 
 export const metadata: Metadata = {
   title: 'Appartamenti Indipendenti ad Aprica',
-  description: '4 appartamenti indipendenti ad Aprica, senza reception: 2 bilocali da 4 posti e 2 trilocali da 6 posti. Tutti con cucina completa, box auto e a 800m dagli impianti. Da €60/notte.',
+  description: '4 appartamenti indipendenti ad Aprica, senza reception: 2 bilocali da 4 posti e 2 trilocali da 6 posti. Tutti con cucina completa, box auto e a 800m dagli impianti.',
   alternates: {
     canonical: '/appartamenti/',
   },
   openGraph: {
     title: 'Appartamenti Indipendenti ad Aprica | Aprica Mountain Lodge',
-    description: '4 appartamenti indipendenti ad Aprica, senza reception: 2 bilocali da 4 posti e 2 trilocali da 6 posti. Da €60/notte.',
+    description: '4 appartamenti indipendenti ad Aprica, senza reception: 2 bilocali da 4 posti e 2 trilocali da 6 posti.',
     url: '/appartamenti/',
     type: 'website',
     images: [
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Appartamenti Indipendenti ad Aprica',
-    description: '4 appartamenti indipendenti ad Aprica, da €60/notte.',
+    description: '4 appartamenti indipendenti ad Aprica.',
     images: ['/images/panorama-passo-mortirolo-aprica-hd.jpg'],
   },
 };
@@ -65,13 +65,6 @@ export default function AppartamentiPage() {
           <p className="text-xl text-gray-100 drop-shadow-md mb-6">
             {totalBeds} posti letto totali • Tutti con box auto privato
           </p>
-
-          <div className="inline-block">
-            <div className="bg-notte/85 border border-oro/60 px-6 py-3 backdrop-blur-md">
-              <p className="text-xs text-gray-600 mb-1">A partire da</p>
-              <p className="text-2xl font-bold text-mountain-pine">€60<span className="text-lg font-normal text-gray-700">/notte</span></p>
-            </div>
-          </div>
         </div>
       </section>
 

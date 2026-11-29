@@ -133,13 +133,6 @@ export default function AppartamentoPage({ params }: { params: { slug: string } 
             <span>•</span>
             <span>A 800m dagli impianti</span>
           </div>
-
-          <div className="inline-block">
-            <div className="bg-notte/85 border border-oro/60 px-6 py-3 backdrop-blur-md">
-              <p className="text-xs text-gray-600 mb-1">A partire da</p>
-              <p className="text-2xl font-bold text-mountain-pine">€60<span className="text-lg font-normal text-gray-700">/notte</span></p>
-            </div>
-          </div>
         </div>
       </section>
 

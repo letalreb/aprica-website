@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     template: '%s | Aprica Mountain Lodge',
   },
   description:
-    'Appartamenti indipendenti ad Aprica: 4 alloggi autonomi, ingresso proprio, senza reception né aree condivise, per 20 posti letto totali. A 800m dagli impianti sciistici. Box auto privato, cucina a induzione, lavastoviglie. A partire da €60/notte.',
+    'Appartamenti indipendenti ad Aprica: 4 alloggi autonomi, ingresso proprio, senza reception né aree condivise, per 20 posti letto totali. A 800m dagli impianti sciistici. Box auto privato, cucina a induzione, lavastoviglie.',
   keywords: [
     'appartamenti indipendenti Aprica',
     'casa vacanza indipendente Aprica',
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Appartamenti Indipendenti Aprica | Aprica Mountain Lodge',
     description:
-      '4 appartamenti indipendenti ad Aprica a 800m dagli impianti, ingresso autonomo e senza reception. Box privato, cucina completa, Wi-Fi. A partire da €60/notte.',
+      '4 appartamenti indipendenti ad Aprica a 800m dagli impianti, ingresso autonomo e senza reception. Box privato, cucina completa, Wi-Fi.',
     url: '/',
     siteName: 'Aprica Mountain Lodge',
     locale: 'it_IT',

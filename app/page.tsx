@@ -6,7 +6,7 @@ import FullPhoto from '@/components/FullPhoto';
 export const metadata: Metadata = {
   title: 'Appartamenti Indipendenti ad Aprica',
   description:
-    '4 appartamenti indipendenti ad Aprica, senza reception né aree condivise, per un totale di 20 posti letto. A soli 800 metri dagli impianti sciistici, con box auto privato e ogni comfort. A partire da €60/notte.',
+    '4 appartamenti indipendenti ad Aprica, senza reception né aree condivise, per un totale di 20 posti letto. A soli 800 metri dagli impianti sciistici, con box auto privato e ogni comfort.',
   alternates: { canonical: '/' },
 };
 
@@ -136,7 +136,6 @@ export default function HomePage() {
                     <h3 className="font-serif text-3xl font-medium text-crema group-hover:text-oro transition-colors leading-none">
                       {apt.nome.replace(/^Appartamento\s+/i, '')}
                     </h3>
-                    <span className="font-serif text-2xl text-oro whitespace-nowrap">da €60</span>
                   </div>
                   <p className="mt-2 text-cenere">
                     {apt.postiLetto} ospiti, {apt.superficieMq} m²
