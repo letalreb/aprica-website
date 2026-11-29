@@ -103,9 +103,6 @@ export default function HomeSlideshow() {
                     />
                   </>
                 )}
-                <figcaption className="absolute left-0 right-0 bottom-0 bg-gradient-to-t from-notte/90 to-transparent px-6 md:px-10 pt-16 pb-6 md:pb-8 font-serif text-2xl md:text-3xl text-crema">
-                  {s.caption}
-                </figcaption>
               </figure>
             );
           })}
