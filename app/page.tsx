@@ -79,15 +79,16 @@ export default function HomePage() {
 
       {/* 3. Terrazza */}
       <FullPhoto
-        src="/images/esterni/terrazza-estate-relax.webp"
-        alt="Terrazza con salotto e ombrellone affacciata sulla valle"
-        position="center 60%"
+        src="/images/foto-2026/terrazza-fuoco-campanile.webp"
+        alt="Il braciere acceso sulla terrazza, con il paese e il campanile sullo sfondo"
+        position="center 55%"
+        split
       >
         <h2 className="font-serif text-crema text-[2.75rem] md:text-7xl font-medium leading-[0.98] max-w-3xl text-balance">
-          Colazione fuori, quando il tempo lo permette
+          La terrazza, con il campanile di fronte
         </h2>
         <p className="mt-4 max-w-xl text-lg text-crema/85">
-          Ogni appartamento ha il suo terrazzo o spazio esterno. Dietro c’è il bosco, davanti la valle.
+          Ogni appartamento ha il suo terrazzo o spazio esterno. Dietro c’è il bosco, davanti il paese e la valle.
         </p>
         <div className={kicker}>
           <span>{totalBeds} posti letto</span>

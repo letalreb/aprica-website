@@ -3,16 +3,17 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 const slides = [
+  { src: '/images/foto-2026/soggiorno-divano-balcone.webp', caption: 'Il soggiorno con la porta sul balcone' },
+  { src: '/images/foto-2026/vista-dal-balcone.webp', caption: 'La vista dal balcone' },
   { src: '/images/esterni/chalet-foliage-autunno.webp', caption: 'Lo chalet in autunno' },
-  { src: '/images/slideshow/terrazzo-vista-valle.webp', caption: 'Il terrazzo affacciato sulla valle' },
-  { src: '/images/slideshow/soggiorno.webp', caption: 'Il soggiorno' },
+  { src: '/images/foto-2026/cucina-soggiorno.webp', caption: 'Cucina e soggiorno' },
+  { src: '/images/foto-2026/tavolo-tv-muro-pietra.webp', caption: 'Il tavolo e il muro in pietra' },
+  { src: '/images/foto-2026/terrazza-fuoco-tramonto.webp', caption: 'La terrazza al tramonto' },
+  { src: '/images/foto-2026/cucina-pensili-legno.webp', caption: 'La cucina' },
   { src: '/images/slideshow/camera-matrimoniale.webp', caption: 'La camera matrimoniale' },
+  { src: '/images/foto-2026/terrazza-luci-notte.webp', caption: 'La terrazza di sera' },
   { src: '/images/esterni/terrazza-estate-relax.webp', caption: 'La terrazza d’estate' },
-  { src: '/images/slideshow/cucina-pranzo-muro-pietra.webp', caption: 'Cucina e zona pranzo, con il muro in pietra' },
   { src: '/images/slideshow/camera-mansarda.webp', caption: 'La camera in mansarda' },
-  { src: '/images/slideshow/bagno.webp', caption: 'Il bagno' },
-  { src: '/images/esterni/facciata-balconi-autunno.webp', caption: 'I balconi in legno' },
-  { src: '/images/slideshow/terrazzo-neve.webp', caption: 'Il terrazzo con la neve' },
 ];
 
 const INTERVAL = 5500;

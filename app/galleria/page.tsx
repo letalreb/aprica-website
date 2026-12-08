@@ -32,6 +32,16 @@ export const metadata: Metadata = {
 
 // Tutte le immagini disponibili organizzate per appartamento
 const allImages = [
+  // Foto di dicembre 2026
+  { src: '/images/foto-2026/terrazza-fuoco-campanile.webp', alt: 'Braciere acceso sulla terrazza con vista sul paese e sul campanile - Aprica Mountain Lodge' },
+  { src: '/images/foto-2026/terrazza-fuoco-tramonto.webp', alt: 'La terrazza al tramonto con le montagne innevate - Aprica Mountain Lodge' },
+  { src: '/images/foto-2026/terrazza-luci-notte.webp', alt: 'La terrazza illuminata la sera - Aprica Mountain Lodge' },
+  { src: '/images/foto-2026/soggiorno-divano-balcone.webp', alt: 'Soggiorno con divano e porta finestra sul balcone - Aprica Mountain Lodge' },
+  { src: '/images/foto-2026/vista-dal-balcone.webp', alt: 'Vista sul paese e sulle montagne dal balcone - Aprica Mountain Lodge' },
+  { src: '/images/foto-2026/cucina-soggiorno.webp', alt: 'Cucina e soggiorno con parquet in rovere - Aprica Mountain Lodge' },
+  { src: '/images/foto-2026/tavolo-tv-muro-pietra.webp', alt: 'Zona pranzo con TV e muro in pietra a vista - Aprica Mountain Lodge' },
+  { src: '/images/foto-2026/cucina-pensili-legno.webp', alt: 'Cucina con pensili in legno e piano a induzione - Aprica Mountain Lodge' },
+  { src: '/images/foto-2026/cucina-muro-pietra.webp', alt: 'Cucina e muro in pietra a vista - Aprica Mountain Lodge' },
   // Esterni (foto reali, novembre 2026 e estate)
   { src: '/images/esterni/chalet-foliage-autunno.webp', alt: 'Lo chalet in larice tra i boschi autunnali - Aprica Mountain Lodge' },
   { src: '/images/esterni/terrazza-estate-relax.webp', alt: 'Terrazza con salotto esterno e vista sulla valle - Aprica Mountain Lodge' },
