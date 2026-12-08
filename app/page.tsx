@@ -112,6 +112,38 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Aprica tutto l'anno */}
+      <section aria-labelledby="stagioni-heading" className="bg-legno border-y border-oro/30">
+        <div className="container mx-auto px-6 md:px-12 py-16 md:py-24">
+          <h2 id="stagioni-heading" className="font-serif text-[2.6rem] md:text-6xl font-medium leading-[1.02] max-w-3xl">
+            Aprica, tutto l’anno
+          </h2>
+          <p className="mt-5 text-lg text-crema/80 max-w-[60ch] leading-relaxed">
+            Si viene per la neve e si torna d’estate, o il contrario. Per le famiglie, per chi fa sport, per chi vuole solo staccare.
+          </p>
+          <div className="mt-12 grid md:grid-cols-2 gap-x-16 gap-y-12">
+            <div className="border-t border-oro/40 pt-6">
+              <h3 className="font-serif text-4xl text-oro">D’inverno</h3>
+              <ul className="mt-5 space-y-3 text-lg text-crema/85 leading-relaxed">
+                <li>Oltre 50 km di piste in quattro zone collegate, dalle azzurre per chi inizia alle nere della Magnolta.</li>
+                <li>Scuole sci, snowpark per i bambini e campetti con skilift per i primi passi sulla neve.</li>
+                <li>Sci di fondo verso Pian di Gembro e Trivigno, ciaspolate nel bosco, pattinaggio sul ghiaccio.</li>
+                <li>La sera si scia ancora: la Superpanoramica al Baradello è illuminata.</li>
+              </ul>
+            </div>
+            <div className="border-t border-oro/40 pt-6">
+              <h3 className="font-serif text-4xl text-oro">D’estate</h3>
+              <ul className="mt-5 space-y-3 text-lg text-crema/85 leading-relaxed">
+                <li>Sentieri nel bosco, la cabinovia verso la Magnolta e il lago Palabione, il panorama dal Monte della Croce al tramonto.</li>
+                <li>La riserva naturale di Pian di Gembro, a piedi, a cavallo o in fat bike.</li>
+                <li>L’Osservatorio eco-faunistico, con camosci, stambecchi e orsi bruni: visite guidate al mattino, su prenotazione.</li>
+                <li>Il Passo del Mortirolo per chi va in bici, il tiro con l’arco per i bambini dai 5 anni, il parco giochi lungo il torrente.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* 5. Appartamenti */}
       <div id="appartamenti" className="scroll-mt-20">
         <FullPhoto
@@ -121,7 +153,7 @@ export default function HomePage() {
         >
           <h2 className="font-serif text-crema text-[2.75rem] md:text-7xl font-medium leading-[0.98]">Gli appartamenti</h2>
           <p className="mt-4 max-w-xl text-lg text-crema/85">
-            Due bilocali da quattro posti e due trilocali da sei. Scegliete in base a quanti siete: le dotazioni sono le stesse.
+            Larice e Betulla, bilocali da quattro posti; Cembro e Abete, trilocali da sei. Scegliete in base a quanti siete: le dotazioni sono le stesse.
           </p>
         </FullPhoto>
       </div>

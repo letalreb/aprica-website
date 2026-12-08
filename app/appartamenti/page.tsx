@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     canonical: '/appartamenti/',
   },
   openGraph: {
-    title: 'Appartamenti Indipendenti ad Aprica | Aprica Mountain Lodge',
+    title: 'Appartamenti Indipendenti ad Aprica | Holly-Wood',
     description: '4 appartamenti indipendenti ad Aprica, senza reception: 2 bilocali da 4 posti e 2 trilocali da 6 posti.',
     url: '/appartamenti/',
     type: 'website',
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
         url: '/images/panorama-passo-mortirolo-aprica-hd.jpg',
         width: 1200,
         height: 630,
-        alt: 'Appartamenti indipendenti Aprica Mountain Lodge',
+        alt: 'Appartamenti indipendenti Holly-Wood',
       },
     ],
   },

@@ -223,6 +223,16 @@ export default function AppartamentoPage({ params }: { params: { slug: string } 
           <p className="mt-4 text-gray-700">
             <strong className="text-mountain-wood">Composizione:</strong> {apartment.composizione}
           </p>
+          <div className="mt-8 grid sm:grid-cols-2 gap-6">
+            <div className="border-t border-oro/40 pt-4">
+              <h3 className="font-serif text-2xl text-oro">D’inverno</h3>
+              <p className="mt-2 leading-relaxed text-gray-700">{apartment.inverno}</p>
+            </div>
+            <div className="border-t border-oro/40 pt-4">
+              <h3 className="font-serif text-2xl text-oro">D’estate</h3>
+              <p className="mt-2 leading-relaxed text-gray-700">{apartment.estate}</p>
+            </div>
+          </div>
         </section>
 
         {/* Features - Semantic list for AI parsing */}

@@ -23,8 +23,8 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Appartamenti Indipendenti Aprica | Aprica Mountain Lodge - 20 Posti Letto',
-    template: '%s | Aprica Mountain Lodge',
+    default: 'Appartamenti Indipendenti Aprica | Holly-Wood - 20 Posti Letto',
+    template: '%s | Holly-Wood',
   },
   description:
     'Appartamenti indipendenti ad Aprica: 4 alloggi autonomi, ingresso proprio, senza reception né aree condivise, per 20 posti letto totali. A 800m dagli impianti sciistici. Box auto privato, cucina a induzione, lavastoviglie.',
@@ -42,9 +42,9 @@ export const metadata: Metadata = {
     'box auto',
     'vicino impianti',
   ],
-  authors: [{ name: 'Aprica Mountain Lodge' }],
-  creator: 'Aprica Mountain Lodge',
-  publisher: 'Aprica Mountain Lodge',
+  authors: [{ name: 'Holly-Wood' }],
+  creator: 'Holly-Wood',
+  publisher: 'Holly-Wood',
   formatDetection: {
     email: true,
     address: true,
@@ -53,17 +53,17 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: 'black-translucent',
-    title: 'Aprica Mountain Lodge',
+    title: 'Holly-Wood',
   },
   alternates: {
     canonical: '/',
   },
   openGraph: {
-    title: 'Appartamenti Indipendenti Aprica | Aprica Mountain Lodge',
+    title: 'Appartamenti Indipendenti Aprica | Holly-Wood',
     description:
       '4 appartamenti indipendenti ad Aprica a 800m dagli impianti, ingresso autonomo e senza reception. Box privato, cucina completa, Wi-Fi.',
     url: '/',
-    siteName: 'Aprica Mountain Lodge',
+    siteName: 'Holly-Wood',
     locale: 'it_IT',
     type: 'website',
     images: [
@@ -71,13 +71,13 @@ export const metadata: Metadata = {
         url: '/images/panorama-passo-mortirolo-aprica-hd.jpg',
         width: 1200,
         height: 630,
-        alt: 'Case Vacanze Aprica Mountain Lodge',
+        alt: 'Case Vacanze Holly-Wood',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Case Vacanze Aprica Mountain Lodge',
+    title: 'Case Vacanze Holly-Wood',
     description: '4 appartamenti per 20 posti ad Aprica. A 800m dagli impianti sciistici.',
     images: ['/images/panorama-passo-mortirolo-aprica-hd.jpg'],
   },
@@ -132,7 +132,7 @@ export default function RootLayout({
             <div className="grid md:grid-cols-4 gap-12 mb-12">
               <section aria-labelledby="footer-about" className="md:col-span-1">
                 <div className="text-white mb-4">
-                  <img src="/images/brand/insegna-hollywood.webp" alt="Hollywood, case vacanza ad Aprica" width={1200} height={506} loading="lazy" className="w-64 md:w-72 h-auto drop-shadow-[0_8px_18px_rgba(0,0,0,0.55)]" />
+                  <img src="/images/brand/insegna-hollywood.webp" alt="Holly-Wood, case vacanza ad Aprica" width={1200} height={506} loading="lazy" className="w-64 md:w-72 h-auto drop-shadow-[0_8px_18px_rgba(0,0,0,0.55)]" />
                 </div>
                 <p className="text-crema/80 text-sm leading-relaxed">
                   Case vacanze nel cuore di Aprica. 4 appartamenti accoglienti per 20 posti letto totali, a 800m dagli impianti sciistici.
@@ -220,7 +220,7 @@ export default function RootLayout({
 
             <div className="border-t border-oro/25 pt-8 text-center">
               <p className="text-cenere text-sm">
-                &copy; {new Date().getFullYear()} Aprica Mountain Lodge. Tutti i diritti riservati.
+                &copy; {new Date().getFullYear()} Holly-Wood. Tutti i diritti riservati.
               </p>
             </div>
           </div>

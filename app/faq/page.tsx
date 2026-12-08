@@ -20,7 +20,7 @@ export const metadata: Metadata = {
         url: '/images/panorama-passo-mortirolo-aprica-hd.jpg',
         width: 1200,
         height: 630,
-        alt: 'FAQ Aprica Mountain Lodge',
+        alt: 'FAQ Holly-Wood',
       },
     ],
   },
@@ -76,7 +76,7 @@ export default function FAQPage() {
         <div className="absolute inset-0">
           <Image
             src="/images/intro/WhatsApp Image 2026-01-12 at 22.34.00 (1).jpeg"
-            alt="Domande frequenti Aprica Mountain Lodge"
+            alt="Domande frequenti Holly-Wood"
             fill
             className="object-cover opacity-50"
             priority

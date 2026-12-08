@@ -1,10 +1,10 @@
 {
   "appartamenti": [
     {
-      "slug": "appartamento-baradello-4-posti",
-      "nome": "Appartamento Baradello",
+      "slug": "appartamento-larice-4-posti",
+      "nome": "Appartamento Larice",
       "postiLetto": 4,
-      "descrizione": "Bilocale al primo piano con un terrazzo tutto suo, affacciato sulla valle. Camera matrimoniale, soggiorno con divano letto e angolo cottura a induzione, bagno con doccia.",
+      "descrizione": "Il bilocale con la terrazza più grande della casa: davanti il paese con il suo campanile, alle spalle il bosco. Dentro, parquet in rovere, un muro in pietra antica lasciato a vista e una porta finestra sul balcone. Camera matrimoniale e divano letto in soggiorno: ideale per una coppia o una piccola famiglia.",
       "caratteristiche": [
         "Lavatrice e lavastoviglie",
         "Wi-Fi veloce gratuito",
@@ -51,13 +51,15 @@
         "/images/app1/WhatsApp Image 2026-01-12 at 22.34.00 (5).jpeg",
         "/images/app1/WhatsApp Image 2026-01-12 at 22.34.00 (6).jpeg",
         "/images/app1/WhatsApp Image 2026-01-12 at 22.34.01.jpeg"
-      ]
+      ],
+      "inverno": "Dieci minuti a piedi e siete in funivia. Al rientro, scarponi nel box e la sera, dalla terrazza, si guarda il paese che si accende sotto la neve.",
+      "estate": "La terrazza diventa il vostro soggiorno all’aperto: colazioni al sole, pranzi lunghi e cene sotto le prime stelle, con lo spazio perché i bambini giochino."
     },
     {
-      "slug": "appartamento-mortirolo-4-posti",
-      "nome": "Appartamento Mortirolo",
+      "slug": "appartamento-betulla-4-posti",
+      "nome": "Appartamento Betulla",
       "postiLetto": 4,
-      "descrizione": "Bilocale su due livelli con uno spazio esterno riservato. La camera è separata dal soggiorno, dove c’è il divano letto: in quattro si sta comodi.",
+      "descrizione": "Un bilocale su due livelli, raccolto e luminoso, con uno spazio esterno riservato. La zona notte è separata da quella giorno: chi va a letto presto riposa, chi resta alzato ha il soggiorno tutto per sé. Quattro posti letto, cucina a induzione, lavatrice e lavastoviglie.",
       "caratteristiche": [
         "Lavatrice e lavastoviglie",
         "Wi-Fi veloce gratuito",
@@ -97,13 +99,15 @@
         "/images/app3/WhatsApp Image 2026-01-12 at 22.34.00 (5).jpeg",
         "/images/app3/WhatsApp Image 2026-01-12 at 22.34.00 (6).jpeg",
         "/images/app3/WhatsApp Image 2026-01-12 at 22.34.01.jpeg"
-      ]
+      ],
+      "inverno": "Una giornata sulle piste o con le ciaspole a Pian di Gembro, poi una cena calda e il divano. Il riscaldamento autonomo lo regolate voi.",
+      "estate": "Si parte la mattina per i sentieri o, in bici, verso il Passo del Mortirolo; si torna per un aperitivo all’aperto nel vostro spazio esterno."
     },
     {
-      "slug": "appartamento-magnolta-6-posti",
-      "nome": "Appartamento Magnolta",
+      "slug": "appartamento-cembro-6-posti",
+      "nome": "Appartamento Cembro",
       "postiLetto": 6,
-      "descrizione": "Trilocale su due livelli al secondo piano, con travi a vista e un muro in pietra. Due camere e un soggiorno grande: va bene per una famiglia o per due coppie.",
+      "descrizione": "Il più caldo della casa: travi in legno a vista, un muro in pietra antica e due camere su due livelli. Un soggiorno grande dove ritrovarsi la sera e sei posti letto: pensato per le famiglie con bambini o per due coppie in vacanza insieme, con spazio e privacy per tutti.",
       "caratteristiche": [
         "Lavatrice e lavastoviglie",
         "Wi-Fi veloce gratuito",
@@ -131,13 +135,15 @@
         "/images/app2/IMG_20251220_163607.jpg",
         "/images/app2/magnolta-ingresso-scala.png",
         "/images/app2/magnolta-bagno.png"
-      ]
+      ],
+      "inverno": "Al mattino i più piccoli alle scuole sci dei campetti, i grandi sulle piste della Magnolta. La sera, tutti a tavola sotto le travi.",
+      "estate": "Una mattina all’Osservatorio eco-faunistico, tra camosci, stambecchi e gli orsi bruni, un pomeriggio sui prati di Pian di Gembro: rientrate stanchi e felici."
     },
     {
-      "slug": "appartamento-palabione-6-posti",
-      "nome": "Appartamento Palabione",
+      "slug": "appartamento-abete-6-posti",
+      "nome": "Appartamento Abete",
       "postiLetto": 6,
-      "descrizione": "Trilocale panoramico su due livelli al secondo piano, sotto il tetto in legno. Due camere, soggiorno ampio e cucina a induzione.",
+      "descrizione": "All’ultimo piano, sotto il tetto in legno, con la vista più aperta della casa sulle montagne. Due camere, un soggiorno ampio e luminoso e una cucina a induzione completa: lo spazio giusto per una famiglia numerosa o un gruppo di amici che vuole stare insieme senza stare stretto.",
       "caratteristiche": [
         "Lavatrice e lavastoviglie",
         "Wi-Fi veloce gratuito",
@@ -164,11 +170,13 @@
         "/images/app4/IMG_20251220_163424.jpg",
         "/images/app4/IMG_20251220_163427.jpg",
         "/images/app4/IMG_20251220_163607.jpg"
-      ]
+      ],
+      "inverno": "Al risveglio le cime innevate dalla finestra; di giorno oltre 50 km di piste, la sera ancora qualche discesa sulla Superpanoramica illuminata.",
+      "estate": "Escursioni verso il lago Palabione e la Magnolta, anche in cabinovia con i bambini, e la sera il fresco della montagna che entra dalle finestre."
     }
   ],
   "struttura": {
-    "nome": "Case Vacanze Aprica Mountain Lodge",
+    "nome": "Case Vacanze Holly-Wood",
     "indirizzo": {
       "via": "Via Roma 123",
       "citta": "Aprica",

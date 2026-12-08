@@ -18,7 +18,7 @@ export const metadata: Metadata = {
         url: '/images/intro/IMG_20251220_163427.jpg',
         width: 1200,
         height: 630,
-        alt: 'Galleria foto Aprica Mountain Lodge',
+        alt: 'Galleria foto Holly-Wood',
       },
     ],
   },
@@ -33,184 +33,184 @@ export const metadata: Metadata = {
 // Tutte le immagini disponibili organizzate per appartamento
 const allImages = [
   // Foto di dicembre 2026
-  { src: '/images/foto-2026/terrazza-fuoco-campanile.webp', alt: 'Braciere acceso sulla terrazza con vista sul paese e sul campanile - Aprica Mountain Lodge' },
-  { src: '/images/foto-2026/terrazza-fuoco-tramonto.webp', alt: 'La terrazza al tramonto con le montagne innevate - Aprica Mountain Lodge' },
-  { src: '/images/foto-2026/terrazza-luci-notte.webp', alt: 'La terrazza illuminata la sera - Aprica Mountain Lodge' },
-  { src: '/images/foto-2026/soggiorno-divano-balcone.webp', alt: 'Soggiorno con divano e porta finestra sul balcone - Aprica Mountain Lodge' },
-  { src: '/images/foto-2026/vista-dal-balcone.webp', alt: 'Vista sul paese e sulle montagne dal balcone - Aprica Mountain Lodge' },
-  { src: '/images/foto-2026/cucina-soggiorno.webp', alt: 'Cucina e soggiorno con parquet in rovere - Aprica Mountain Lodge' },
-  { src: '/images/foto-2026/tavolo-tv-muro-pietra.webp', alt: 'Zona pranzo con TV e muro in pietra a vista - Aprica Mountain Lodge' },
-  { src: '/images/foto-2026/cucina-pensili-legno.webp', alt: 'Cucina con pensili in legno e piano a induzione - Aprica Mountain Lodge' },
-  { src: '/images/foto-2026/cucina-muro-pietra.webp', alt: 'Cucina e muro in pietra a vista - Aprica Mountain Lodge' },
+  { src: '/images/foto-2026/terrazza-fuoco-campanile.webp', alt: 'Braciere acceso sulla terrazza con vista sul paese e sul campanile - Holly-Wood' },
+  { src: '/images/foto-2026/terrazza-fuoco-tramonto.webp', alt: 'La terrazza al tramonto con le montagne innevate - Holly-Wood' },
+  { src: '/images/foto-2026/terrazza-luci-notte.webp', alt: 'La terrazza illuminata la sera - Holly-Wood' },
+  { src: '/images/foto-2026/soggiorno-divano-balcone.webp', alt: 'Soggiorno con divano e porta finestra sul balcone - Holly-Wood' },
+  { src: '/images/foto-2026/vista-dal-balcone.webp', alt: 'Vista sul paese e sulle montagne dal balcone - Holly-Wood' },
+  { src: '/images/foto-2026/cucina-soggiorno.webp', alt: 'Cucina e soggiorno con parquet in rovere - Holly-Wood' },
+  { src: '/images/foto-2026/tavolo-tv-muro-pietra.webp', alt: 'Zona pranzo con TV e muro in pietra a vista - Holly-Wood' },
+  { src: '/images/foto-2026/cucina-pensili-legno.webp', alt: 'Cucina con pensili in legno e piano a induzione - Holly-Wood' },
+  { src: '/images/foto-2026/cucina-muro-pietra.webp', alt: 'Cucina e muro in pietra a vista - Holly-Wood' },
   // Esterni (foto reali, novembre 2026 e estate)
-  { src: '/images/esterni/chalet-foliage-autunno.webp', alt: 'Lo chalet in larice tra i boschi autunnali - Aprica Mountain Lodge' },
-  { src: '/images/esterni/terrazza-estate-relax.webp', alt: 'Terrazza con salotto esterno e vista sulla valle - Aprica Mountain Lodge' },
-  { src: '/images/esterni/facciata-balconi-autunno.webp', alt: 'Facciata con balconi in legno - Aprica Mountain Lodge' },
-  { src: '/images/esterni/esterno-terrazza-autunno.webp', alt: 'Ingresso indipendente sulla terrazza - Aprica Mountain Lodge' },
+  { src: '/images/esterni/chalet-foliage-autunno.webp', alt: 'Lo chalet in larice tra i boschi autunnali - Holly-Wood' },
+  { src: '/images/esterni/terrazza-estate-relax.webp', alt: 'Terrazza con salotto esterno e vista sulla valle - Holly-Wood' },
+  { src: '/images/esterni/facciata-balconi-autunno.webp', alt: 'Facciata con balconi in legno - Holly-Wood' },
+  { src: '/images/esterni/esterno-terrazza-autunno.webp', alt: 'Ingresso indipendente sulla terrazza - Holly-Wood' },
   // Immagini intro / panoramiche
   {
     src: '/images/intro/IMG_20251220_144315.jpg',
-    alt: 'Vista panoramica degli appartamenti - Aprica Mountain Lodge',
+    alt: 'Vista panoramica degli appartamenti - Holly-Wood',
   },
   {
     src: '/images/intro/IMG_20251220_163424.jpg',
-    alt: 'Esterno e vista montagna - Aprica Mountain Lodge',
+    alt: 'Esterno e vista montagna - Holly-Wood',
   },
   {
     src: '/images/intro/IMG_20251220_163427.jpg',
-    alt: 'Vista appartamenti con terrazzo - Aprica Mountain Lodge',
+    alt: 'Vista appartamenti con terrazzo - Holly-Wood',
   },
   {
     src: '/images/intro/IMG_20251220_163607.jpg',
-    alt: 'Vista esterna struttura - Aprica Mountain Lodge',
+    alt: 'Vista esterna struttura - Holly-Wood',
   },
   {
     src: '/images/intro/WhatsApp Image 2026-01-12 at 22.33.59 (4).jpeg',
-    alt: 'Interni moderni degli appartamenti - Aprica Mountain Lodge',
+    alt: 'Interni moderni degli appartamenti - Holly-Wood',
   },
   {
     src: '/images/intro/WhatsApp Image 2026-01-12 at 22.33.59 (5).jpeg',
-    alt: 'Zona living con vista - Aprica Mountain Lodge',
+    alt: 'Zona living con vista - Holly-Wood',
   },
   {
     src: '/images/intro/WhatsApp Image 2026-01-12 at 22.33.59.jpeg',
-    alt: 'Cucina moderna attrezzata - Aprica Mountain Lodge',
+    alt: 'Cucina moderna attrezzata - Holly-Wood',
   },
   {
     src: '/images/intro/WhatsApp Image 2026-01-12 at 22.34.00 (1).jpeg',
-    alt: 'Camera da letto accogliente - Aprica Mountain Lodge',
+    alt: 'Camera da letto accogliente - Holly-Wood',
   },
   {
     src: '/images/intro/WhatsApp Image 2026-01-12 at 22.34.00 (10).jpeg',
-    alt: 'Spazi luminosi e confortevoli - Aprica Mountain Lodge',
+    alt: 'Spazi luminosi e confortevoli - Holly-Wood',
   },
   {
     src: '/images/intro/WhatsApp Image 2026-01-12 at 22.34.00 (2).jpeg',
-    alt: 'Dettagli degli interni - Aprica Mountain Lodge',
+    alt: 'Dettagli degli interni - Holly-Wood',
   },
   
-  // Appartamento Baradello (app1)
+  // Appartamento Larice (app1)
   {
     src: '/images/app1/IMG_20251128_095112.jpg',
-    alt: 'Appartamento Baradello - Vista esterna',
+    alt: 'Appartamento Larice - Vista esterna',
   },
   {
     src: '/images/app1/IMG_20251220_120620.jpg',
-    alt: 'Appartamento Baradello - Soggiorno',
+    alt: 'Appartamento Larice - Soggiorno',
   },
   {
     src: '/images/app1/IMG_20251220_120627.jpg',
-    alt: 'Appartamento Baradello - Cucina',
+    alt: 'Appartamento Larice - Cucina',
   },
   {
     src: '/images/app1/WhatsApp Image 2026-01-12 at 22.33.58 (1).jpeg',
-    alt: 'Appartamento Baradello - Dettaglio interni',
+    alt: 'Appartamento Larice - Dettaglio interni',
   },
   {
     src: '/images/app1/WhatsApp Image 2026-01-12 at 22.33.59 (2).jpeg',
-    alt: 'Appartamento Baradello - Camera da letto',
+    alt: 'Appartamento Larice - Camera da letto',
   },
   {
     src: '/images/app1/WhatsApp Image 2026-01-12 at 22.34.00 (1).jpeg',
-    alt: 'Appartamento Baradello - Bagno moderno',
+    alt: 'Appartamento Larice - Bagno moderno',
   },
   {
     src: '/images/app1/WhatsApp Image 2026-01-12 at 22.34.00 (10).jpeg',
-    alt: 'Appartamento Baradello - Zona relax',
+    alt: 'Appartamento Larice - Zona relax',
   },
   
-  // Appartamento Magnolta (app2)
+  // Appartamento Cembro (app2)
   {
     src: '/images/app2/IMG_20250831_120852.jpg',
-    alt: 'Appartamento Magnolta - Vista panoramica',
+    alt: 'Appartamento Cembro - Vista panoramica',
   },
   {
     src: '/images/app2/IMG_20251220_115211.jpg',
-    alt: 'Appartamento Magnolta - Living',
+    alt: 'Appartamento Cembro - Living',
   },
   {
     src: '/images/app2/IMG_20251220_144302.jpg',
-    alt: 'Appartamento Magnolta - Cucina attrezzata',
+    alt: 'Appartamento Cembro - Cucina attrezzata',
   },
   {
     src: '/images/app2/IMG_20251220_144315.jpg',
-    alt: 'Appartamento Magnolta - Zona giorno',
+    alt: 'Appartamento Cembro - Zona giorno',
   },
   {
     src: '/images/app2/IMG_20251220_151911.jpg',
-    alt: 'Appartamento Magnolta - Camera matrimoniale',
+    alt: 'Appartamento Cembro - Camera matrimoniale',
   },
   {
     src: '/images/app2/IMG_20251220_152054.jpg',
-    alt: 'Appartamento Magnolta - Dettagli',
+    alt: 'Appartamento Cembro - Dettagli',
   },
   {
     src: '/images/app2/IMG_20251220_163313.jpg',
-    alt: 'Appartamento Magnolta - Balcone con vista',
+    alt: 'Appartamento Cembro - Balcone con vista',
   },
   {
     src: '/images/app2/IMG_20251220_163424.jpg',
-    alt: 'Appartamento Magnolta - Esterno',
+    alt: 'Appartamento Cembro - Esterno',
   },
   
-  // Appartamento Mortirolo (app3)
+  // Appartamento Betulla (app3)
   {
     src: '/images/app3/WhatsApp Image 2026-01-12 at 22.33.58 (1).jpeg',
-    alt: 'Appartamento Mortirolo - Interni moderni',
+    alt: 'Appartamento Betulla - Interni moderni',
   },
   {
     src: '/images/app3/WhatsApp Image 2026-01-12 at 22.33.59 (2).jpeg',
-    alt: 'Appartamento Mortirolo - Soggiorno',
+    alt: 'Appartamento Betulla - Soggiorno',
   },
   {
     src: '/images/app3/WhatsApp Image 2026-01-12 at 22.33.59 (3).jpeg',
-    alt: 'Appartamento Mortirolo - Cucina',
+    alt: 'Appartamento Betulla - Cucina',
   },
   {
     src: '/images/app3/WhatsApp Image 2026-01-12 at 22.33.59 (4).jpeg',
-    alt: 'Appartamento Mortirolo - Camera',
+    alt: 'Appartamento Betulla - Camera',
   },
   {
     src: '/images/app3/WhatsApp Image 2026-01-12 at 22.33.59 (5).jpeg',
-    alt: 'Appartamento Mortirolo - Zona living',
+    alt: 'Appartamento Betulla - Zona living',
   },
   {
     src: '/images/app3/WhatsApp Image 2026-01-12 at 22.34.00 (1).jpeg',
-    alt: 'Appartamento Mortirolo - Bagno',
+    alt: 'Appartamento Betulla - Bagno',
   },
   
-  // Appartamento Palabione (app4)
+  // Appartamento Abete (app4)
   {
     src: '/images/app4/IMG_20250831_120821.jpg',
-    alt: 'Appartamento Palabione - Vista esterna',
+    alt: 'Appartamento Abete - Vista esterna',
   },
   {
     src: '/images/app4/IMG_20250831_120852.jpg',
-    alt: 'Appartamento Palabione - Panorama montagne',
+    alt: 'Appartamento Abete - Panorama montagne',
   },
   {
     src: '/images/app4/IMG_20251220_115211.jpg',
-    alt: 'Appartamento Palabione - Soggiorno',
+    alt: 'Appartamento Abete - Soggiorno',
   },
   {
     src: '/images/app4/IMG_20251220_144302.jpg',
-    alt: 'Appartamento Palabione - Cucina moderna',
+    alt: 'Appartamento Abete - Cucina moderna',
   },
   {
     src: '/images/app4/IMG_20251220_144315.jpg',
-    alt: 'Appartamento Palabione - Living',
+    alt: 'Appartamento Abete - Living',
   },
   {
     src: '/images/app4/IMG_20251220_151911.jpg',
-    alt: 'Appartamento Palabione - Camera matrimoniale',
+    alt: 'Appartamento Abete - Camera matrimoniale',
   },
   {
     src: '/images/app4/IMG_20251220_152054.jpg',
-    alt: 'Appartamento Palabione - Dettagli interni',
+    alt: 'Appartamento Abete - Dettagli interni',
   },
   {
     src: '/images/app4/IMG_20251220_163313.jpg',
-    alt: 'Appartamento Palabione - Balcone',
+    alt: 'Appartamento Abete - Balcone',
   },
 ];
 
@@ -223,7 +223,7 @@ export default function GalleriaPage() {
         <div className="absolute inset-0">
           <Image
             src="/images/intro/IMG_20251220_163427.jpg"
-            alt="Galleria fotografica Aprica Mountain Lodge"
+            alt="Galleria fotografica Holly-Wood"
             fill
             className="object-cover opacity-50"
             priority

@@ -35,7 +35,7 @@ export default function ImageGallery({ images, title }: ImageGalleryProps) {
   const getSrc = (image: GalleryImage) => (typeof image === 'string' ? image : image.src);
   const getAlt = (image: GalleryImage, index: number) =>
     typeof image === 'string'
-      ? `Foto ${index + 1} degli appartamenti Aprica Mountain Lodge ad Aprica (SO)`
+      ? `Foto ${index + 1} degli appartamenti Holly-Wood ad Aprica (SO)`
       : image.alt;
 
   const openLightbox = (index: number) => {

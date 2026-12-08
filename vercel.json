@@ -1,4 +1,46 @@
 {
   "buildCommand": "npm run build",
-  "outputDirectory": "out"
+  "outputDirectory": "out",
+  "redirects": [
+    {
+      "source": "/appartamento/appartamento-baradello-4-posti",
+      "destination": "/appartamento/appartamento-larice-4-posti/",
+      "permanent": true
+    },
+    {
+      "source": "/appartamento/appartamento-baradello-4-posti/",
+      "destination": "/appartamento/appartamento-larice-4-posti/",
+      "permanent": true
+    },
+    {
+      "source": "/appartamento/appartamento-mortirolo-4-posti",
+      "destination": "/appartamento/appartamento-betulla-4-posti/",
+      "permanent": true
+    },
+    {
+      "source": "/appartamento/appartamento-mortirolo-4-posti/",
+      "destination": "/appartamento/appartamento-betulla-4-posti/",
+      "permanent": true
+    },
+    {
+      "source": "/appartamento/appartamento-magnolta-6-posti",
+      "destination": "/appartamento/appartamento-cembro-6-posti/",
+      "permanent": true
+    },
+    {
+      "source": "/appartamento/appartamento-magnolta-6-posti/",
+      "destination": "/appartamento/appartamento-cembro-6-posti/",
+      "permanent": true
+    },
+    {
+      "source": "/appartamento/appartamento-palabione-6-posti",
+      "destination": "/appartamento/appartamento-abete-6-posti/",
+      "permanent": true
+    },
+    {
+      "source": "/appartamento/appartamento-palabione-6-posti/",
+      "destination": "/appartamento/appartamento-abete-6-posti/",
+      "permanent": true
+    }
+  ]
 }
