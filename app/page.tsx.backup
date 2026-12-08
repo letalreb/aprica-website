@@ -140,7 +140,7 @@ export default function HomePage() {
                   <span>📍</span> Posizione
                 </dt>
                 <dd className="text-gray-700 text-sm">
-                  Via Roma 123, 23031 Aprica (SO), Lombardia, Italia
+                  Via Valtellina 74, 23031 Aprica (SO), Lombardia, Italia
                 </dd>
               </div>
               <div>

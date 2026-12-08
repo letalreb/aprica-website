@@ -38,7 +38,7 @@ export function generateOrganizationSchema() {
 export function generateLodgingBusinessSchema(): LodgingBusiness {
   const address: PostalAddress = {
     '@type': 'PostalAddress',
-    streetAddress: 'Via Roma 123',
+    streetAddress: 'Via Valtellina 74',
     addressLocality: 'Aprica',
     addressRegion: 'SO',
     postalCode: '23031',
@@ -138,7 +138,7 @@ export function generateAccommodationSchema(
     amenityFeature: amenities,
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'Via Roma 123',
+      streetAddress: 'Via Valtellina 74',
       addressLocality: 'Aprica',
       addressRegion: 'SO',
       postalCode: '23031',

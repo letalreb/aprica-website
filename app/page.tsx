@@ -210,7 +210,7 @@ export default function HomePage() {
             </li>
           ))}
         </ul>
-        <address className="mt-6 not-italic text-cenere">Via Roma 123, 23031 Aprica (SO)</address>
+        <address className="mt-6 not-italic text-cenere">Via Valtellina 74, 23031 Aprica (SO)</address>
       </section>
 
       {/* 7. Contatti */}

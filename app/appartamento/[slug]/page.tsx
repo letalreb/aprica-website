@@ -200,7 +200,7 @@ export default function AppartamentoPage({ params }: { params: { slug: string } 
             <div className="md:col-span-2">
               <dt className="font-semibold text-mountain-wood mb-1">Posizione:</dt>
               <dd itemProp="address" itemScope itemType="https://schema.org/PostalAddress" className="text-gray-700">
-                <span itemProp="streetAddress">Via Roma 123</span>,{' '}
+                <span itemProp="streetAddress">Via Valtellina 74</span>,{' '}
                 <span itemProp="addressLocality">Aprica</span> (
                 <span itemProp="addressRegion">SO</span>){' '}
                 <span itemProp="postalCode">23031</span>,{' '}

@@ -144,7 +144,7 @@ export default function RootLayout({
                   Dove Siamo
                 </h3>
                 <address className="not-italic text-crema/80 text-sm leading-relaxed">
-                  Via Roma 123<br />
+                  Via Valtellina 74<br />
                   23031 Aprica (SO)<br />
                   Lombardia, Italia
                 </address>
