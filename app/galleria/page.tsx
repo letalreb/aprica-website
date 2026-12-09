@@ -33,6 +33,7 @@ export const metadata: Metadata = {
 // Tutte le immagini disponibili organizzate per appartamento
 const allImages = [
   // Foto di dicembre 2026
+  { src: '/images/foto-2026/soggiorno-trilocale-scala.webp', alt: 'Soggiorno sotto le travi con la scala in legno e il muro in pietra - Holly-Wood' },
   { src: '/images/foto-2026/cucina-trilocale.webp', alt: 'Cucina sotto le travi in legno, con pensili cannettati e muro in pietra - Holly-Wood' },
   { src: '/images/foto-2026/mansarda-camera-matrimoniale.webp', alt: 'Camera matrimoniale in mansarda con travi in legno a vista - Holly-Wood' },
   { src: '/images/foto-2026/mansarda-camera-dalla-porta.webp', alt: 'Camera in mansarda con lucernario - Holly-Wood' },
@@ -42,7 +43,7 @@ const allImages = [
   { src: '/images/foto-2026/casa-luci-fiocchi-neve.webp', alt: 'La casa in larice con la recinzione della terrazza decorata di luci a fiocco di neve - Holly-Wood' },
   { src: '/images/foto-2026/notte-albero-natale.webp', alt: 'La casa di sera, con l’albero di Natale e il braciere acceso sulla terrazza - Holly-Wood' },
   { src: '/images/foto-2026/facciata-strada-sole.webp', alt: 'La casa vista dalla strada, con i box auto in legno - Holly-Wood' },
-  { src: '/images/foto-2026/camera-matrimoniale-larice.webp', alt: 'Camera matrimoniale con armadio a specchio - Holly-Wood' },
+  { src: '/images/foto-2026/camera-matrimoniale-larice.webp', alt: 'Camera matrimoniale con piumone alpino e armadio a specchio - Holly-Wood' },
   { src: '/images/foto-2026/cucina-corridoio.webp', alt: 'Cucina con frigorifero e dispensa - Holly-Wood' },
   { src: '/images/foto-2026/cucina-isola-porte.webp', alt: 'Cucina con penisola e mobile contenitore - Holly-Wood' },
   { src: '/images/foto-2026/terrazza-fuoco-campanile.webp', alt: 'Braciere acceso sulla terrazza con vista sul paese e sul campanile - Holly-Wood' },
