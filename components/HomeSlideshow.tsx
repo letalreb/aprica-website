@@ -6,7 +6,7 @@ const slides = [
   { src: '/images/foto-2026/notte-albero-natale.webp', caption: 'La terrazza la sera, sotto Natale' },
   { src: '/images/foto-2026/soggiorno-divano-balcone.webp', caption: 'Il soggiorno con la porta sul balcone' },
   { src: '/images/foto-2026/vista-dal-balcone.webp', caption: 'La vista dal balcone' },
-  { src: '/images/esterni/chalet-foliage-autunno.webp', caption: 'Lo chalet in autunno' },
+  { src: '/images/foto-2026/casa-autunno-balconi.webp', caption: 'La casa in autunno' },
   { src: '/images/foto-2026/cucina-soggiorno.webp', caption: 'Cucina e soggiorno' },
   { src: '/images/foto-2026/tavolo-tv-muro-pietra.webp', caption: 'Il tavolo e il muro in pietra' },
   { src: '/images/foto-2026/terrazza-fuoco-tramonto.webp', caption: 'La terrazza al tramonto' },

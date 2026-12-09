@@ -4,9 +4,9 @@ import { useEffect, useState } from 'react';
 
 // Solo foto reali della casa, scattate sul posto.
 const slides = [
-  { src: '/images/esterni/chalet-foliage-autunno.webp', alt: 'Lo chalet in larice tra i boschi autunnali di Aprica', pos: 'center 40%' },
+  { src: '/images/foto-2026/casa-autunno-balconi.webp', alt: 'Lo chalet in larice tra i boschi autunnali di Aprica', pos: 'center 40%' },
   { src: '/images/esterni/terrazza-estate-relax.webp', alt: 'Terrazza con salotto e ombrellone affacciata sulla valle', pos: 'center 60%' },
-  { src: '/images/esterni/facciata-balconi-autunno.webp', alt: 'Facciata con i balconi in legno degli appartamenti', pos: 'center 55%' },
+  { src: '/images/foto-2026/casa-autunno-balconi-dettaglio.webp', alt: 'Facciata con i balconi in legno degli appartamenti', pos: 'center 55%' },
 ];
 
 export default function HeroSlideshow() {

@@ -56,9 +56,8 @@ const allImages = [
   { src: '/images/foto-2026/cucina-pensili-legno.webp', alt: 'Cucina con pensili in legno e piano a induzione - Holly-Wood' },
   { src: '/images/foto-2026/cucina-muro-pietra.webp', alt: 'Cucina e muro in pietra a vista - Holly-Wood' },
   // Esterni (foto reali, novembre 2026 e estate)
-  { src: '/images/esterni/chalet-foliage-autunno.webp', alt: 'Lo chalet in larice tra i boschi autunnali - Holly-Wood' },
+  { src: '/images/foto-2026/casa-autunno-balconi.webp', alt: 'La casa in larice con i balconi in legno, tra i boschi d’autunno - Holly-Wood' },
   { src: '/images/esterni/terrazza-estate-relax.webp', alt: 'Terrazza con salotto esterno e vista sulla valle - Holly-Wood' },
-  { src: '/images/esterni/facciata-balconi-autunno.webp', alt: 'Facciata con balconi in legno - Holly-Wood' },
   { src: '/images/esterni/esterno-terrazza-autunno.webp', alt: 'Ingresso indipendente sulla terrazza - Holly-Wood' },
   // Immagini intro / panoramiche
   {

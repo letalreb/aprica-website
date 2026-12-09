@@ -147,9 +147,9 @@ export default function HomePage() {
       {/* 5. Appartamenti */}
       <div id="appartamenti" className="scroll-mt-20">
         <FullPhoto
-          src="/images/esterni/facciata-balconi-autunno.webp"
+          src="/images/foto-2026/casa-autunno-balconi-dettaglio.webp"
           alt="Facciata con i balconi in legno degli appartamenti"
-          position="center 72%"
+          position="center 55%"
         >
           <h2 className="font-serif text-crema text-[2.75rem] md:text-7xl font-medium leading-[0.98]">Gli appartamenti</h2>
           <p className="mt-4 max-w-xl text-lg text-crema/85">
