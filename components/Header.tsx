@@ -110,7 +110,7 @@ export default function Header() {
             </li>
             <li role="none">
               <a
-                href="mailto:info@apricamountainlodge.it"
+                href="/contatti/"
                 role="menuitem"
                 className={`border ${onPhoto ? 'border-white text-white hover:bg-white hover:text-inchiostro' : 'border-oro text-oro hover:bg-oro hover:text-white'} px-5 py-2.5 text-xs uppercase tracking-[0.14em]`}
               >
@@ -193,7 +193,7 @@ export default function Header() {
             </li>
             <li role="none">
               <a
-                href="mailto:info@apricamountainlodge.it"
+                href="/contatti/"
                 role="menuitem"
                 onClick={closeMobileMenu}
                 className="block bg-oro text-white px-5 py-3 text-base font-semibold text-center"

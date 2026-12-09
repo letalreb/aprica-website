@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 
-const WHATSAPP = '393331234567';
+import { WHATSAPP } from '@/lib/contatti';
 const APPARTAMENTI = ['Indifferente', 'Larice', 'Betulla', 'Cembro', 'Abete'];
 
 function fmt(d: string) {

@@ -1,3 +1,5 @@
+import { WHATSAPP_URL, TELEFONO_HREF } from '@/lib/contatti';
+
 export default function MobileActionBar() {
   return (
     <div
@@ -7,7 +9,7 @@ export default function MobileActionBar() {
     >
       <div className="grid grid-cols-3 divide-x divide-oro/20">
         <a
-          href="tel:+390342123456"
+          href={TELEFONO_HREF}
           className="flex flex-col items-center justify-center gap-1 py-3 text-crema active:bg-legno"
           aria-label="Chiama Chalet Holly-Wood"
         >
@@ -22,7 +24,7 @@ export default function MobileActionBar() {
           <span className="text-xs font-semibold">Chiama</span>
         </a>
         <a
-          href="https://wa.me/393331234567"
+          href={WHATSAPP_URL}
           target="_blank"
           rel="noopener noreferrer"
           className="flex flex-col items-center justify-center gap-1 py-3 text-oro active:bg-legno"
@@ -34,9 +36,9 @@ export default function MobileActionBar() {
           <span className="text-xs font-semibold">WhatsApp</span>
         </a>
         <a
-          href="mailto:info@apricamountainlodge.it"
+          href="/contatti/"
           className="flex flex-col items-center justify-center gap-1 py-3 text-crema active:bg-legno"
-          aria-label="Invia una email"
+          aria-label="Richiedi informazioni"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path
@@ -46,7 +48,7 @@ export default function MobileActionBar() {
               d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
             />
           </svg>
-          <span className="text-xs font-semibold">Email</span>
+          <span className="text-xs font-semibold">Richiesta</span>
         </a>
       </div>
     </div>

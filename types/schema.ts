@@ -43,7 +43,7 @@ export interface LodgingBusiness {
   address: PostalAddress;
   geo: GeoCoordinates;
   telephone: string;
-  email: string;
+  email?: string;
   starRating?: Rating;
   amenityFeature?: PropertyValue[];
   numberOfRooms?: number;

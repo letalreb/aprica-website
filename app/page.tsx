@@ -3,6 +3,8 @@ import appartamentiData from '@/data/appartamenti.json';
 import locales from '@/locales/it.json';
 import BookingBar from '@/components/BookingBar';
 import HomeSlideshow from '@/components/HomeSlideshow';
+import ContactForm from '@/components/ContactForm';
+import { WHATSAPP_URL } from '@/lib/contatti';
 
 export const metadata: Metadata = {
   title: 'Appartamenti Indipendenti ad Aprica',
@@ -183,31 +185,24 @@ export default function HomePage() {
       </section>
 
       {/* Contatti */}
-      <section className="bg-inchiostro text-[#F6F2EB]">
-        <div className={`${sezione} py-20 md:py-24 grid md:grid-cols-2 gap-8 items-end`}>
+      <section id="contatti" className="bg-inchiostro text-[#F6F2EB] scroll-mt-20">
+        <div className={`${sezione} py-20 md:py-24 grid lg:grid-cols-[1fr_1.4fr] gap-10 lg:gap-16 items-start`}>
           <div>
             <span className="etichetta !text-[#D9A06A]">Contatti</span>
             <h2 className="font-serif text-[2.3rem] md:text-[3.6rem] leading-[1.08] mt-4 !text-[#F6F2EB]">Scriveteci per le date</h2>
-            <p className="mt-4 text-[17px] text-[#F6F2EB]/75 max-w-[48ch]">
+            <p className="mt-4 text-[17px] text-[#F6F2EB]/75 max-w-[44ch]">
               Diteci quando vorreste venire e in quanti siete. Vi risponde una persona, non un sistema di prenotazione.
             </p>
-          </div>
-          <div className="flex flex-col sm:flex-row gap-3 md:justify-end">
             <a
-              href="https://wa.me/393331234567"
+              href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex justify-center bg-oro hover:bg-oro-chiaro text-white px-8 py-4 text-[13px] tracking-[0.14em] uppercase"
+              className="mt-8 inline-flex justify-center border border-[#F6F2EB]/60 hover:border-white px-8 py-4 text-[13px] tracking-[0.14em] uppercase"
             >
-              Scrivi su WhatsApp
-            </a>
-            <a
-              href="mailto:info@apricamountainlodge.it"
-              className="inline-flex justify-center border border-[#F6F2EB]/60 px-8 py-4 text-[13px] tracking-[0.14em] uppercase hover:border-white"
-            >
-              Invia un’email
+              Oppure su WhatsApp
             </a>
           </div>
+          <ContactForm />
         </div>
       </section>
     </>

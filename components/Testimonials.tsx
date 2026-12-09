@@ -120,7 +120,7 @@ export default function Testimonials() {
             Vuoi lasciare anche tu una recensione dopo il tuo soggiorno?
           </p>
           <a
-            href="mailto:info@apricamountainlodge.it?subject=Recensione soggiorno"
+            href="/contatti/"
             className="inline-block bg-mountain-pine text-white px-8 py-4 rounded-lg hover:bg-opacity-90 transition-all text-base font-semibold shadow-lg hover:shadow-xl"
           >
             Condividi la Tua Esperienza

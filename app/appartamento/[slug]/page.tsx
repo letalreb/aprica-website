@@ -6,6 +6,8 @@ import RichDataGenerator, {
   generateBreadcrumbSchema,
 } from '@/components/RichDataGenerator';
 import appartamentiData from '@/data/appartamenti.json';
+import ContactForm from '@/components/ContactForm';
+import { WHATSAPP_URL, TELEFONO, TELEFONO_HREF } from '@/lib/contatti';
 import { IconGarage, IconSki, IconWifi, IconKey, IconCheck } from '@/components/Icons';
 
 // Generate static paths for all apartments
@@ -286,44 +288,23 @@ export default function AppartamentoPage({ params }: { params: { slug: string } 
         </aside>
 
         {/* CTA Section */}
-        <section className="bg-notte-profonda text-inchiostro p-8 md:p-12 text-center border border-linea">
+        <section id="richiesta" className="bg-notte-profonda text-inchiostro p-6 md:p-12 border border-linea">
           <h2 className="text-3xl md:text-5xl mb-4">Prenota {apartment.nome}</h2>
-          <p className="mb-6 text-cenere">
-            Diteci le date e in quanti siete: vi rispondiamo con disponibilità e
-            prezzo.
+          <p className="mb-8 text-cenere max-w-[56ch]">
+            Diteci le date e in quanti siete: vi rispondiamo con disponibilità e prezzo.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a
-              href="mailto:info@apricamountainlodge.it"
-              className="inline-flex items-center justify-center gap-2 border border-inchiostro text-inchiostro px-6 py-3 font-semibold hover:bg-gray-100 transition shadow-md"
-              aria-label="Invia una email a info@apricamountainlodge.it"
-            >
-              Invia Email
-            </a>
-            <a
-              href="https://wa.me/393331234567"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-green-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-600 transition"
-            >
+          <ContactForm appartamento={apartment.nome.replace('Appartamento ', '')} />
+          <p className="mt-6 text-[15px] text-cenere">
+            Preferite parlare?{' '}
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="text-oro underline underline-offset-4">
               WhatsApp
+            </a>{' '}
+            o{' '}
+            <a href={TELEFONO_HREF} className="text-oro underline underline-offset-4">
+              {TELEFONO}
             </a>
-            <a
-              href="https://t.me/+393331234567"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-blue-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-600 transition"
-              aria-label="Contattaci su Telegram"
-            >
-              Telegram
-            </a>
-            <a
-              href="tel:+390342123456"
-              className="bg-gray-800 text-white px-6 py-3 rounded-lg font-semibold hover:bg-gray-700 transition"
-            >
-              Chiama Ora
-            </a>
-          </div>
+            .
+          </p>
         </section>
 
         {/* Related Apartments */}

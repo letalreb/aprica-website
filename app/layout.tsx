@@ -7,6 +7,7 @@ import RichDataGenerator, {
   generateLodgingBusinessSchema,
 } from '@/components/RichDataGenerator';
 import { Analytics } from '@vercel/analytics/next';
+import { WHATSAPP_URL, TELEFONO, TELEFONO_HREF } from '@/lib/contatti';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://aprica-website.vercel.app';
 
@@ -46,7 +47,7 @@ export const metadata: Metadata = {
   creator: 'Chalet Holly-Wood',
   publisher: 'Chalet Holly-Wood',
   formatDetection: {
-    email: true,
+    email: false,
     address: true,
     telephone: true,
   },
@@ -157,38 +158,28 @@ export default function RootLayout({
                 <ul className="space-y-3 text-sm">
                   <li>
                     <a
-                      href="tel:+390342123456"
+                      href={TELEFONO_HREF}
                       className="text-crema/80 hover:text-oro transition flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-oro/60 rounded px-1"
                     >
-                      +39 0342 123456
+                      {TELEFONO}
                     </a>
                   </li>
                   <li>
                     <a
-                      href="mailto:info@apricamountainlodge.it"
+                      href="/contatti/"
                       className="text-crema/80 hover:text-oro transition flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-oro/60 rounded px-1"
                     >
-                      info@apricamountainlodge.it
+                      Richiesta informazioni
                     </a>
                   </li>
                   <li>
                     <a
-                      href="https://wa.me/393331234567"
+                      href={WHATSAPP_URL}
                       className="text-crema/80 hover:text-oro transition flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-oro/60 rounded px-1"
                       target="_blank"
                       rel="noopener noreferrer"
                     >
                       WhatsApp
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href="https://t.me/+393331234567"
-                      className="text-crema/80 hover:text-oro transition flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-oro/60 rounded px-1"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Telegram
                     </a>
                   </li>
                 </ul>

@@ -3,6 +3,7 @@ import Image from 'next/image';
 import appartamentiData from '@/data/appartamenti.json';
 import ApartmentCard from '@/components/ApartmentCard';
 import { IconWasher, IconWifi, IconTv, IconShower, IconGarage } from '@/components/Icons';
+import { WHATSAPP_URL } from '@/lib/contatti';
 
 export const metadata: Metadata = {
   title: 'Appartamenti Indipendenti ad Aprica',
@@ -198,7 +199,7 @@ export default function AppartamentiPage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
-                href="mailto:info@apricamountainlodge.it"
+                href="/contatti/"
                 className="inline-flex items-center justify-center gap-3 bg-gradient-to-r from-mountain-pine to-mountain-wood text-white px-10 py-5 rounded-full font-bold hover:shadow-2xl transition-all duration-500 transform hover:scale-105 shadow-xl group"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -207,7 +208,7 @@ export default function AppartamentiPage() {
                 Richiedi Disponibilità
               </a>
               <a
-                href="https://wa.me/393331234567"
+                href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 bg-green-500 text-white px-8 py-4 rounded-full font-bold hover:bg-green-600 transition-all transform hover:scale-105 shadow-lg"

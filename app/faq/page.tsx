@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import FAQSection from '@/components/FAQSection';
 import locales from '@/locales/it.json';
+import { WHATSAPP_URL, TELEFONO_HREF } from '@/lib/contatti';
 
 export const metadata: Metadata = {
   title: 'Domande Frequenti - Appartamenti Indipendenti Aprica',
@@ -131,13 +132,13 @@ export default function FAQPage() {
             <p className="mb-8 text-gray-700">Scriveteci, vi rispondiamo noi.</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
-                href="mailto:info@apricamountainlodge.it"
+                href="/contatti/"
                 className="bg-gradient-to-r from-mountain-pine to-mountain-wood text-white px-8 py-4 rounded-full font-bold hover:shadow-2xl transition-all duration-500 transform hover:scale-105"
               >
-                Email
+                Richiedi informazioni
               </a>
               <a
-                href="https://wa.me/393331234567"
+                href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-gradient-to-r from-green-500 to-green-600 text-white px-8 py-4 rounded-full font-bold hover:shadow-2xl transition-all duration-500 transform hover:scale-105"
@@ -145,15 +146,7 @@ export default function FAQPage() {
                 WhatsApp
               </a>
               <a
-                href="https://t.me/+393331234567"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-gradient-to-r from-blue-500 to-blue-600 text-white px-8 py-4 rounded-full font-bold hover:shadow-2xl transition-all duration-500 transform hover:scale-105"
-              >
-                Telegram
-              </a>
-              <a
-                href="tel:+390342123456"
+                href={TELEFONO_HREF}
                 className="bg-gradient-to-r from-gray-800 to-gray-900 text-white px-8 py-4 rounded-full font-bold hover:shadow-2xl transition-all duration-500 transform hover:scale-105"
               >
                 Chiama Ora

@@ -21,9 +21,8 @@ export function generateOrganizationSchema() {
     logo: `${BASE_URL}/logo.png`,
     contactPoint: {
       '@type': 'ContactPoint',
-      telephone: '+39-0342-123456',
+      telephone: '+39-328-438-4332',
       contactType: 'Customer Service',
-      email: 'info@apricamountainlodge.it',
       availableLanguage: ['Italian', 'English'],
     },
     sameAs: [
@@ -72,8 +71,7 @@ export function generateLodgingBusinessSchema(): LodgingBusiness {
     ],
     address,
     geo,
-    telephone: '+39-0342-123456',
-    email: 'info@apricamountainlodge.it',
+    telephone: '+39-328-438-4332',
     amenityFeature: amenities,
     numberOfRooms: 4,
     petsAllowed: true,
