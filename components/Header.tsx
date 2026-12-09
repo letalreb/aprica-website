@@ -1,6 +1,5 @@
 'use client';
 
-import BrandLogo from '@/components/BrandLogo';
 
 import { useEffect, useRef, useState } from 'react';
 
@@ -61,7 +60,7 @@ export default function Header() {
       >
         <div className="flex justify-between items-center">
           <a href="/" aria-label="Torna alla home" className="hover:opacity-80 transition-opacity">
-            <BrandLogo />
+            <img src="/images/brand/insegna-hollywood-header.webp" alt="Chalet Holly-Wood, case vacanza ad Aprica" width={420} height={177} className="h-12 md:h-16 w-auto drop-shadow-[0_4px_10px_rgba(0,0,0,0.5)]" />
           </a>
 
           {/* Desktop Menu */}

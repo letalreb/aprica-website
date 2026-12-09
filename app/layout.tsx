@@ -1,4 +1,3 @@
-import BrandLogo from '@/components/BrandLogo';
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import Header from '@/components/Header';
@@ -133,7 +132,7 @@ export default function RootLayout({
             <div className="grid md:grid-cols-4 gap-12 mb-12">
               <section aria-labelledby="footer-about" className="md:col-span-1">
                 <div className="text-white mb-4">
-                  <BrandLogo size="lg" />
+                  <img src="/images/brand/insegna-hollywood.webp" alt="Chalet Holly-Wood, case vacanza ad Aprica" width={1200} height={506} loading="lazy" className="w-64 md:w-72 h-auto drop-shadow-[0_8px_18px_rgba(0,0,0,0.55)]" />
                 </div>
                 <p className="text-crema/80 text-sm leading-relaxed">
                   Case vacanze nel cuore di Aprica. 4 appartamenti accoglienti per 20 posti letto totali, a 800m dagli impianti sciistici.
