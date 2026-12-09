@@ -1,5 +1,6 @@
-@import '@fontsource/instrument-serif/400.css';
-@import '@fontsource/instrument-serif/400-italic.css';
+@import '@fontsource/eb-garamond/400.css';
+@import '@fontsource/eb-garamond/400-italic.css';
+@import '@fontsource/eb-garamond/500.css';
 @import '@fontsource/figtree/400.css';
 @import '@fontsource/figtree/600.css';
 @tailwind base;
@@ -219,8 +220,8 @@ button:focus-visible {
   pointer-events: none;
 }
 
-/* Instrument Serif ha un solo peso: niente grassetti finti */
-h1, h2, h3, .font-serif { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400 !important; font-synthesis: none; letter-spacing: -0.005em; }
+/* Titoli in EB Garamond, peso regolare */
+h1, h2, h3, .font-serif { font-family: 'EB Garamond', Georgia, serif; font-weight: 400 !important; font-synthesis: none; letter-spacing: -0.01em; }
 .bg-clip-text.text-transparent { background-image: none !important; color: #2A2420 !important; -webkit-text-fill-color: #2A2420; }
 .etichetta { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #9C5B2E; }
 

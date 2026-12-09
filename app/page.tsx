@@ -40,7 +40,7 @@ const estate = [
 ];
 
 const sezione = 'px-5 md:px-[5vw]';
-const titolo = 'font-serif text-[2.6rem] md:text-[4.25rem] leading-[1.02] text-inchiostro';
+const titolo = 'font-serif text-[2.3rem] md:text-[3.6rem] leading-[1.08] text-inchiostro';
 
 export default function HomePage() {
   const { appartamenti } = appartamentiData;
@@ -57,7 +57,7 @@ export default function HomePage() {
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-transparent via-30% to-black/55" aria-hidden="true" />
         <div className={`absolute inset-x-0 bottom-[14vh] md:bottom-[12vh] ${sezione} text-white`}>
-          <h1 className="font-serif text-[3.4rem] sm:text-7xl md:text-[7.5rem] leading-[0.92] max-w-5xl">
+          <h1 className="font-serif text-[2.9rem] sm:text-6xl md:text-[6.4rem] leading-[0.98] max-w-5xl">
             Uno chalet di larice,
             <br />
             <i>ai piedi del bosco</i>
@@ -187,7 +187,7 @@ export default function HomePage() {
         <div className={`${sezione} py-20 md:py-24 grid md:grid-cols-2 gap-8 items-end`}>
           <div>
             <span className="etichetta !text-[#D9A06A]">Contatti</span>
-            <h2 className="font-serif text-[2.6rem] md:text-[4.25rem] leading-[1.02] mt-4 !text-[#F6F2EB]">Scriveteci per le date</h2>
+            <h2 className="font-serif text-[2.3rem] md:text-[3.6rem] leading-[1.08] mt-4 !text-[#F6F2EB]">Scriveteci per le date</h2>
             <p className="mt-4 text-[17px] text-[#F6F2EB]/75 max-w-[48ch]">
               Diteci quando vorreste venire e in quanti siete. Vi risponde una persona, non un sistema di prenotazione.
             </p>

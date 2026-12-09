@@ -29,7 +29,7 @@ const config: Config = {
         },
       },
       fontFamily: {
-        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+        serif: ['"EB Garamond"', 'Georgia', 'serif'],
         sans: ['Figtree', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
