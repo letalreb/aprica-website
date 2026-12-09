@@ -16,7 +16,7 @@ export function generateOrganizationSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: 'Case Vacanze Holly-Wood',
+    name: 'Case Vacanze Chalet Holly-Wood',
     url: BASE_URL,
     logo: `${BASE_URL}/logo.png`,
     contactPoint: {
@@ -62,7 +62,7 @@ export function generateLodgingBusinessSchema(): LodgingBusiness {
   return {
     '@context': 'https://schema.org',
     '@type': 'LodgingBusiness',
-    name: 'Case Vacanze Holly-Wood',
+    name: 'Case Vacanze Chalet Holly-Wood',
     description:
       'Appartamenti indipendenti ad Aprica: 4 alloggi autonomi con ingresso proprio, senza reception né aree comuni condivise, per un totale di 20 posti letto. A 800 metri dagli impianti sciistici, con box auto privato e ogni comfort.',
     url: BASE_URL,

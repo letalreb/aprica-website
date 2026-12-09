@@ -65,7 +65,7 @@ export default function Testimonials() {
             Le Recensioni dei Nostri Ospiti
           </h2>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Scopri cosa dicono le famiglie e gli ospiti che hanno scelto Holly-Wood per le loro vacanze
+            Scopri cosa dicono le famiglie e gli ospiti che hanno scelto Chalet Holly-Wood per le loro vacanze
           </p>
         </div>
 

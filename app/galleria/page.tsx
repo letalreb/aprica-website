@@ -18,7 +18,7 @@ export const metadata: Metadata = {
         url: '/images/intro/IMG_20251220_163427.jpg',
         width: 1200,
         height: 630,
-        alt: 'Galleria foto Holly-Wood',
+        alt: 'Galleria foto Chalet Holly-Wood',
       },
     ],
   },
@@ -33,72 +33,72 @@ export const metadata: Metadata = {
 // Tutte le immagini disponibili organizzate per appartamento
 const allImages = [
   // Foto di dicembre 2026
-  { src: '/images/foto-2026/soggiorno-trilocale-scala.webp', alt: 'Soggiorno sotto le travi con la scala in legno e il muro in pietra - Holly-Wood' },
-  { src: '/images/foto-2026/cucina-trilocale.webp', alt: 'Cucina sotto le travi in legno, con pensili cannettati e muro in pietra - Holly-Wood' },
-  { src: '/images/foto-2026/mansarda-camera-matrimoniale.webp', alt: 'Camera matrimoniale in mansarda con travi in legno a vista - Holly-Wood' },
-  { src: '/images/foto-2026/mansarda-camera-dalla-porta.webp', alt: 'Camera in mansarda con lucernario - Holly-Wood' },
-  { src: '/images/foto-2026/mansarda-cameretta.webp', alt: 'Cameretta in mansarda con scrivania e letto singolo - Holly-Wood' },
-  { src: '/images/foto-2026/muro-pietra-dettaglio.webp', alt: 'Dettaglio del muro in pietra antica - Holly-Wood' },
-  { src: '/images/foto-2026/cucina-trilocale-muro-pietra.webp', alt: 'Cucina sotto le travi con il muro in pietra illuminato - Holly-Wood' },
-  { src: '/images/foto-2026/casa-luci-fiocchi-neve.webp', alt: 'La casa in larice con la recinzione della terrazza decorata di luci a fiocco di neve - Holly-Wood' },
-  { src: '/images/foto-2026/notte-albero-natale.webp', alt: 'La casa di sera, con l’albero di Natale e il braciere acceso sulla terrazza - Holly-Wood' },
-  { src: '/images/foto-2026/facciata-strada-sole.webp', alt: 'La casa vista dalla strada, con i box auto in legno - Holly-Wood' },
-  { src: '/images/foto-2026/camera-matrimoniale-larice.webp', alt: 'Camera matrimoniale con piumone alpino e armadio a specchio - Holly-Wood' },
-  { src: '/images/foto-2026/cucina-corridoio.webp', alt: 'Cucina con frigorifero e dispensa - Holly-Wood' },
-  { src: '/images/foto-2026/cucina-isola-porte.webp', alt: 'Cucina con penisola e mobile contenitore - Holly-Wood' },
-  { src: '/images/foto-2026/terrazza-fuoco-campanile.webp', alt: 'Braciere acceso sulla terrazza con vista sul paese e sul campanile - Holly-Wood' },
-  { src: '/images/foto-2026/terrazza-fuoco-tramonto.webp', alt: 'La terrazza al tramonto con le montagne innevate - Holly-Wood' },
-  { src: '/images/foto-2026/terrazza-luci-notte.webp', alt: 'La terrazza illuminata la sera - Holly-Wood' },
-  { src: '/images/foto-2026/soggiorno-divano-balcone.webp', alt: 'Soggiorno con divano e porta finestra sul balcone - Holly-Wood' },
-  { src: '/images/foto-2026/vista-dal-balcone.webp', alt: 'Vista sul paese e sulle montagne dal balcone - Holly-Wood' },
-  { src: '/images/foto-2026/cucina-soggiorno.webp', alt: 'Cucina e soggiorno con parquet in rovere - Holly-Wood' },
-  { src: '/images/foto-2026/tavolo-tv-muro-pietra.webp', alt: 'Zona pranzo con TV e muro in pietra a vista - Holly-Wood' },
-  { src: '/images/foto-2026/cucina-pensili-legno.webp', alt: 'Cucina con pensili in legno e piano a induzione - Holly-Wood' },
-  { src: '/images/foto-2026/cucina-muro-pietra.webp', alt: 'Cucina e muro in pietra a vista - Holly-Wood' },
+  { src: '/images/foto-2026/soggiorno-trilocale-scala.webp', alt: 'Soggiorno sotto le travi con la scala in legno e il muro in pietra - Chalet Holly-Wood' },
+  { src: '/images/foto-2026/cucina-trilocale.webp', alt: 'Cucina sotto le travi in legno, con pensili cannettati e muro in pietra - Chalet Holly-Wood' },
+  { src: '/images/foto-2026/mansarda-camera-matrimoniale.webp', alt: 'Camera matrimoniale in mansarda con travi in legno a vista - Chalet Holly-Wood' },
+  { src: '/images/foto-2026/mansarda-camera-dalla-porta.webp', alt: 'Camera in mansarda con lucernario - Chalet Holly-Wood' },
+  { src: '/images/foto-2026/mansarda-cameretta.webp', alt: 'Cameretta in mansarda con scrivania e letto singolo - Chalet Holly-Wood' },
+  { src: '/images/foto-2026/muro-pietra-dettaglio.webp', alt: 'Dettaglio del muro in pietra antica - Chalet Holly-Wood' },
+  { src: '/images/foto-2026/cucina-trilocale-muro-pietra.webp', alt: 'Cucina sotto le travi con il muro in pietra illuminato - Chalet Holly-Wood' },
+  { src: '/images/foto-2026/casa-luci-fiocchi-neve.webp', alt: 'La casa in larice con la recinzione della terrazza decorata di luci a fiocco di neve - Chalet Holly-Wood' },
+  { src: '/images/foto-2026/notte-albero-natale.webp', alt: 'La casa di sera, con l’albero di Natale e il braciere acceso sulla terrazza - Chalet Holly-Wood' },
+  { src: '/images/foto-2026/facciata-strada-sole.webp', alt: 'La casa vista dalla strada, con i box auto in legno - Chalet Holly-Wood' },
+  { src: '/images/foto-2026/camera-matrimoniale-larice.webp', alt: 'Camera matrimoniale con piumone alpino e armadio a specchio - Chalet Holly-Wood' },
+  { src: '/images/foto-2026/cucina-corridoio.webp', alt: 'Cucina con frigorifero e dispensa - Chalet Holly-Wood' },
+  { src: '/images/foto-2026/cucina-isola-porte.webp', alt: 'Cucina con penisola e mobile contenitore - Chalet Holly-Wood' },
+  { src: '/images/foto-2026/terrazza-fuoco-campanile.webp', alt: 'Braciere acceso sulla terrazza con vista sul paese e sul campanile - Chalet Holly-Wood' },
+  { src: '/images/foto-2026/terrazza-fuoco-tramonto.webp', alt: 'La terrazza al tramonto con le montagne innevate - Chalet Holly-Wood' },
+  { src: '/images/foto-2026/terrazza-luci-notte.webp', alt: 'La terrazza illuminata la sera - Chalet Holly-Wood' },
+  { src: '/images/foto-2026/soggiorno-divano-balcone.webp', alt: 'Soggiorno con divano e porta finestra sul balcone - Chalet Holly-Wood' },
+  { src: '/images/foto-2026/vista-dal-balcone.webp', alt: 'Vista sul paese e sulle montagne dal balcone - Chalet Holly-Wood' },
+  { src: '/images/foto-2026/cucina-soggiorno.webp', alt: 'Cucina e soggiorno con parquet in rovere - Chalet Holly-Wood' },
+  { src: '/images/foto-2026/tavolo-tv-muro-pietra.webp', alt: 'Zona pranzo con TV e muro in pietra a vista - Chalet Holly-Wood' },
+  { src: '/images/foto-2026/cucina-pensili-legno.webp', alt: 'Cucina con pensili in legno e piano a induzione - Chalet Holly-Wood' },
+  { src: '/images/foto-2026/cucina-muro-pietra.webp', alt: 'Cucina e muro in pietra a vista - Chalet Holly-Wood' },
   // Esterni (foto reali, novembre 2026 e estate)
-  { src: '/images/foto-2026/casa-autunno-balconi.webp', alt: 'La casa in larice con i balconi in legno, tra i boschi d’autunno - Holly-Wood' },
-  { src: '/images/esterni/terrazza-estate-relax.webp', alt: 'Terrazza con salotto esterno e vista sulla valle - Holly-Wood' },
-  { src: '/images/esterni/esterno-terrazza-autunno.webp', alt: 'Ingresso indipendente sulla terrazza - Holly-Wood' },
+  { src: '/images/foto-2026/casa-autunno-balconi.webp', alt: 'La casa in larice con i balconi in legno, tra i boschi d’autunno - Chalet Holly-Wood' },
+  { src: '/images/esterni/terrazza-estate-relax.webp', alt: 'Terrazza con salotto esterno e vista sulla valle - Chalet Holly-Wood' },
+  { src: '/images/esterni/esterno-terrazza-autunno.webp', alt: 'Ingresso indipendente sulla terrazza - Chalet Holly-Wood' },
   // Immagini intro / panoramiche
   {
     src: '/images/intro/IMG_20251220_144315.jpg',
-    alt: 'Vista panoramica degli appartamenti - Holly-Wood',
+    alt: 'Vista panoramica degli appartamenti - Chalet Holly-Wood',
   },
   {
     src: '/images/intro/IMG_20251220_163424.jpg',
-    alt: 'Esterno e vista montagna - Holly-Wood',
+    alt: 'Esterno e vista montagna - Chalet Holly-Wood',
   },
   {
     src: '/images/intro/IMG_20251220_163427.jpg',
-    alt: 'Vista appartamenti con terrazzo - Holly-Wood',
+    alt: 'Vista appartamenti con terrazzo - Chalet Holly-Wood',
   },
   {
     src: '/images/intro/IMG_20251220_163607.jpg',
-    alt: 'Vista esterna struttura - Holly-Wood',
+    alt: 'Vista esterna struttura - Chalet Holly-Wood',
   },
   {
     src: '/images/intro/WhatsApp Image 2026-01-12 at 22.33.59 (4).jpeg',
-    alt: 'Interni moderni degli appartamenti - Holly-Wood',
+    alt: 'Interni moderni degli appartamenti - Chalet Holly-Wood',
   },
   {
     src: '/images/intro/WhatsApp Image 2026-01-12 at 22.33.59 (5).jpeg',
-    alt: 'Zona living con vista - Holly-Wood',
+    alt: 'Zona living con vista - Chalet Holly-Wood',
   },
   {
     src: '/images/intro/WhatsApp Image 2026-01-12 at 22.33.59.jpeg',
-    alt: 'Cucina moderna attrezzata - Holly-Wood',
+    alt: 'Cucina moderna attrezzata - Chalet Holly-Wood',
   },
   {
     src: '/images/intro/WhatsApp Image 2026-01-12 at 22.34.00 (1).jpeg',
-    alt: 'Camera da letto accogliente - Holly-Wood',
+    alt: 'Camera da letto accogliente - Chalet Holly-Wood',
   },
   {
     src: '/images/intro/WhatsApp Image 2026-01-12 at 22.34.00 (10).jpeg',
-    alt: 'Spazi luminosi e confortevoli - Holly-Wood',
+    alt: 'Spazi luminosi e confortevoli - Chalet Holly-Wood',
   },
   {
     src: '/images/intro/WhatsApp Image 2026-01-12 at 22.34.00 (2).jpeg',
-    alt: 'Dettagli degli interni - Holly-Wood',
+    alt: 'Dettagli degli interni - Chalet Holly-Wood',
   },
   
   // Appartamento Larice (app1)
@@ -235,7 +235,7 @@ export default function GalleriaPage() {
         <div className="absolute inset-0">
           <Image
             src="/images/intro/IMG_20251220_163427.jpg"
-            alt="Galleria fotografica Holly-Wood"
+            alt="Galleria fotografica Chalet Holly-Wood"
             fill
             className="object-cover opacity-50"
             priority

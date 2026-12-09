@@ -37,7 +37,7 @@ export default function HomePage() {
       {/* 1. Apertura */}
       <FullPhoto
         src="/images/foto-2026/casa-autunno-balconi.webp"
-        alt="La casa Holly-Wood in larice, con i balconi in legno, tra i boschi d’autunno di Aprica"
+        alt="La casa Chalet Holly-Wood in larice, con i balconi in legno, tra i boschi d’autunno di Aprica"
         position="center 40%"
         priority
         tall

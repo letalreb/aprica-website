@@ -9,7 +9,7 @@ export default function MobileActionBar() {
         <a
           href="tel:+390342123456"
           className="flex flex-col items-center justify-center gap-1 py-3 text-crema active:bg-legno"
-          aria-label="Chiama Holly-Wood"
+          aria-label="Chiama Chalet Holly-Wood"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path
