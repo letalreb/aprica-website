@@ -246,7 +246,7 @@ export default function GalleriaPage() {
         <div className="container mx-auto px-4 text-center relative z-10">
           <div className="inline-block mb-4">
             <span className="inline-flex items-center px-4 py-2 rounded-full bg-white/20 backdrop-blur-sm text-white text-sm font-semibold">
-              📸 Galleria Fotografica
+              Galleria Fotografica
             </span>
           </div>
           <h1 className="text-5xl md:text-6xl font-bold mb-6 drop-shadow-lg">

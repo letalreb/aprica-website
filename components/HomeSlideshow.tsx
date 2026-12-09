@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 const slides = [
-  { src: '/images/foto-2026/notte-albero-natale.webp', caption: 'La terrazza la sera, sotto Natale' },
+  { src: '/images/foto-2026/terrazza-fuoco-campanile.webp', caption: 'Il braciere in terrazza, con il campanile di fronte' },
   { src: '/images/foto-2026/soggiorno-divano-balcone.webp', caption: 'Il soggiorno con la porta sul balcone' },
   { src: '/images/foto-2026/vista-dal-balcone.webp', caption: 'La vista dal balcone' },
   { src: '/images/foto-2026/casa-autunno-balconi.webp', caption: 'La casa in autunno' },
@@ -110,7 +110,7 @@ export default function HomeSlideshow() {
               </figure>
             );
           })}
-          <div className="absolute inset-3 border border-oro/50 pointer-events-none" aria-hidden="true" />
+          
 
           <button
             type="button"

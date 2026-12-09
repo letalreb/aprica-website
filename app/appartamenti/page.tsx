@@ -139,21 +139,21 @@ export default function AppartamentiPage() {
               </p>
             </div>
             <div className="bg-white p-6 rounded-xl shadow-lg text-center hover:shadow-2xl transition-shadow">
-              <div className="text-5xl mb-4">🍳</div>
+              <div className="text-5xl mb-4"></div>
               <h3 className="font-bold text-xl mb-2 text-mountain-pine">Cucina Completa</h3>
               <p className="text-gray-700">
                 Piano a induzione, pentole e stoviglie
               </p>
             </div>
             <div className="bg-white p-6 rounded-xl shadow-lg text-center hover:shadow-2xl transition-shadow">
-              <div className="text-5xl mb-4">🧊</div>
+              <div className="text-5xl mb-4"></div>
               <h3 className="font-bold text-xl mb-2 text-mountain-pine">Frigorifero</h3>
               <p className="text-gray-700">
                 Abbastanza grande per la spesa di una settimana
               </p>
             </div>
             <div className="bg-white p-6 rounded-xl shadow-lg text-center hover:shadow-2xl transition-shadow">
-              <div className="text-5xl mb-4">🌄</div>
+              <div className="text-5xl mb-4"></div>
               <h3 className="font-bold text-xl mb-2 text-mountain-pine">Terrazzo</h3>
               <p className="text-gray-700">
                 Terrazzo o balcone, con la montagna davanti
@@ -212,7 +212,7 @@ export default function AppartamentiPage() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 bg-green-500 text-white px-8 py-4 rounded-full font-bold hover:bg-green-600 transition-all transform hover:scale-105 shadow-lg"
               >
-                💬 WhatsApp
+                WhatsApp
               </a>
             </div>
           </div>

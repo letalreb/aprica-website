@@ -10,29 +10,31 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        notte: { DEFAULT: '#211D19', profonda: '#18150F' },
-        legno: '#2C2621',
-        crema: '#EDE6DA',
-        cenere: '#A99F91',
-        oro: { DEFAULT: '#D4A04A', chiaro: '#E3B867' },
-        larice: '#B8692E',
-        // alias storici: le pagine interne ereditano la palette scura
+        // Stile "Quiet luxury": crema, inchiostro caldo, accento larice
+        notte: { DEFAULT: '#F6F2EB', profonda: '#EDE5D8' },
+        legno: '#EFE7DA',
+        crema: '#2A2420',
+        cenere: '#7A6F64',
+        oro: { DEFAULT: '#9C5B2E', chiaro: '#B26B3A' },
+        larice: '#9C5B2E',
+        linea: '#DDD3C5',
+        inchiostro: '#2A2420',
         mountain: {
-          pine: '#2C2621',
-          wood: '#3A3029',
-          stone: '#A99F91',
-          sunset: '#D4A04A',
-          snow: '#211D19',
-          fog: '#3A3029',
+          pine: '#2A2420',
+          wood: '#9C5B2E',
+          stone: '#7A6F64',
+          sunset: '#9C5B2E',
+          snow: '#F6F2EB',
+          fog: '#EDE5D8',
         },
       },
       fontFamily: {
-        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-        sans: ['"Libre Franklin"', 'system-ui', 'sans-serif'],
+        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+        sans: ['Figtree', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
-        elegant: '0 18px 40px -18px rgba(0,0,0,0.7)',
-        'elegant-lg': '0 28px 60px -20px rgba(0,0,0,0.75)',
+        elegant: '0 18px 40px -18px rgba(42,36,32,0.35)',
+        'elegant-lg': '0 28px 60px -20px rgba(42,36,32,0.4)',
       },
     },
   },

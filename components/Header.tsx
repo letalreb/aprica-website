@@ -2,12 +2,15 @@
 
 
 import { useEffect, useRef, useState } from 'react';
+import { usePathname } from 'next/navigation';
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
   const lastScrollY = useRef(0);
+  const pathname = usePathname();
+  const isHome = pathname === '/' || pathname === '';
 
   const toggleMobileMenu = () => {
     setMobileMenuOpen(!mobileMenuOpen);
@@ -42,15 +45,19 @@ export default function Header() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Sulla foto d'apertura della home l'header è trasparente con testi bianchi
+  const onPhoto = isHome && !isScrolled && !mobileMenuOpen;
+  const tc = onPhoto ? 'text-white' : 'text-crema';
+
   return (
     <header
       role="banner"
       className={`fixed top-0 left-0 right-0 z-50 pt-safe transition-all duration-300 ease-out ${
         isHidden ? '-translate-y-full' : 'translate-y-0'
       } ${
-        isScrolled
-          ? 'bg-notte/95 backdrop-blur-md border-b border-oro/25'
-          : 'bg-transparent'
+        onPhoto
+          ? 'bg-gradient-to-b from-black/45 to-transparent'
+          : 'bg-notte/95 backdrop-blur-md border-b border-linea'
       }`}
     >
       <nav
@@ -60,7 +67,7 @@ export default function Header() {
       >
         <div className="flex justify-between items-center">
           <a href="/" aria-label="Torna alla home" className="hover:opacity-80 transition-opacity">
-            <img src="/images/brand/insegna-hollywood-header.webp" alt="Chalet Holly-Wood, case vacanza ad Aprica" width={420} height={177} className="h-12 md:h-16 w-auto drop-shadow-[0_4px_10px_rgba(0,0,0,0.5)]" />
+            <img src="/images/brand/insegna-hollywood-header.webp" alt="Chalet Holly-Wood, case vacanza ad Aprica" width={420} height={177} className="h-12 md:h-16 w-auto drop-shadow-[0_3px_8px_rgba(0,0,0,0.35)]" />
           </a>
 
           {/* Desktop Menu */}
@@ -69,7 +76,7 @@ export default function Header() {
               <a
                 href="/"
                 role="menuitem"
-                className="text-crema hover:text-oro transition-colors text-sm font-medium"
+                className={`${tc} hover:text-oro transition-colors text-[15px] tracking-[0.02em]`}
               >
                 Home
               </a>
@@ -78,7 +85,7 @@ export default function Header() {
               <a
                 href="/appartamenti"
                 role="menuitem"
-                className="text-crema hover:text-oro transition-colors text-sm font-medium"
+                className={`${tc} hover:text-oro transition-colors text-[15px] tracking-[0.02em]`}
               >
                 Appartamenti
               </a>
@@ -87,7 +94,7 @@ export default function Header() {
               <a
                 href="/galleria"
                 role="menuitem"
-                className="text-crema hover:text-oro transition-colors text-sm font-medium"
+                className={`${tc} hover:text-oro transition-colors text-[15px] tracking-[0.02em]`}
               >
                 Galleria
               </a>
@@ -96,7 +103,7 @@ export default function Header() {
               <a
                 href="/faq"
                 role="menuitem"
-                className="text-crema hover:text-oro transition-colors text-sm font-medium"
+                className={`${tc} hover:text-oro transition-colors text-[15px] tracking-[0.02em]`}
               >
                 FAQ
               </a>
@@ -105,7 +112,7 @@ export default function Header() {
               <a
                 href="mailto:info@apricamountainlodge.it"
                 role="menuitem"
-                className="border border-oro text-oro px-5 py-2 hover:bg-oro hover:text-notte text-sm font-semibold"
+                className={`border ${onPhoto ? 'border-white text-white hover:bg-white hover:text-inchiostro' : 'border-oro text-oro hover:bg-oro hover:text-white'} px-5 py-2.5 text-xs uppercase tracking-[0.14em]`}
               >
                 Contatti
               </a>
@@ -114,23 +121,23 @@ export default function Header() {
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden flex flex-col gap-1.5 p-2 focus:outline-none focus:ring-2 focus:ring-white rounded"
+            className="md:hidden flex flex-col gap-1.5 p-2 focus:outline-none focus:ring-2 focus:ring-oro rounded"
             onClick={toggleMobileMenu}
             aria-label={mobileMenuOpen ? 'Chiudi menu' : 'Apri menu'}
             aria-expanded={mobileMenuOpen}
           >
             <span
-              className={`block h-0.5 w-6 bg-crema transition-all duration-300 ${
+              className={`block h-0.5 w-6 ${onPhoto ? 'bg-white' : 'bg-crema'} transition-all duration-300 ${
                 mobileMenuOpen ? 'rotate-45 translate-y-2' : ''
               }`}
             ></span>
             <span
-              className={`block h-0.5 w-6 bg-crema transition-all duration-300 ${
+              className={`block h-0.5 w-6 ${onPhoto ? 'bg-white' : 'bg-crema'} transition-all duration-300 ${
                 mobileMenuOpen ? 'opacity-0' : ''
               }`}
             ></span>
             <span
-              className={`block h-0.5 w-6 bg-crema transition-all duration-300 ${
+              className={`block h-0.5 w-6 ${onPhoto ? 'bg-white' : 'bg-crema'} transition-all duration-300 ${
                 mobileMenuOpen ? '-rotate-45 -translate-y-2' : ''
               }`}
             ></span>
@@ -189,7 +196,7 @@ export default function Header() {
                 href="mailto:info@apricamountainlodge.it"
                 role="menuitem"
                 onClick={closeMobileMenu}
-                className="block bg-oro text-notte px-5 py-3 text-base font-semibold text-center"
+                className="block bg-oro text-white px-5 py-3 text-base font-semibold text-center"
               >
                 Contatti
               </a>

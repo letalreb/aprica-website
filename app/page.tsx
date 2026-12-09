@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import appartamentiData from '@/data/appartamenti.json';
 import locales from '@/locales/it.json';
-import FullPhoto from '@/components/FullPhoto';
+import BookingBar from '@/components/BookingBar';
 import HomeSlideshow from '@/components/HomeSlideshow';
 
 export const metadata: Metadata = {
@@ -26,200 +26,170 @@ const distanze = [
   { luogo: 'Trenino del Bernina', valore: '35 km', nota: 'Patrimonio UNESCO, partenza da Tirano' },
 ];
 
-const kicker = 'mt-4 flex flex-wrap gap-x-6 gap-y-1 text-oro font-semibold';
+const inverno = [
+  'Oltre 50 km di piste in quattro zone collegate, dalle azzurre per chi inizia alle nere della Magnolta.',
+  'Scuole sci, snowpark per i bambini e campetti con skilift per i primi passi sulla neve.',
+  'Fondo verso Pian di Gembro e Trivigno, ciaspolate nel bosco, pattinaggio sul ghiaccio.',
+  'La sera si scia ancora: la Superpanoramica al Baradello è illuminata.',
+];
+const estate = [
+  'Sentieri nel bosco, la cabinovia verso la Magnolta e il lago Palabione.',
+  'La riserva naturale di Pian di Gembro, a piedi, a cavallo o in fat bike.',
+  'L’Osservatorio eco-faunistico, con camosci, stambecchi e orsi bruni: visite guidate su prenotazione.',
+  'Il Passo del Mortirolo per chi va in bici, il tiro con l’arco per i bambini dai 5 anni.',
+];
+
+const sezione = 'px-5 md:px-[5vw]';
+const titolo = 'font-serif text-[2.6rem] md:text-[4.25rem] leading-[1.02] text-inchiostro';
 
 export default function HomePage() {
   const { appartamenti } = appartamentiData;
-  const totalBeds = appartamenti.reduce((sum, apt) => sum + apt.postiLetto, 0);
 
   return (
     <>
-      {/* 1. Apertura */}
-      <FullPhoto
-        src="/images/foto-2026/casa-autunno-balconi.webp"
-        alt="La casa Chalet Holly-Wood in larice, con i balconi in legno, tra i boschi d’autunno di Aprica"
-        position="center 40%"
-        priority
-        tall
-      >
-        <h1 className="font-serif text-crema text-[3.25rem] sm:text-7xl lg:text-[7rem] font-medium leading-[0.92] tracking-[-0.01em] max-w-5xl text-balance">
-          Uno chalet di larice ai piedi del bosco
-        </h1>
-        <p className="mt-5 max-w-xl text-lg text-crema/85 leading-relaxed">
-          Quattro appartamenti, ognuno con la sua porta, il suo box e il suo pezzo di terrazzo. Le piste sono a dieci minuti a piedi.
-        </p>
-        <div className="mt-8 flex flex-col sm:flex-row gap-3">
-          <a href="#appartamenti" className="inline-flex justify-center bg-oro text-notte px-8 py-4 font-semibold hover:bg-oro-chiaro">
-            Vedi gli appartamenti
-          </a>
-          <a
-            href="mailto:info@apricamountainlodge.it"
-            className="inline-flex justify-center border border-crema/50 text-crema px-8 py-4 font-semibold hover:border-oro hover:text-oro"
-          >
-            Chiedi le date libere
-          </a>
-        </div>
-      </FullPhoto>
-
-      {/* 2. Testo */}
-      <section className="container mx-auto px-6 md:px-12 py-16 md:py-28">
-        <div className="grid md:grid-cols-2 gap-8 md:gap-20 items-start">
-          <h2 className="font-serif text-[2.6rem] md:text-6xl font-medium leading-[1.02] text-balance">
-            Ogni appartamento è una casa a sé
-          </h2>
-          <div className="space-y-5 text-lg leading-[1.7] text-crema/80 max-w-[58ch]">
-            <p>{locales.home.intro}</p>
-            <p>{locales.home.description1}</p>
-          </div>
+      {/* Apertura */}
+      <section className="relative h-[100svh] min-h-[620px] overflow-hidden bg-inchiostro">
+        <img
+          src="/images/foto-2026/casa-autunno-balconi.webp"
+          alt="La casa Chalet Holly-Wood in larice, con i balconi in legno, tra i boschi d’autunno di Aprica"
+          fetchPriority="high"
+          className="absolute inset-0 h-full w-full object-cover object-[center_40%]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-transparent via-30% to-black/55" aria-hidden="true" />
+        <div className={`absolute inset-x-0 bottom-[14vh] md:bottom-[12vh] ${sezione} text-white`}>
+          <h1 className="font-serif text-[3.4rem] sm:text-7xl md:text-[7.5rem] leading-[0.92] max-w-5xl">
+            Uno chalet di larice,
+            <br />
+            <i>ai piedi del bosco</i>
+          </h1>
+          <p className="mt-5 max-w-[44ch] text-[17px] text-white/90">
+            Quattro appartamenti indipendenti ad Aprica. Le piste a dieci minuti a piedi, la valle davanti.
+          </p>
         </div>
       </section>
 
-      {/* Slideshow */}
-      <HomeSlideshow />
+      <BookingBar />
 
-      {/* 3. Terrazza */}
-      <FullPhoto
-        src="/images/foto-2026/terrazza-fuoco-campanile.webp"
-        alt="Il braciere acceso sulla terrazza, con il paese e il campanile sullo sfondo"
-        position="center 55%"
-        split
-      >
-        <h2 className="font-serif text-crema text-[2.75rem] md:text-7xl font-medium leading-[0.98] max-w-3xl text-balance">
-          La terrazza, con il campanile di fronte
-        </h2>
-        <p className="mt-4 max-w-xl text-lg text-crema/85">
-          Ogni appartamento ha il suo terrazzo o spazio esterno. Dietro c’è il bosco, davanti il paese e la valle.
-        </p>
-        <div className={kicker}>
-          <span>{totalBeds} posti letto</span>
-          <span>{appartamenti.length} appartamenti</span>
-          <span>Box privato</span>
+      {/* Introduzione */}
+      <section className={`${sezione} py-20 md:py-28 grid md:grid-cols-2 gap-8 md:gap-[6vw] items-end`}>
+        <div>
+          <span className="etichetta">Chalet Holly-Wood · Aprica</span>
+          <h2 className={`${titolo} mt-4`}>Ogni appartamento ha la sua porta, il suo box, il suo pezzo di terrazzo.</h2>
         </div>
-      </FullPhoto>
+        <div className="space-y-4 text-[17px] leading-[1.7] text-cenere max-w-[52ch]">
+          <p>{locales.home.intro}</p>
+          <p>{locales.home.description1}</p>
+        </div>
+      </section>
 
-      {/* 4. Dotazioni */}
-      <section className="container mx-auto px-6 md:px-12 py-16 md:py-24">
-        <div className="grid md:grid-cols-2 gap-8 md:gap-20">
-          <h2 className="font-serif text-[2.6rem] md:text-6xl font-medium leading-[1.02]">In ogni appartamento</h2>
-          <ul className="grid sm:grid-cols-2 gap-x-10 border-t border-oro/25">
-            {dotazioni.map((d) => (
-              <li key={d} className="flex items-center gap-4 py-4 border-b border-oro/25 text-lg text-crema/90">
-                <span className="block h-2 w-2 rotate-45 border border-oro shrink-0" aria-hidden="true" />
-                {d}
-              </li>
-            ))}
-          </ul>
+      {/* Appartamenti */}
+      <section id="appartamenti" className={`${sezione} pb-20 md:pb-28 scroll-mt-24`}>
+        <span className="etichetta">Gli appartamenti</span>
+        <div className="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-x-4 md:gap-x-6 gap-y-10">
+          {appartamenti.map((apt) => {
+            const nome = apt.nome.replace(/^Appartamento\s+/i, '');
+            const tipo = apt.postiLetto <= 4 ? 'Bilocale' : 'Trilocale';
+            return (
+              <a key={apt.slug} href={`/appartamento/${apt.slug}`} className="group">
+                <div className="overflow-hidden">
+                  <img
+                    src={apt.image}
+                    alt={`${apt.nome}: interni`}
+                    loading="lazy"
+                    className="w-full aspect-[3/4] object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                  />
+                </div>
+                <h3 className="font-serif text-[1.9rem] md:text-[2.1rem] mt-4 leading-none group-hover:text-oro transition-colors">{nome}</h3>
+                <p className="mt-2 text-sm text-cenere">
+                  {tipo} · {apt.postiLetto} ospiti · {apt.superficieMq} m²
+                </p>
+              </a>
+            );
+          })}
         </div>
       </section>
 
       {/* Aprica tutto l'anno */}
-      <section aria-labelledby="stagioni-heading" className="bg-legno border-y border-oro/30">
-        <div className="container mx-auto px-6 md:px-12 py-16 md:py-24">
-          <h2 id="stagioni-heading" className="font-serif text-[2.6rem] md:text-6xl font-medium leading-[1.02] max-w-3xl">
-            Aprica, tutto l’anno
-          </h2>
-          <p className="mt-5 text-lg text-crema/80 max-w-[60ch] leading-relaxed">
-            Si viene per la neve e si torna d’estate, o il contrario. Per le famiglie, per chi fa sport, per chi vuole solo staccare.
-          </p>
-          <div className="mt-12 grid md:grid-cols-2 gap-x-16 gap-y-12">
-            <div className="border-t border-oro/40 pt-6">
-              <h3 className="font-serif text-4xl text-oro">D’inverno</h3>
-              <ul className="mt-5 space-y-3 text-lg text-crema/85 leading-relaxed">
-                <li>Oltre 50 km di piste in quattro zone collegate, dalle azzurre per chi inizia alle nere della Magnolta.</li>
-                <li>Scuole sci, snowpark per i bambini e campetti con skilift per i primi passi sulla neve.</li>
-                <li>Sci di fondo verso Pian di Gembro e Trivigno, ciaspolate nel bosco, pattinaggio sul ghiaccio.</li>
-                <li>La sera si scia ancora: la Superpanoramica al Baradello è illuminata.</li>
-              </ul>
-            </div>
-            <div className="border-t border-oro/40 pt-6">
-              <h3 className="font-serif text-4xl text-oro">D’estate</h3>
-              <ul className="mt-5 space-y-3 text-lg text-crema/85 leading-relaxed">
-                <li>Sentieri nel bosco, la cabinovia verso la Magnolta e il lago Palabione, il panorama dal Monte della Croce al tramonto.</li>
-                <li>La riserva naturale di Pian di Gembro, a piedi, a cavallo o in fat bike.</li>
-                <li>L’Osservatorio eco-faunistico, con camosci, stambecchi e orsi bruni: visite guidate al mattino, su prenotazione.</li>
-                <li>Il Passo del Mortirolo per chi va in bici, il tiro con l’arco per i bambini dai 5 anni, il parco giochi lungo il torrente.</li>
-              </ul>
-            </div>
+      <section className="grid md:grid-cols-[1.15fr_1fr] md:min-h-[85vh] bg-notte-profonda" aria-labelledby="stagioni">
+        <img
+          src="/images/foto-2026/notte-albero-natale.webp"
+          alt="La terrazza addobbata per Natale, con l’albero illuminato, le lanterne e il braciere acceso"
+          loading="lazy"
+          className="w-full h-[62vh] md:h-full object-cover"
+        />
+        <div className={`${sezione} md:px-[5vw] py-16 md:py-24 flex flex-col justify-center`}>
+          <span className="etichetta">Aprica, tutto l’anno</span>
+          <h2 id="stagioni" className={`${titolo} mt-4`}>D’inverno sulle piste, d’estate nei boschi.</h2>
+          <div className="mt-10 grid sm:grid-cols-2 gap-8">
+            {[
+              ['Inverno', inverno],
+              ['Estate', estate],
+            ].map(([t, lista]) => (
+              <div key={t as string}>
+                <h3 className="font-serif text-[1.75rem] border-t border-linea pt-3">{t as string}</h3>
+                <ul className="mt-3 space-y-2.5 text-[15px] leading-relaxed text-cenere">
+                  {(lista as string[]).map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* 5. Appartamenti */}
-      <div id="appartamenti" className="scroll-mt-20">
-        <FullPhoto
-          src="/images/foto-2026/casa-autunno-balconi-dettaglio.webp"
-          alt="Facciata con i balconi in legno degli appartamenti"
-          position="center 55%"
-        >
-          <h2 className="font-serif text-crema text-[2.75rem] md:text-7xl font-medium leading-[0.98]">Gli appartamenti</h2>
-          <p className="mt-4 max-w-xl text-lg text-crema/85">
-            Larice e Betulla, bilocali da quattro posti; Cembro e Abete, trilocali da sei. Scegliete in base a quanti siete: le dotazioni sono le stesse.
-          </p>
-        </FullPhoto>
-      </div>
-      <section aria-label="Elenco appartamenti" className="container mx-auto px-6 md:px-12 pb-16 md:pb-24">
-        <ul className="border-t border-oro/25 md:grid md:grid-cols-2 md:gap-x-16">
-          {appartamenti.map((apt) => (
-            <li key={apt.slug} className="border-b border-oro/25">
-              <a href={`/appartamento/${apt.slug}`} className="group grid grid-cols-[112px_1fr] md:grid-cols-[160px_1fr] gap-5 py-6 items-center">
-                <img
-                  src={apt.image}
-                  alt={`${apt.nome}: interni`}
-                  loading="lazy"
-                  className="h-24 w-28 md:h-32 md:w-40 object-cover brightness-90 group-hover:brightness-100 transition"
-                />
+      {/* Foto */}
+      <HomeSlideshow />
+
+      {/* Dotazioni */}
+      <section className={`${sezione} py-20 md:py-24 grid md:grid-cols-2 gap-8 md:gap-[6vw]`}>
+        <div>
+          <span className="etichetta">Dotazioni</span>
+          <h2 className={`${titolo} mt-4`}>In ogni appartamento</h2>
+        </div>
+        <ul className="grid sm:grid-cols-2 gap-x-10 border-t border-linea">
+          {dotazioni.map((d) => (
+            <li key={d} className="py-4 border-b border-linea text-[17px]">
+              {d}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* Posizione */}
+      <section className="grid md:grid-cols-2 bg-notte-profonda" aria-labelledby="posizione">
+        <div className={`${sezione} py-16 md:py-24 flex flex-col justify-center order-2 md:order-1`}>
+          <span className="etichetta">Dove si trova</span>
+          <h2 id="posizione" className={`${titolo} mt-4`}>A dieci minuti a piedi dalle piste</h2>
+          <ul className="mt-8 border-t border-linea">
+            {distanze.map((d) => (
+              <li key={d.luogo} className="flex items-baseline justify-between gap-6 py-4 border-b border-linea">
                 <div>
-                  <div className="flex items-baseline justify-between gap-4">
-                    <h3 className="font-serif text-3xl font-medium text-crema group-hover:text-oro transition-colors leading-none">
-                      {apt.nome.replace(/^Appartamento\s+/i, '')}
-                    </h3>
-                  </div>
-                  <p className="mt-2 text-cenere">
-                    {apt.postiLetto} ospiti, {apt.superficieMq} m²
-                  </p>
-                  <p className="mt-1 text-crema/70 line-clamp-1">{apt.descrizione}</p>
+                  <p className="font-serif text-2xl">{d.luogo}</p>
+                  <p className="text-sm text-cenere">{d.nota}</p>
                 </div>
-              </a>
-            </li>
-          ))}
-        </ul>
+                <span className="font-serif text-3xl text-oro whitespace-nowrap">{d.valore}</span>
+              </li>
+            ))}
+          </ul>
+          <address className="mt-6 not-italic text-cenere">Via Valtellina 74, 23031 Aprica (SO)</address>
+        </div>
+        <img
+          src="/images/esterni/esterno-terrazza-autunno.webp"
+          alt="Il retro della casa con l’ingresso indipendente sulla terrazza"
+          loading="lazy"
+          className="w-full h-[60vh] md:h-full object-cover order-1 md:order-2"
+        />
       </section>
 
-      {/* 6. Posizione */}
-      <FullPhoto
-        src="/images/esterni/esterno-terrazza-autunno.webp"
-        alt="Il lato della casa con l'ingresso indipendente, in autunno"
-        position="center 40%"
-        split
-      >
-        <h2 className="font-serif text-crema text-[2.75rem] md:text-7xl font-medium leading-[0.98] max-w-3xl">
-          A dieci minuti a piedi dalle piste
-        </h2>
-        <p className="mt-4 max-w-xl text-lg text-crema/85">
-          Si esce di casa con gli sci in spalla e si arriva alla funivia. Il centro è a 200 metri, il bar proprio sotto casa.
-        </p>
-      </FullPhoto>
-      <section aria-labelledby="location-heading" className="container mx-auto px-6 md:px-12 pb-16 md:pb-24">
-        <h2 id="location-heading" className="sr-only">Distanze</h2>
-        <ul className="border-t border-oro/25 md:grid md:grid-cols-3 md:gap-x-12">
-          {distanze.map((d) => (
-            <li key={d.luogo} className="py-6 border-b border-oro/25">
-              <span className="font-serif text-4xl text-oro">{d.valore}</span>
-              <h3 className="mt-1 font-serif text-2xl text-crema">{d.luogo}</h3>
-              <p className="text-cenere">{d.nota}</p>
-            </li>
-          ))}
-        </ul>
-        <address className="mt-6 not-italic text-cenere">Via Valtellina 74, 23031 Aprica (SO)</address>
-      </section>
-
-      {/* 7. Contatti */}
-      <section className="bg-notte-profonda border-t border-oro/30">
-        <div className="container mx-auto px-6 md:px-12 py-16 md:py-24 grid md:grid-cols-2 gap-8 items-end">
+      {/* Contatti */}
+      <section className="bg-inchiostro text-[#F6F2EB]">
+        <div className={`${sezione} py-20 md:py-24 grid md:grid-cols-2 gap-8 items-end`}>
           <div>
-            <h2 className="font-serif text-[2.6rem] md:text-6xl font-medium leading-[1.02]">Scriveteci per le date</h2>
-            <p className="mt-4 text-lg text-crema/80 max-w-[48ch]">
-              Diteci le date e in quanti siete. Vi risponde una persona, non un sistema di prenotazione.
+            <span className="etichetta !text-[#D9A06A]">Contatti</span>
+            <h2 className="font-serif text-[2.6rem] md:text-[4.25rem] leading-[1.02] mt-4 !text-[#F6F2EB]">Scriveteci per le date</h2>
+            <p className="mt-4 text-[17px] text-[#F6F2EB]/75 max-w-[48ch]">
+              Diteci quando vorreste venire e in quanti siete. Vi risponde una persona, non un sistema di prenotazione.
             </p>
           </div>
           <div className="flex flex-col sm:flex-row gap-3 md:justify-end">
@@ -227,13 +197,13 @@ export default function HomePage() {
               href="https://wa.me/393331234567"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex justify-center bg-oro text-notte px-8 py-4 font-semibold hover:bg-oro-chiaro"
+              className="inline-flex justify-center bg-oro hover:bg-oro-chiaro text-white px-8 py-4 text-[13px] tracking-[0.14em] uppercase"
             >
               Scrivi su WhatsApp
             </a>
             <a
               href="mailto:info@apricamountainlodge.it"
-              className="inline-flex justify-center border border-crema/50 px-8 py-4 font-semibold hover:border-oro hover:text-oro"
+              className="inline-flex justify-center border border-[#F6F2EB]/60 px-8 py-4 text-[13px] tracking-[0.14em] uppercase hover:border-white"
             >
               Invia un’email
             </a>

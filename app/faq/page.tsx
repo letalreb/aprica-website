@@ -87,7 +87,7 @@ export default function FAQPage() {
         <div className="container mx-auto px-4 text-center relative z-10">
           <div className="inline-block mb-4">
             <span className="inline-flex items-center px-4 py-2 rounded-full bg-white/20 backdrop-blur-sm text-white text-sm font-semibold">
-              ❓ Domande e Risposte
+              Domande e Risposte
             </span>
           </div>
           <h1 className="text-5xl md:text-6xl font-bold mb-6 drop-shadow-lg">
@@ -124,7 +124,7 @@ export default function FAQPage() {
           <div className="relative glass border-2 border-white/20 rounded-3xl p-10 shadow-2xl text-center">
             <div className="inline-block mb-4">
               <span className="inline-flex items-center px-4 py-2 rounded-full bg-mountain-sunset/20 text-mountain-sunset text-sm font-bold backdrop-blur-sm">
-                💬 Assistenza
+                Assistenza
               </span>
             </div>
             <h2 className="text-3xl font-bold mb-4 bg-gradient-to-r from-mountain-pine to-mountain-wood bg-clip-text text-transparent">Altre Domande?</h2>
@@ -134,7 +134,7 @@ export default function FAQPage() {
                 href="mailto:info@apricamountainlodge.it"
                 className="bg-gradient-to-r from-mountain-pine to-mountain-wood text-white px-8 py-4 rounded-full font-bold hover:shadow-2xl transition-all duration-500 transform hover:scale-105"
               >
-                📧 Email
+                Email
               </a>
               <a
                 href="https://wa.me/393331234567"
@@ -142,7 +142,7 @@ export default function FAQPage() {
                 rel="noopener noreferrer"
                 className="bg-gradient-to-r from-green-500 to-green-600 text-white px-8 py-4 rounded-full font-bold hover:shadow-2xl transition-all duration-500 transform hover:scale-105"
               >
-                💬 WhatsApp
+                WhatsApp
               </a>
               <a
                 href="https://t.me/+393331234567"
@@ -150,13 +150,13 @@ export default function FAQPage() {
                 rel="noopener noreferrer"
                 className="bg-gradient-to-r from-blue-500 to-blue-600 text-white px-8 py-4 rounded-full font-bold hover:shadow-2xl transition-all duration-500 transform hover:scale-105"
               >
-                ✈️ Telegram
+                Telegram
               </a>
               <a
                 href="tel:+390342123456"
                 className="bg-gradient-to-r from-gray-800 to-gray-900 text-white px-8 py-4 rounded-full font-bold hover:shadow-2xl transition-all duration-500 transform hover:scale-105"
               >
-                📞 Chiama Ora
+                Chiama Ora
               </a>
             </div>
           </div>

@@ -168,7 +168,7 @@ export default function AppartamentoPage({ params }: { params: { slug: string } 
             id="data-summary-heading"
             className="text-2xl md:text-3xl font-bold mb-6 text-mountain-pine"
           >
-            📊 Informazioni Principali
+            Informazioni Principali
           </h2>
           <dl className="grid md:grid-cols-2 gap-6 text-gray-800">
             <div>
@@ -286,19 +286,19 @@ export default function AppartamentoPage({ params }: { params: { slug: string } 
         </aside>
 
         {/* CTA Section */}
-        <section className="bg-gradient-to-br from-mountain-pine to-mountain-wood text-white p-8 rounded-lg text-center shadow-lg">
-          <h2 className="text-2xl md:text-3xl font-bold mb-4">Prenota {apartment.nome}</h2>
-          <p className="mb-6 text-gray-100">
+        <section className="bg-notte-profonda text-inchiostro p-8 md:p-12 text-center border border-linea">
+          <h2 className="text-3xl md:text-5xl mb-4">Prenota {apartment.nome}</h2>
+          <p className="mb-6 text-cenere">
             Diteci le date e in quanti siete: vi rispondiamo con disponibilità e
             prezzo.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
               href="mailto:info@apricamountainlodge.it"
-              className="inline-flex items-center justify-center gap-2 bg-white text-mountain-pine px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition shadow-md"
+              className="inline-flex items-center justify-center gap-2 border border-inchiostro text-inchiostro px-6 py-3 font-semibold hover:bg-gray-100 transition shadow-md"
               aria-label="Invia una email a info@apricamountainlodge.it"
             >
-              📧 Invia Email
+              Invia Email
             </a>
             <a
               href="https://wa.me/393331234567"
@@ -306,7 +306,7 @@ export default function AppartamentoPage({ params }: { params: { slug: string } 
               rel="noopener noreferrer"
               className="bg-green-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-600 transition"
             >
-              💬 WhatsApp
+              WhatsApp
             </a>
             <a
               href="https://t.me/+393331234567"
@@ -315,13 +315,13 @@ export default function AppartamentoPage({ params }: { params: { slug: string } 
               className="bg-blue-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-600 transition"
               aria-label="Contattaci su Telegram"
             >
-              ✈️ Telegram
+              Telegram
             </a>
             <a
               href="tel:+390342123456"
               className="bg-gray-800 text-white px-6 py-3 rounded-lg font-semibold hover:bg-gray-700 transition"
             >
-              📞 Chiama Ora
+              Chiama Ora
             </a>
           </div>
         </section>
