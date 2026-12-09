@@ -40,7 +40,6 @@ const allImages = [
   { src: '/images/foto-2026/cucina-trilocale-muro-pietra.webp', alt: 'Cucina sotto le travi con il muro in pietra illuminato - Holly-Wood' },
   { src: '/images/foto-2026/casa-luci-fiocchi-neve.webp', alt: 'La casa in larice con la recinzione della terrazza decorata di luci a fiocco di neve - Holly-Wood' },
   { src: '/images/foto-2026/notte-albero-natale.webp', alt: 'La casa di sera, con l’albero di Natale e il braciere acceso sulla terrazza - Holly-Wood' },
-  { src: '/images/foto-2026/notte-terrazza-braciere.webp', alt: 'La facciata in larice illuminata di sera, con il braciere sulla terrazza - Holly-Wood' },
   { src: '/images/foto-2026/facciata-strada-sole.webp', alt: 'La casa vista dalla strada, con i box auto in legno - Holly-Wood' },
   { src: '/images/foto-2026/camera-matrimoniale-larice.webp', alt: 'Camera matrimoniale con armadio a specchio - Holly-Wood' },
   { src: '/images/foto-2026/cucina-corridoio.webp', alt: 'Cucina con frigorifero e dispensa - Holly-Wood' },
