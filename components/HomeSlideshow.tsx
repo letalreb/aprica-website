@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 const slides = [
+  { src: '/images/foto-2026/notte-albero-natale.webp', caption: 'La terrazza la sera, sotto Natale' },
   { src: '/images/foto-2026/soggiorno-divano-balcone.webp', caption: 'Il soggiorno con la porta sul balcone' },
   { src: '/images/foto-2026/vista-dal-balcone.webp', caption: 'La vista dal balcone' },
   { src: '/images/esterni/chalet-foliage-autunno.webp', caption: 'Lo chalet in autunno' },
@@ -10,7 +11,8 @@ const slides = [
   { src: '/images/foto-2026/tavolo-tv-muro-pietra.webp', caption: 'Il tavolo e il muro in pietra' },
   { src: '/images/foto-2026/terrazza-fuoco-tramonto.webp', caption: 'La terrazza al tramonto' },
   { src: '/images/foto-2026/cucina-pensili-legno.webp', caption: 'La cucina' },
-  { src: '/images/slideshow/camera-matrimoniale.webp', caption: 'La camera matrimoniale' },
+  { src: '/images/foto-2026/cucina-corridoio.webp', caption: 'La cucina, dal lato del frigorifero' },
+  { src: '/images/foto-2026/camera-matrimoniale-larice.webp', caption: 'La camera matrimoniale' },
   { src: '/images/foto-2026/terrazza-luci-notte.webp', caption: 'La terrazza di sera' },
   { src: '/images/esterni/terrazza-estate-relax.webp', caption: 'La terrazza d’estate' },
   { src: '/images/slideshow/camera-mansarda.webp', caption: 'La camera in mansarda' },

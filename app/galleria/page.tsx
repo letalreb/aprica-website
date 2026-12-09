@@ -33,6 +33,13 @@ export const metadata: Metadata = {
 // Tutte le immagini disponibili organizzate per appartamento
 const allImages = [
   // Foto di dicembre 2026
+  { src: '/images/foto-2026/casa-luci-fiocchi-neve.webp', alt: 'La casa in larice con la recinzione della terrazza decorata di luci a fiocco di neve - Holly-Wood' },
+  { src: '/images/foto-2026/notte-albero-natale.webp', alt: 'La casa di sera, con l’albero di Natale e il braciere acceso sulla terrazza - Holly-Wood' },
+  { src: '/images/foto-2026/notte-terrazza-braciere.webp', alt: 'La facciata in larice illuminata di sera, con il braciere sulla terrazza - Holly-Wood' },
+  { src: '/images/foto-2026/facciata-strada-sole.webp', alt: 'La casa vista dalla strada, con i box auto in legno - Holly-Wood' },
+  { src: '/images/foto-2026/camera-matrimoniale-larice.webp', alt: 'Camera matrimoniale con armadio a specchio - Holly-Wood' },
+  { src: '/images/foto-2026/cucina-corridoio.webp', alt: 'Cucina con frigorifero e dispensa - Holly-Wood' },
+  { src: '/images/foto-2026/cucina-isola-porte.webp', alt: 'Cucina con penisola e mobile contenitore - Holly-Wood' },
   { src: '/images/foto-2026/terrazza-fuoco-campanile.webp', alt: 'Braciere acceso sulla terrazza con vista sul paese e sul campanile - Holly-Wood' },
   { src: '/images/foto-2026/terrazza-fuoco-tramonto.webp', alt: 'La terrazza al tramonto con le montagne innevate - Holly-Wood' },
   { src: '/images/foto-2026/terrazza-luci-notte.webp', alt: 'La terrazza illuminata la sera - Holly-Wood' },
