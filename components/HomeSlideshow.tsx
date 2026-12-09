@@ -16,6 +16,7 @@ const slides = [
   { src: '/images/foto-2026/terrazza-luci-notte.webp', caption: 'La terrazza di sera' },
   { src: '/images/esterni/terrazza-estate-relax.webp', caption: 'La terrazza d’estate' },
   { src: '/images/foto-2026/mansarda-camera-matrimoniale.webp', caption: 'La camera sotto le travi' },
+  { src: '/images/foto-2026/cucina-trilocale.webp', caption: 'La cucina sotto le travi, con il muro in pietra' },
 ];
 
 const INTERVAL = 5500;
