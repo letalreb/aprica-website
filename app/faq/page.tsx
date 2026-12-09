@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/images/panorama-passo-mortirolo-aprica-hd.jpg',
+        url: '/images/og-chalet-holly-wood.jpg',
         width: 1200,
         height: 630,
         alt: 'FAQ Chalet Holly-Wood',
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Domande Frequenti - Appartamenti Indipendenti Aprica',
     description: 'Prezzi, check-in, dotazioni e distanze dei nostri appartamenti indipendenti ad Aprica.',
-    images: ['/images/panorama-passo-mortirolo-aprica-hd.jpg'],
+    images: ['/images/og-chalet-holly-wood.jpg'],
   },
 };
 

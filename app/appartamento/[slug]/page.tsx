@@ -52,7 +52,7 @@ export async function generateMetadata({
       type: 'website',
       images: [
         {
-          url: apartment.image || '/images/panorama-passo-mortirolo-aprica-hd.jpg',
+          url: apartment.image || '/images/og-chalet-holly-wood.jpg',
           width: 1200,
           height: 630,
           alt: apartment.nome,
@@ -63,7 +63,7 @@ export async function generateMetadata({
       card: 'summary_large_image',
       title: `${apartment.nome} - ${apartment.postiLetto} Posti Letto`,
       description: apartment.descrizione,
-      images: [apartment.image || '/images/panorama-passo-mortirolo-aprica-hd.jpg'],
+      images: [apartment.image || '/images/og-chalet-holly-wood.jpg'],
     },
     alternates: {
       canonical: `/appartamento/${apartment.slug}/`,

@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/images/panorama-passo-mortirolo-aprica-hd.jpg',
+        url: '/images/og-chalet-holly-wood.jpg',
         width: 1200,
         height: 630,
         alt: 'Appartamenti indipendenti Chalet Holly-Wood',
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Appartamenti Indipendenti ad Aprica',
     description: '4 appartamenti indipendenti ad Aprica.',
-    images: ['/images/panorama-passo-mortirolo-aprica-hd.jpg'],
+    images: ['/images/og-chalet-holly-wood.jpg'],
   },
 };
 
@@ -44,7 +44,7 @@ export default function AppartamentiPage() {
         {/* Background image */}
         <div className="absolute inset-0">
           <Image
-            src="/images/panorama-passo-mortirolo-aprica-hd.jpg"
+            src="/images/og-chalet-holly-wood.jpg"
             alt="Montagne di Aprica"
             fill
             className="object-cover opacity-60"

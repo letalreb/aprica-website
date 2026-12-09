@@ -69,7 +69,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/images/panorama-passo-mortirolo-aprica-hd.jpg',
+        url: '/images/og-chalet-holly-wood.jpg',
         width: 1200,
         height: 630,
         alt: 'Case Vacanze Chalet Holly-Wood',
@@ -80,7 +80,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Case Vacanze Chalet Holly-Wood',
     description: '4 appartamenti per 20 posti ad Aprica. A 800m dagli impianti sciistici.',
-    images: ['/images/panorama-passo-mortirolo-aprica-hd.jpg'],
+    images: ['/images/og-chalet-holly-wood.jpg'],
   },
   robots: {
     index: true,
