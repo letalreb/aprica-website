@@ -3,6 +3,7 @@
 import { useState } from 'react';
 
 import { WHATSAPP } from '@/lib/contatti';
+import DateInput from '@/components/DateInput';
 const APPARTAMENTI = ['Indifferente', 'Larice', 'Betulla', 'Cembro', 'Abete'];
 
 function fmt(d: string) {
@@ -44,11 +45,11 @@ export default function BookingBar() {
     >
       <label className={`${cella} border-r border-b md:border-b-0`}>
         <span className={etichetta}>Arrivo</span>
-        <input type="date" className={campo} value={arrivo} onChange={(e) => setArrivo(e.target.value)} />
+        <DateInput className={campo} value={arrivo} min={new Date().toISOString().slice(0, 10)} onChange={(e) => setArrivo(e.target.value)} />
       </label>
       <label className={`${cella} border-b md:border-b-0 md:border-r`}>
         <span className={etichetta}>Partenza</span>
-        <input type="date" className={campo} value={partenza} min={arrivo || undefined} onChange={(e) => setPartenza(e.target.value)} />
+        <DateInput className={campo} value={partenza} min={arrivo || new Date().toISOString().slice(0, 10)} onChange={(e) => setPartenza(e.target.value)} />
       </label>
       <label className={`${cella} border-r border-b md:border-b-0`}>
         <span className={etichetta}>Adulti</span>

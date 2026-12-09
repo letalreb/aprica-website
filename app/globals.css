@@ -230,3 +230,10 @@ h1, h2, h3, .font-serif { font-family: 'EB Garamond', Georgia, serif; font-weigh
 .bg-blue-500, .bg-blue-600, .bg-gray-800, .bg-gray-900, .from-blue-500, .from-gray-800 { background: transparent !important; color: #2A2420 !important; border: 1px solid #2A2420 !important; border-radius: 0 !important; }
 .hover\:bg-green-600:hover { background: #B26B3A !important; }
 .hover\:bg-blue-600:hover, .hover\:bg-gray-900:hover { background: #2A2420 !important; color: #F6F2EB !important; }
+
+/* Campi data: icona calendario visibile e cliccabile su tutto il campo */
+.campo-data { position: relative; min-height: 3rem; }
+.campo-data::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.7;
+}

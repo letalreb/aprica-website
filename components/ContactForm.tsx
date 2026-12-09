@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { FORM_ENDPOINT, WHATSAPP_URL } from '@/lib/contatti';
+import DateInput from '@/components/DateInput';
 
 const APPARTAMENTI = ['Indifferente', 'Larice', 'Betulla', 'Cembro', 'Abete'];
 
@@ -13,6 +14,8 @@ const label = 'block text-[12px] uppercase tracking-[0.14em] text-cenere mb-2';
 
 export default function ContactForm({ appartamento = 'Indifferente' }: { appartamento?: string }) {
   const [stato, setStato] = useState<Stato>('idle');
+  const [arrivo, setArrivo] = useState('');
+  const oggi = new Date().toISOString().slice(0, 10);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -35,6 +38,7 @@ export default function ContactForm({ appartamento = 'Indifferente' }: { apparta
       if (!res.ok || json.success === 'false' || json.success === false) throw new Error();
       setStato('ok');
       form.reset();
+      setArrivo('');
     } catch {
       setStato('errore');
     }
@@ -86,11 +90,11 @@ export default function ContactForm({ appartamento = 'Indifferente' }: { apparta
       </div>
       <div>
         <label htmlFor="cf-arrivo" className={label}>Arrivo</label>
-        <input id="cf-arrivo" name="arrivo" type="date" className={campo} />
+        <DateInput id="cf-arrivo" name="arrivo" min={oggi} value={arrivo} onChange={(e) => setArrivo(e.target.value)} className={campo} />
       </div>
       <div>
         <label htmlFor="cf-partenza" className={label}>Partenza</label>
-        <input id="cf-partenza" name="partenza" type="date" className={campo} />
+        <DateInput id="cf-partenza" name="partenza" min={arrivo || oggi} className={campo} />
       </div>
       <div className="sm:col-span-2">
         <label htmlFor="cf-ospiti" className={label}>Ospiti</label>
