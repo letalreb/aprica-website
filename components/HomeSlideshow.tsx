@@ -15,7 +15,7 @@ const slides = [
   { src: '/images/foto-2026/camera-matrimoniale-larice.webp', caption: 'La camera matrimoniale' },
   { src: '/images/foto-2026/terrazza-luci-notte.webp', caption: 'La terrazza di sera' },
   { src: '/images/esterni/terrazza-estate-relax.webp', caption: 'La terrazza d’estate' },
-  { src: '/images/slideshow/camera-mansarda.webp', caption: 'La camera in mansarda' },
+  { src: '/images/foto-2026/mansarda-camera-matrimoniale.webp', caption: 'La camera sotto le travi' },
 ];
 
 const INTERVAL = 5500;

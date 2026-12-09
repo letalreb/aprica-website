@@ -33,6 +33,11 @@ export const metadata: Metadata = {
 // Tutte le immagini disponibili organizzate per appartamento
 const allImages = [
   // Foto di dicembre 2026
+  { src: '/images/foto-2026/mansarda-camera-matrimoniale.webp', alt: 'Camera matrimoniale in mansarda con travi in legno a vista - Holly-Wood' },
+  { src: '/images/foto-2026/mansarda-camera-dalla-porta.webp', alt: 'Camera in mansarda con lucernario - Holly-Wood' },
+  { src: '/images/foto-2026/mansarda-cameretta.webp', alt: 'Cameretta in mansarda con scrivania e letto singolo - Holly-Wood' },
+  { src: '/images/foto-2026/muro-pietra-dettaglio.webp', alt: 'Dettaglio del muro in pietra antica - Holly-Wood' },
+  { src: '/images/foto-2026/cucina-trilocale-muro-pietra.webp', alt: 'Cucina sotto le travi con il muro in pietra illuminato - Holly-Wood' },
   { src: '/images/foto-2026/casa-luci-fiocchi-neve.webp', alt: 'La casa in larice con la recinzione della terrazza decorata di luci a fiocco di neve - Holly-Wood' },
   { src: '/images/foto-2026/notte-albero-natale.webp', alt: 'La casa di sera, con l’albero di Natale e il braciere acceso sulla terrazza - Holly-Wood' },
   { src: '/images/foto-2026/notte-terrazza-braciere.webp', alt: 'La facciata in larice illuminata di sera, con il braciere sulla terrazza - Holly-Wood' },
