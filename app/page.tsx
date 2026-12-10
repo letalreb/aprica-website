@@ -34,11 +34,14 @@ const distanze = [
 const stagioni = [
   {
     nome: 'Inverno',
-    titolo: 'La magia della neve.',
+    titolo: 'D’inverno, la magia della neve.',
     testo: [
-      'Aprica è il luogo ideale per vivere l’inverno tra piste da sci, impianti di risalita, ciaspolate e giornate all’aria aperta. Dalle prime discese dei bambini alle emozioni degli sciatori più esperti, ogni giornata regala qualcosa di speciale.',
-      'E al rientro, il piacere di ritrovare il calore della propria casa in montagna.',
+      'Aprica è la destinazione ideale per chi ama vivere la montagna nella sua veste più suggestiva.',
+      'Oltre 50 km di piste, impianti di risalita, scuole sci e percorsi per tutti i livelli. Dalle prime discese dei più piccoli alle piste più impegnative, Aprica offre tante occasioni per vivere la montagna sulla neve.',
+      'Sci, snowboard, ciaspolate e passeggiate tra paesaggi innevati: ogni giornata può trasformarsi in un’esperienza da ricordare.',
+      'E dopo una giornata sugli sci? Il piacere di rientrare in un ambiente caldo e accogliente, concedersi una cena in tranquillità e godersi il meritato riposo.',
     ],
+    chiusura: 'La neve fuori, il calore di casa.',
   },
   {
     nome: 'Estate',
@@ -77,8 +80,10 @@ export default function HomePage() {
             silenzio della montagna, il calore di una casa curata e il tempo da dedicare a ciò che conta.
           </p>
           <p className="mt-2 max-w-[56ch] text-[15px] text-white/80">
-            Quattro appartamenti indipendenti, pensati per accogliere coppie, famiglie e gruppi di amici.
+            Quattro appartamenti indipendenti, pensati per accogliere coppie, famiglie e gruppi di amici, a pochi minuti a piedi
+            dagli impianti di risalita e dal centro del paese.
           </p>
+          <p className="mt-4 font-serif italic text-[1.5rem] text-white">La vostra vacanza in montagna comincia qui.</p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <a href="#appartamenti" className="btn btn-chiaro">Scopri gli appartamenti</a>
             <a href="/contatti/" className="btn btn-secondario text-white">Richiedi disponibilità</a>
@@ -102,10 +107,17 @@ export default function HomePage() {
             ristrutturati e curati nei dettagli, accostano materiali naturali, legno e pietra, creando un’atmosfera calda e
             piacevole.
           </p>
-          <p>Ogni appartamento è indipendente e dispone di tutto ciò che serve per vivere il soggiorno in piena libertà.</p>
+          <p>
+            Ogni appartamento è indipendente e dispone di tutto ciò che serve per vivere il soggiorno in piena libertà: cucina
+            attrezzata, lavatrice, lavastoviglie, Wi-Fi, Smart TV e box auto coperto.
+          </p>
           <p>
             Che sia una settimana sulla neve, qualche giorno d’estate o una fuga dalla routine, qui troverete il vostro spazio per
             rallentare e godervi la montagna.
+          </p>
+          <p>
+            E per chi viaggia in compagnia, i quattro appartamenti possono accogliere fino a 20 ospiti, rendendo l’intero chalet la
+            soluzione ideale per vacanze in famiglia o con gli amici.
           </p>
         </div>
       </section>
@@ -133,9 +145,10 @@ export default function HomePage() {
                 </div>
                 <p className="etichetta mt-4">{apt.sottotitolo}</p>
                 <h3 className="font-serif text-[1.9rem] md:text-[2.1rem] mt-1 leading-none group-hover:text-oro transition-colors">{nome}</h3>
-                <p className="mt-2 text-sm text-cenere">
-                  {apt.tipo} · {apt.superficieMq} m² · {apt.postiLetto} ospiti
+                <p className="mt-2 text-sm text-inchiostro">
+                  {apt.tipo} di {apt.superficieMq} m², fino a {apt.postiLetto} ospiti.
                 </p>
+                <p className="mt-2 text-[15px] leading-relaxed text-cenere">{apt.breve}</p>
                 <p className="mt-3 text-[12px] uppercase tracking-[0.12em] text-oro">Scopri l’appartamento →</p>
               </a>
             );
@@ -181,6 +194,9 @@ export default function HomePage() {
                 {st.testo.map((t) => (
                   <p key={t} className="mt-3 text-[15px] leading-relaxed text-cenere">{t}</p>
                 ))}
+                {'chiusura' in st && st.chiusura && (
+                  <p className="mt-4 font-serif italic text-[1.4rem] text-inchiostro">{st.chiusura}</p>
+                )}
               </div>
             ))}
           </div>
