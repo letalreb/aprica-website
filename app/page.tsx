@@ -7,19 +7,19 @@ import ContactForm from '@/components/ContactForm';
 import { WHATSAPP_URL } from '@/lib/contatti';
 
 export const metadata: Metadata = {
-  title: 'Appartamenti Indipendenti ad Aprica',
+  title: 'Appartamenti in affitto ad Aprica, a 800 m dalle piste',
   description:
-    '4 appartamenti indipendenti ad Aprica, senza reception né aree condivise, per un totale di 20 posti letto. A soli 800 metri dagli impianti sciistici, con box auto privato e ogni comfort.',
+    'Appartamenti in affitto ad Aprica: bilocali da 4 e trilocali da 6 posti, 20 posti letto in tutto. A 800 metri dalla funivia, con box auto privato, Wi-Fi e cucina completa. Prenotazione diretta.',
   alternates: { canonical: '/' },
 };
 
 const dotazioni = [
   'Lavatrice e lavastoviglie',
   'Cucina a induzione e frigo',
-  'Wi-Fi veloce, Netflix e TV',
+  'Wi-Fi veloce, Netflix e Smart TV',
   'Bagno con doccia',
-  'Riscaldamento autonomo',
-  'Box auto privato',
+  'Riscaldamento autonomo regolabile',
+  'Box auto privato coperto',
 ];
 
 const distanze = [
@@ -29,13 +29,13 @@ const distanze = [
 ];
 
 const inverno = [
-  'Oltre 50 km di piste in quattro zone collegate, dalle azzurre per chi inizia alle nere della Magnolta.',
-  'Scuole sci, snowpark per i bambini e campetti con skilift per i primi passi sulla neve.',
+  'Oltre 50 km di piste collegate, dalle azzurre per chi inizia alle nere della Magnolta.',
+  'Scuole sci, snowpark e campetti con skilift: i bambini imparano a due passi da casa.',
   'Fondo verso Pian di Gembro e Trivigno, ciaspolate nel bosco, pattinaggio sul ghiaccio.',
-  'La sera si scia ancora: la Superpanoramica al Baradello è illuminata.',
+  'Sci notturno sulla Superpanoramica illuminata del Baradello.',
 ];
 const estate = [
-  'Sentieri nel bosco, la cabinovia verso la Magnolta e il lago Palabione.',
+  'Escursioni nei boschi, la cabinovia della Magnolta e il lago Palabione.',
   'La riserva naturale di Pian di Gembro, a piedi, a cavallo o in fat bike.',
   'L’Osservatorio eco-faunistico, con camosci, stambecchi e orsi bruni: visite guidate su prenotazione.',
   'Il Passo del Mortirolo per chi va in bici, il tiro con l’arco per i bambini dai 5 anni.',
@@ -60,12 +60,12 @@ export default function HomePage() {
         <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-transparent via-30% to-black/55" aria-hidden="true" />
         <div className={`absolute inset-x-0 bottom-[14vh] md:bottom-[12vh] ${sezione} text-white`}>
           <h1 className="font-serif text-[2.9rem] sm:text-6xl md:text-[6.4rem] leading-[0.98] max-w-5xl">
-            Uno chalet di larice,
+            Appartamenti ad Aprica,
             <br />
-            <i>ai piedi del bosco</i>
+            <i>a piedi dalle piste</i>
           </h1>
           <p className="mt-5 max-w-[44ch] text-[17px] text-white/90">
-            Quattro appartamenti indipendenti ad Aprica. Le piste a dieci minuti a piedi, la valle davanti.
+            Bilocali da 4 e trilocali da 6 posti con box auto e terrazzo, a 800 metri dalla funivia. Per la settimana bianca, le feste e l’estate in montagna.
           </p>
         </div>
       </section>
@@ -76,7 +76,7 @@ export default function HomePage() {
       <section className={`${sezione} py-20 md:py-28 grid md:grid-cols-2 gap-8 md:gap-[6vw] items-end`}>
         <div>
           <span className="etichetta">Chalet Holly-Wood · Aprica</span>
-          <h2 className={`${titolo} mt-4`}>Ogni appartamento ha la sua porta, il suo box, il suo pezzo di terrazzo.</h2>
+          <h2 className={`${titolo} mt-4`}>Tutto pronto per la vostra vacanza in montagna.</h2>
         </div>
         <div className="space-y-4 text-[17px] leading-[1.7] text-cenere max-w-[52ch]">
           <p>{locales.home.intro}</p>
@@ -121,7 +121,7 @@ export default function HomePage() {
         />
         <div className={`${sezione} md:px-[5vw] py-16 md:py-24 flex flex-col justify-center`}>
           <span className="etichetta">Aprica, tutto l’anno</span>
-          <h2 id="stagioni" className={`${titolo} mt-4`}>D’inverno sulle piste, d’estate nei boschi.</h2>
+          <h2 id="stagioni" className={`${titolo} mt-4`}>Sciare d’inverno, respirare d’estate.</h2>
           <div className="mt-10 grid sm:grid-cols-2 gap-8">
             {[
               ['Inverno', inverno],
@@ -162,7 +162,7 @@ export default function HomePage() {
       <section className="grid md:grid-cols-2 bg-notte-profonda" aria-labelledby="posizione">
         <div className={`${sezione} py-16 md:py-24 flex flex-col justify-center order-2 md:order-1`}>
           <span className="etichetta">Dove si trova</span>
-          <h2 id="posizione" className={`${titolo} mt-4`}>A dieci minuti a piedi dalle piste</h2>
+          <h2 id="posizione" className={`${titolo} mt-4`}>Dieci minuti a piedi dalla funivia</h2>
           <ul className="mt-8 border-t border-linea">
             {distanze.map((d) => (
               <li key={d.luogo} className="flex items-baseline justify-between gap-6 py-4 border-b border-linea">
@@ -178,7 +178,7 @@ export default function HomePage() {
         </div>
         <img
           src="/images/esterni/esterno-terrazza-autunno.webp"
-          alt="Il retro della casa con l’ingresso indipendente sulla terrazza"
+          alt="La terrazza dello chalet in autunno"
           loading="lazy"
           className="w-full h-[60vh] md:h-full object-cover order-1 md:order-2"
         />
@@ -191,7 +191,7 @@ export default function HomePage() {
             <span className="etichetta !text-[#D9A06A]">Contatti</span>
             <h2 className="font-serif text-[2.3rem] md:text-[3.6rem] leading-[1.08] mt-4 !text-[#F6F2EB]">Scriveteci per le date</h2>
             <p className="mt-4 text-[17px] text-[#F6F2EB]/75 max-w-[44ch]">
-              Diteci quando vorreste venire e in quanti siete. Vi risponde una persona, non un sistema di prenotazione.
+              Diteci le date e in quanti siete: vi mandiamo disponibilità e preventivo. Prenotando direttamente non pagate commissioni.
             </p>
             <a
               href={WHATSAPP_URL}

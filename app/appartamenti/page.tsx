@@ -7,13 +7,13 @@ import { WHATSAPP_URL } from '@/lib/contatti';
 
 export const metadata: Metadata = {
   title: 'Appartamenti Indipendenti ad Aprica',
-  description: '4 appartamenti indipendenti ad Aprica, senza reception: 2 bilocali da 4 posti e 2 trilocali da 6 posti. Tutti con cucina completa, box auto e a 800m dagli impianti.',
+  description: 'Due bilocali da 4 posti e due trilocali da 6 posti in affitto ad Aprica, a 800 m dalla funivia. Cucina completa, lavatrice, Wi-Fi e box auto privato in ogni appartamento.',
   alternates: {
     canonical: '/appartamenti/',
   },
   openGraph: {
     title: 'Appartamenti Indipendenti ad Aprica | Chalet Holly-Wood',
-    description: '4 appartamenti indipendenti ad Aprica, senza reception: 2 bilocali da 4 posti e 2 trilocali da 6 posti.',
+    description: 'Due bilocali da 4 e due trilocali da 6 posti ad Aprica, a 800 m dalla funivia.',
     url: '/appartamenti/',
     type: 'website',
     images: [
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Appartamenti Indipendenti ad Aprica',
-    description: '4 appartamenti indipendenti ad Aprica.',
+    description: 'Bilocali e trilocali in affitto ad Aprica.',
     images: ['/images/og-chalet-holly-wood.jpg'],
   },
 };
@@ -59,12 +59,12 @@ export default function AppartamentiPage() {
               {appartamenti.length} appartamenti, {totalBeds} posti letto
             </span>
           </div>
-          <h1 className="text-5xl md:text-6xl font-bold mb-6 drop-shadow-lg">I Nostri Appartamenti</h1>
+          <h1 className="text-5xl md:text-6xl font-bold mb-6 drop-shadow-lg">Scegliete il vostro appartamento</h1>
           <p className="text-2xl mb-4 drop-shadow-md">
-            {appartamenti.length} appartamenti accoglienti per ogni esigenza
+            Dalla coppia alla famiglia numerosa, fino al gruppo di 20
           </p>
           <p className="text-xl text-gray-100 drop-shadow-md mb-6">
-            {totalBeds} posti letto totali • Tutti con box auto privato
+            {totalBeds} posti letto • box auto privato • 800 m dalle piste
           </p>
         </div>
       </section>
@@ -99,8 +99,7 @@ export default function AppartamentiPage() {
               Cosa trovate in ogni appartamento
             </h2>
             <p className="text-center text-gray-600 mb-12 max-w-3xl mx-auto text-lg">
-              Le dotazioni sono le stesse ovunque, cambia solo lo spazio: scegliete in base a quanti siete,
-              non a cosa vi serve.
+              Qualunque appartamento scegliate, la dotazione è completa: dovete solo decidere quanto spazio vi serve.
             </p>
           </div>
           <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
@@ -108,56 +107,56 @@ export default function AppartamentiPage() {
               <div className="flex justify-center mb-4"><IconWasher className="w-12 h-12 text-mountain-pine" size={48} /></div>
               <h3 className="font-bold text-xl mb-2 text-mountain-pine">Lavatrice e Lavastoviglie</h3>
               <p className="text-gray-700">
-                Per lavare i piatti e i vestiti senza pensarci
+                Comode nelle vacanze lunghe e dopo una giornata sugli sci
               </p>
             </div>
             <div className="bg-white p-6 rounded-xl shadow-lg text-center hover:shadow-2xl transition-shadow">
               <div className="flex justify-center mb-4"><IconWifi className="w-12 h-12 text-mountain-pine" size={48} /></div>
               <h3 className="font-bold text-xl mb-2 text-mountain-pine">Wi-Fi Veloce</h3>
               <p className="text-gray-700">
-                Abbastanza veloce per lavorare o per guardare un film
+                Gratuito, adatto allo smart working e allo streaming
               </p>
             </div>
             <div className="bg-white p-6 rounded-xl shadow-lg text-center hover:shadow-2xl transition-shadow">
               <div className="flex justify-center mb-4"><IconTv className="w-12 h-12 text-mountain-pine" size={48} /></div>
               <h3 className="font-bold text-xl mb-2 text-mountain-pine">Netflix e TV</h3>
               <p className="text-gray-700">
-                Per le sere in cui fuori nevica
+                Per le serate sul divano quando fuori nevica
               </p>
             </div>
             <div className="bg-white p-6 rounded-xl shadow-lg text-center hover:shadow-2xl transition-shadow">
               <div className="flex justify-center mb-4"><IconShower className="w-12 h-12 text-mountain-pine" size={48} /></div>
-              <h3 className="font-bold text-xl mb-2 text-mountain-pine">Bagno Elegante</h3>
+              <h3 className="font-bold text-xl mb-2 text-mountain-pine">Bagno con doccia</h3>
               <p className="text-gray-700">
-                Bagni nuovi, con doccia
+                Moderno, con doccia e lavatrice
               </p>
             </div>
             <div className="bg-white p-6 rounded-xl shadow-lg text-center hover:shadow-2xl transition-shadow">
               <div className="flex justify-center mb-4"><IconGarage className="w-12 h-12 text-mountain-pine" size={48} /></div>
               <h3 className="font-bold text-xl mb-2 text-mountain-pine">Garage Privato</h3>
               <p className="text-gray-700">
-                Un box chiuso per ogni appartamento: l’auto resta all’asciutto
+                Box coperto per ogni appartamento: auto, sci e bici al riparo
               </p>
             </div>
             <div className="bg-white p-6 rounded-xl shadow-lg text-center hover:shadow-2xl transition-shadow">
               <div className="text-5xl mb-4"></div>
               <h3 className="font-bold text-xl mb-2 text-mountain-pine">Cucina Completa</h3>
               <p className="text-gray-700">
-                Piano a induzione, pentole e stoviglie
+                Piano a induzione, lavastoviglie, pentole e stoviglie
               </p>
             </div>
             <div className="bg-white p-6 rounded-xl shadow-lg text-center hover:shadow-2xl transition-shadow">
               <div className="text-5xl mb-4"></div>
               <h3 className="font-bold text-xl mb-2 text-mountain-pine">Frigorifero</h3>
               <p className="text-gray-700">
-                Abbastanza grande per la spesa di una settimana
+                Spazioso, per la spesa di tutta la settimana
               </p>
             </div>
             <div className="bg-white p-6 rounded-xl shadow-lg text-center hover:shadow-2xl transition-shadow">
               <div className="text-5xl mb-4"></div>
               <h3 className="font-bold text-xl mb-2 text-mountain-pine">Terrazzo</h3>
               <p className="text-gray-700">
-                Terrazzo o balcone, con la montagna davanti
+                Terrazzo o balcone con vista sulle montagne
               </p>
             </div>
           </div>
@@ -169,13 +168,13 @@ export default function AppartamentiPage() {
               <div className="relative glass border-2 border-white/30 p-10 rounded-2xl shadow-xl">
                 <div className="inline-block mb-3">
                   <span className="inline-flex items-center px-4 py-2 rounded-full bg-mountain-sunset/20 text-mountain-sunset text-sm font-bold">
-                    Appena finiti
+                    Tutto lo chalet
                   </span>
                 </div>
                 <p className="text-lg leading-relaxed text-gray-800">
-                  <strong className="text-2xl block mb-3 text-mountain-pine">Appena ultimata!</strong>
-                  I lavori sono finiti da poco: tutto è nuovo, dai pavimenti alle cucine.
-                  In alcuni appartamenti è rimasto a vista un muro in pietra.
+                  <strong className="text-2xl block mb-3 text-mountain-pine">Siete un gruppo?</strong>
+                  Prenotate l’intero chalet: quattro appartamenti, 20 posti letto e quattro box auto.
+                  Perfetto per famiglie allargate, amici e sci club. Chiedeteci il preventivo.
                 </p>
               </div>
             </div>
@@ -195,7 +194,7 @@ export default function AppartamentiPage() {
             </div>
             <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-mountain-pine via-mountain-wood to-mountain-sunset bg-clip-text text-transparent">Avete scelto?</h2>
             <p className="text-xl mb-8 text-gray-700">
-              Diteci le date e in quanti siete: vi rispondiamo con disponibilità e prezzo.
+              Diteci le date e in quanti siete: vi mandiamo disponibilità e preventivo, senza commissioni.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a

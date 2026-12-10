@@ -16,11 +16,11 @@ export default function ContattiPage() {
         <div>
           <span className="etichetta">Contatti</span>
           <h1 className="font-serif text-[2.6rem] md:text-[4rem] leading-[1.05] mt-4 text-inchiostro">
-            Chiedeteci le date
+            Prenotate la vostra vacanza
           </h1>
           <p className="mt-5 text-[17px] text-cenere max-w-[44ch]">
-            Diteci quando vorreste venire, in quanti siete e se avete preferenze sull’appartamento. Vi risponde una
-            persona, con disponibilità e prezzo.
+            Indicateci date, numero di ospiti ed eventuali preferenze sull’appartamento: vi mandiamo disponibilità e
+            preventivo. Prenotando direttamente non pagate commissioni.
           </p>
           <div className="mt-10 space-y-5 text-[15px]">
             <div>

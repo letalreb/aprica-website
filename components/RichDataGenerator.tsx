@@ -63,7 +63,7 @@ export function generateLodgingBusinessSchema(): LodgingBusiness {
     '@type': 'LodgingBusiness',
     name: 'Case Vacanze Chalet Holly-Wood',
     description:
-      'Appartamenti indipendenti ad Aprica: 4 alloggi autonomi con ingresso proprio, senza reception né aree comuni condivise, per un totale di 20 posti letto. A 800 metri dagli impianti sciistici, con box auto privato e ogni comfort.',
+      'Appartamenti in affitto ad Aprica: due bilocali da 4 e due trilocali da 6 posti, 20 posti letto in tutto. A 800 metri dalla funivia Aprica-Magnolta e 200 metri dal centro, con box auto privato, cucina completa, lavatrice e Wi-Fi.',
     url: BASE_URL,
     image: [
       `${BASE_URL}/images/structure-1.jpg`,

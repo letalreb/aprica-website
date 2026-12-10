@@ -7,15 +7,15 @@
   },
   "home": {
     "title": "Case Vacanze Chalet Holly-Wood",
-    "subtitle": "Quattro appartamenti indipendenti ad Aprica",
-    "hero": "Uno chalet di larice ai piedi del bosco",
+    "subtitle": "Bilocali e trilocali ad Aprica, a 10 minuti a piedi dalle piste",
+    "hero": "Appartamenti ad Aprica, a piedi dalle piste",
     "cta": "Scopri gli appartamenti",
-    "welcome": "Ogni appartamento è una casa a sé",
-    "intro": "I lavori sono finiti da poco: pavimenti in legno, cucine nuove, bagni appena montati. Ogni appartamento ha la sua porta d’ingresso e non ci sono spazi in comune con altri ospiti. Niente reception e niente corridoi d’albergo: le chiavi sono nella keybox e si entra quando si arriva.",
-    "amenitiesTitle": "In ogni appartamento: lavatrice, lavastoviglie, cucina a induzione, box auto e uno spazio esterno.",
-    "description1": "Ci si sta bene per un weekend sugli sci come per due settimane d’estate. Quando la vacanza si allunga fanno la differenza le piccole cose: la lavatrice, la lavastoviglie, il riscaldamento autonomo, il box dove lasciare l’auto e gli sci.",
-    "description2": "D’inverno si va alle piste a piedi, dieci minuti con gli scarponi. D’estate ci sono i boschi intorno al paese, e chi va in bici ha il Mortirolo a portata di pedale.",
-    "description3": "Il bar è sotto casa, il supermercato a 150 metri."
+    "welcome": "Comodi, caldi e a due passi da tutto",
+    "intro": "Lasciate l’auto nel box, infilate gli scarponi e in dieci minuti siete in funivia. Il centro con negozi e ristoranti è a 200 metri, il supermercato a 150. In casa trovate cucina completa, lavatrice, lavastoviglie, Wi-Fi e Netflix: per un weekend sugli sci come per due settimane d’estate, avete già tutto.",
+    "amenitiesTitle": "In ogni appartamento: cucina a induzione, lavastoviglie, lavatrice, Wi-Fi, Netflix e box auto privato.",
+    "description1": "Viaggiate in gruppo? Con quattro appartamenti e 20 posti letto potete prenotare l’intero chalet: ideale per famiglie allargate, comitive di amici e sci club. E prenotando direttamente con noi non pagate commissioni di intermediazione.",
+    "description2": "D’inverno sciate dalla mattina alla sera, con la Superpanoramica illuminata anche di notte. D’estate vi aspettano sentieri, laghi, la cabinovia della Magnolta e, per chi pedala, il Passo del Mortirolo.",
+    "description3": "Bar sotto casa, supermercato a 150 metri."
   },
   "appartamenti": {
     "title": "I nostri appartamenti",
@@ -31,7 +31,7 @@
       "washer": "Lavatrice e lavastoviglie",
       "wifi": "Connessione Wi-Fi veloce",
       "netflix": "Netflix e TV",
-      "bathroom": "Bagno elegante con doccia",
+      "bathroom": "Bagno con doccia",
       "garage": "Garage privato"
     }
   },
@@ -49,36 +49,36 @@
   "faq": {
     "title": "Domande Frequenti",
     "q1": "A che distanza sono gli impianti di risalita?",
-    "a1": "Gli impianti sciistici sono raggiungibili a piedi in 10 minuti (800 metri). La funivia Aprica-Magnolta è la più vicina.",
+    "a1": "Sono a 800 metri: dieci minuti a piedi fino alla funivia Aprica-Magnolta, senza dover prendere l’auto.",
     "q2": "È incluso il parcheggio?",
-    "a2": "Sì, ogni appartamento ha a disposizione un box auto privato coperto.",
+    "a2": "Sì. Ogni appartamento ha il suo box auto coperto e chiuso, comodo anche per lasciare sci e scarponi.",
     "q3": "Come funziona il check-in?",
-    "a3": "Offriamo check-in flessibile tramite keybox. Vi invieremo le istruzioni dettagliate prima dell'arrivo. Check-in dalle 15:00, check-out entro le 10:00.",
+    "a3": "Il check-in è self-service con keybox: arrivate all’ora che preferite, anche la sera tardi. Vi mandiamo tutte le istruzioni qualche giorno prima. Check-in dalle 15:00, check-out entro le 10:00.",
     "q4": "Gli appartamenti sono dotati di cucina?",
-    "a4": "Sì, tutti gli appartamenti dispongono di cucina completa con piano cottura a induzione, lavastoviglie, frigorifero e tutti gli utensili necessari.",
+    "a4": "Sì, cucina completa con piano a induzione, lavastoviglie, frigorifero, pentole e stoviglie: potete cucinare come a casa.",
     "q5": "C'è la connessione Wi-Fi?",
-    "a5": "Sì, Wi-Fi gratuito ad alta velocità in tutti gli appartamenti.",
+    "a5": "Sì, Wi-Fi veloce e gratuito in tutti gli appartamenti, adatto anche per lavorare o guardare film in streaming. C’è anche Netflix.",
     "q6": "Posso portare animali domestici?",
     "a6": "Gli animali domestici sono ammessi previo accordo. Contattaci per maggiori informazioni.",
-    "q7": "Gli appartamenti sono indipendenti o è una struttura alberghiera?",
-    "a7": "Sono 4 appartamenti completamente indipendenti, con ingresso autonomo e box auto privato: non c'è reception né aree comuni condivise con altri ospiti. Il check-in è self-service tramite keybox.",
+    "q7": "Si può prenotare tutto lo chalet?",
+    "a7": "Sì. I quattro appartamenti insieme ospitano fino a 20 persone: la soluzione ideale per famiglie allargate, gruppi di amici, sci club e ritiri. Chiedeteci un preventivo per l’intera struttura.",
     "q8": "Quanto costa una notte?",
-    "a8": "I prezzi variano in base a stagione, numero di ospiti e appartamento scelto. Contattaci per un preventivo personalizzato."
+    "a8": "Il prezzo dipende da periodo, durata del soggiorno, numero di ospiti e appartamento. Scriveteci le date: vi mandiamo un preventivo su misura, senza commissioni di intermediazione."
   },
   "guide": {
     "title": "Guida alla Valtellina",
     "subtitle": "Scopri i tesori della zona",
     "bernina": {
       "title": "Trenino del Bernina",
-      "description": "Il famoso Trenino Rosso del Bernina (Patrimonio UNESCO) parte da Tirano, a soli 35 km da Aprica. Un'esperienza indimenticabile attraverso paesaggi alpini mozzafiato."
+      "description": "Il Trenino Rosso del Bernina, patrimonio UNESCO, parte da Tirano, a 35 km da Aprica: una giornata tra ghiacciai e viadotti fino in Svizzera."
     },
     "mortirolo": {
       "title": "Passo del Mortirolo",
-      "description": "Una delle salite più iconiche del ciclismo mondiale. D'estate ideale per gli appassionati di bici, d'inverno per passeggiate panoramiche."
+      "description": "Una delle salite più famose del ciclismo, a pochi chilometri dallo chalet. D’estate per chi pedala, tutto l’anno per chi cerca un panorama."
     },
     "piste": {
       "title": "Comprensorio Aprica",
-      "description": "50 km di piste perfettamente innevate, con la famosa Pista Baradello e collegamento con Corteno Golgi. Impianti moderni e scuola sci."
+      "description": "Oltre 50 km di piste collegate, dalle facili per chi inizia alle nere della Magnolta, con scuole sci e la Superpanoramica illuminata la sera."
     }
   },
   "footer": {

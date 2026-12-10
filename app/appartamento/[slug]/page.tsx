@@ -291,7 +291,7 @@ export default function AppartamentoPage({ params }: { params: { slug: string } 
         <section id="richiesta" className="bg-notte-profonda text-inchiostro p-6 md:p-12 border border-linea">
           <h2 className="text-3xl md:text-5xl mb-4">Prenota {apartment.nome}</h2>
           <p className="mb-8 text-cenere max-w-[56ch]">
-            Diteci le date e in quanti siete: vi rispondiamo con disponibilità e prezzo.
+            Diteci le date e in quanti siete: vi mandiamo disponibilità e preventivo, senza commissioni.
           </p>
           <ContactForm appartamento={apartment.nome.replace('Appartamento ', '')} />
           <p className="mt-6 text-[15px] text-cenere">

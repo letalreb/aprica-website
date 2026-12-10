@@ -4,13 +4,13 @@ import ImageGallery from '@/components/ImageGallery';
 
 export const metadata: Metadata = {
   title: 'Galleria Foto - Appartamenti Indipendenti Aprica',
-  description: 'Scopri le foto dei nostri appartamenti indipendenti ad Aprica. La casa, gli appartamenti e la vista, in tutte le stagioni.',
+  description: 'Le foto degli appartamenti dello Chalet Holly-Wood ad Aprica: interni, terrazze e panorama, d’inverno e d’estate.',
   alternates: {
     canonical: '/galleria/',
   },
   openGraph: {
     title: 'Galleria Foto - Appartamenti Indipendenti Aprica',
-    description: 'Foto dei nostri appartamenti indipendenti ad Aprica: interni moderni e viste panoramiche.',
+    description: 'Interni, terrazze e panorama degli appartamenti dello Chalet Holly-Wood ad Aprica.',
     url: '/galleria/',
     type: 'website',
     images: [
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Galleria Foto - Appartamenti Indipendenti Aprica',
-    description: 'Foto dei nostri appartamenti indipendenti ad Aprica.',
+    description: 'Foto degli appartamenti dello Chalet Holly-Wood ad Aprica.',
     images: ['/images/intro/IMG_20251220_163427.jpg'],
   },
 };
@@ -58,7 +58,7 @@ const allImages = [
   // Esterni (foto reali, novembre 2026 e estate)
   { src: '/images/foto-2026/casa-autunno-balconi.webp', alt: 'La casa in larice con i balconi in legno, tra i boschi d’autunno - Chalet Holly-Wood' },
   { src: '/images/esterni/terrazza-estate-relax.webp', alt: 'Terrazza con salotto esterno e vista sulla valle - Chalet Holly-Wood' },
-  { src: '/images/esterni/esterno-terrazza-autunno.webp', alt: 'Ingresso indipendente sulla terrazza - Chalet Holly-Wood' },
+  { src: '/images/esterni/esterno-terrazza-autunno.webp', alt: 'La terrazza dello chalet in autunno - Chalet Holly-Wood' },
   // Immagini intro / panoramiche
   {
     src: '/images/intro/IMG_20251220_144315.jpg',
@@ -253,7 +253,7 @@ export default function GalleriaPage() {
             Galleria Fotografica
           </h1>
           <p className="text-xl text-gray-100 max-w-3xl mx-auto drop-shadow-md">
-            La casa, gli appartamenti e quello che si vede dalle finestre, in tutte le stagioni.
+            Interni, terrazze e il panorama dalle finestre, d’inverno e d’estate.
           </p>
         </div>
       </section>

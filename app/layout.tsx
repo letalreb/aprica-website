@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     template: '%s | Chalet Holly-Wood',
   },
   description:
-    'Appartamenti indipendenti ad Aprica: 4 alloggi autonomi, ingresso proprio, senza reception né aree condivise, per 20 posti letto totali. A 800m dagli impianti sciistici. Box auto privato, cucina a induzione, lavastoviglie.',
+    'Appartamenti in affitto ad Aprica: due bilocali da 4 e due trilocali da 6 posti, 20 posti letto in tutto. A 800 m dalla funivia, con box auto privato, cucina completa, lavatrice e Wi-Fi. Prenotazione diretta senza commissioni.',
   keywords: [
     'appartamenti indipendenti Aprica',
     'casa vacanza indipendente Aprica',
@@ -62,7 +62,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Appartamenti Indipendenti Aprica | Chalet Holly-Wood',
     description:
-      '4 appartamenti indipendenti ad Aprica a 800m dagli impianti, ingresso autonomo e senza reception. Box privato, cucina completa, Wi-Fi.',
+      'Bilocali e trilocali ad Aprica a 800 m dalla funivia, con box auto privato, cucina completa e Wi-Fi. Prenotazione diretta.',
     url: '/',
     siteName: 'Chalet Holly-Wood',
     locale: 'it_IT',
@@ -136,7 +136,7 @@ export default function RootLayout({
                   <img src="/images/brand/insegna-hollywood.webp" alt="Chalet Holly-Wood, case vacanza ad Aprica" width={1200} height={506} loading="lazy" className="w-64 md:w-72 h-auto drop-shadow-[0_8px_18px_rgba(0,0,0,0.55)]" />
                 </div>
                 <p className="text-crema/80 text-sm leading-relaxed">
-                  Case vacanze nel cuore di Aprica. 4 appartamenti accoglienti per 20 posti letto totali, a 800m dagli impianti sciistici.
+                  Bilocali e trilocali in affitto ad Aprica, a 800 m dalla funivia. 20 posti letto, box auto privato, prenotazione diretta.
                 </p>
               </section>
 
