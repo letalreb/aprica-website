@@ -1,44 +1,52 @@
 import type { Metadata } from 'next';
 import appartamentiData from '@/data/appartamenti.json';
-import locales from '@/locales/it.json';
 import BookingBar from '@/components/BookingBar';
 import HomeSlideshow from '@/components/HomeSlideshow';
 import ContactForm from '@/components/ContactForm';
 import { WHATSAPP_URL } from '@/lib/contatti';
+import { INDICAZIONI_URL } from '@/components/Mappa';
 
 export const metadata: Metadata = {
-  title: 'Appartamenti in affitto ad Aprica, a 800 m dalle piste',
+  title: 'Appartamenti vacanze ad Aprica | Chalet Holly-Wood',
   description:
-    'Appartamenti in affitto ad Aprica: bilocali da 4 e trilocali da 6 posti, 20 posti letto in tutto. A 800 metri dalla funivia, con box auto privato, Wi-Fi e cucina completa. Prenotazione diretta.',
+    'Chalet Holly-Wood: quattro appartamenti vacanze ad Aprica, in Valtellina, per coppie, famiglie e gruppi fino a 20 ospiti. Legno, pietra, box auto coperto e deposito sci, in inverno e in estate.',
   alternates: { canonical: '/' },
 };
 
 const dotazioni = [
-  'Lavatrice e lavastoviglie',
-  'Cucina a induzione e frigo',
-  'Wi-Fi veloce, Netflix e Smart TV',
-  'Bagno con doccia',
-  'Riscaldamento autonomo regolabile',
-  'Box auto privato coperto',
+  'Cucina attrezzata',
+  'Lavastoviglie',
+  'Lavatrice',
+  'Wi-Fi',
+  'Smart TV',
+  'Riscaldamento autonomo',
+  'Box auto coperto',
+  'Deposito sci',
+  'Check-in autonomo',
 ];
 
 const distanze = [
   { luogo: 'Impianti di risalita', valore: '800 m', nota: 'Funivia Aprica-Magnolta' },
   { luogo: 'Centro del paese', valore: '200 m', nota: 'Negozi, ristoranti e servizi' },
-  { luogo: 'Trenino del Bernina', valore: '35 km', nota: 'Patrimonio UNESCO, partenza da Tirano' },
+  { luogo: 'Supermercato', valore: '150 m', nota: 'Per la spesa di tutti i giorni' },
 ];
 
-const inverno = [
-  'Oltre 50 km di piste collegate, dalle azzurre per chi inizia alle nere della Magnolta.',
-  'Scuole sci, snowpark e campetti con skilift: i bambini imparano a due passi da casa.',
-  'Fondo verso Pian di Gembro e Trivigno, ciaspolate nel bosco, pattinaggio sul ghiaccio.',
-  'Sci notturno sulla Superpanoramica illuminata del Baradello.',
-];
-const estate = [
-  'Escursioni nei boschi, la cabinovia della Magnolta e il lago Palabione.',
-  'La riserva naturale di Pian di Gembro, a piedi, a cavallo o in fat bike.',
-  'L’Osservatorio eco-faunistico, con camosci, stambecchi e orsi bruni: visite guidate su prenotazione.',
-  'Il Passo del Mortirolo per chi va in bici, il tiro con l’arco per i bambini dai 5 anni.',
+const stagioni = [
+  {
+    nome: 'Inverno',
+    titolo: 'La magia della neve.',
+    testo: [
+      'Aprica è il luogo ideale per vivere l’inverno tra piste da sci, impianti di risalita, ciaspolate e giornate all’aria aperta. Dalle prime discese dei bambini alle emozioni degli sciatori più esperti, ogni giornata regala qualcosa di speciale.',
+      'E al rientro, il piacere di ritrovare il calore della propria casa in montagna.',
+    ],
+  },
+  {
+    nome: 'Estate',
+    titolo: 'La libertà di respirare.',
+    testo: [
+      'Sentieri immersi nei boschi, passeggiate panoramiche, escursioni in bicicletta e giornate nella natura. L’estate ad Aprica è un invito a rallentare, esplorare e ritrovare il piacere di stare all’aria aperta.',
+    ],
+  },
 ];
 
 const sezione = 'px-5 md:px-[5vw]';
@@ -58,15 +66,23 @@ export default function HomePage() {
           className="absolute inset-0 h-full w-full object-cover object-[center_40%]"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-transparent via-30% to-black/55" aria-hidden="true" />
-        <div className={`absolute inset-x-0 bottom-[14vh] md:bottom-[12vh] ${sezione} text-white`}>
-          <h1 className="font-serif text-[2.9rem] sm:text-6xl md:text-[6.4rem] leading-[0.98] max-w-5xl">
-            Appartamenti ad Aprica,
+        <div className={`absolute inset-x-0 bottom-[11vh] md:bottom-[10vh] ${sezione} text-white`}>
+          <h1 className="font-serif text-[2.6rem] sm:text-6xl md:text-[5.6rem] leading-[0.98] max-w-5xl">
+            Il piacere di vivere la montagna,
             <br />
-            <i>a piedi dalle piste</i>
+            <i>in ogni stagione.</i>
           </h1>
-          <p className="mt-5 max-w-[44ch] text-[17px] text-white/90">
-            Bilocali da 4 e trilocali da 6 posti con box auto e terrazzo, a 800 metri dalla funivia. Per la settimana bianca, le feste e l’estate in montagna.
+          <p className="mt-5 max-w-[56ch] text-[17px] leading-relaxed text-white/90">
+            Nel cuore di Aprica, un luogo accogliente dove ritrovare il piacere delle cose semplici: il profumo del legno, il
+            silenzio della montagna, il calore di una casa curata e il tempo da dedicare a ciò che conta.
           </p>
+          <p className="mt-2 max-w-[56ch] text-[15px] text-white/80">
+            Quattro appartamenti indipendenti, pensati per accogliere coppie, famiglie e gruppi di amici.
+          </p>
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <a href="#appartamenti" className="btn btn-chiaro">Scopri gli appartamenti</a>
+            <a href="/contatti/" className="btn btn-secondario text-white">Richiedi disponibilità</a>
+          </div>
         </div>
       </section>
 
@@ -76,21 +92,35 @@ export default function HomePage() {
       <section className={`${sezione} py-20 md:py-28 grid md:grid-cols-2 gap-8 md:gap-[6vw] items-end`}>
         <div>
           <span className="etichetta">Chalet Holly-Wood · Aprica</span>
-          <h2 className={`${titolo} mt-4`}>Tutto pronto per la vostra vacanza in montagna.</h2>
+          <h2 className={`${titolo} mt-4`}>Una casa, tante occasioni per sentirsi bene.</h2>
+          <p className="mt-8 font-serif text-[1.5rem] text-inchiostro">4 appartamenti | Fino a 20 ospiti | Aprica, Valtellina</p>
         </div>
         <div className="space-y-4 text-[17px] leading-[1.7] text-cenere max-w-[52ch]">
-          <p>{locales.home.intro}</p>
-          <p>{locales.home.description1}</p>
+          <p>Ci sono luoghi che diventano subito familiari. Chalet Holly-Wood è uno di questi.</p>
+          <p>
+            Un ambiente raccolto, dove il fascino della montagna incontra il comfort di una casa moderna. Gli interni,
+            ristrutturati e curati nei dettagli, accostano materiali naturali, legno e pietra, creando un’atmosfera calda e
+            piacevole.
+          </p>
+          <p>Ogni appartamento è indipendente e dispone di tutto ciò che serve per vivere il soggiorno in piena libertà.</p>
+          <p>
+            Che sia una settimana sulla neve, qualche giorno d’estate o una fuga dalla routine, qui troverete il vostro spazio per
+            rallentare e godervi la montagna.
+          </p>
         </div>
       </section>
 
       {/* Appartamenti */}
       <section id="appartamenti" className={`${sezione} pb-20 md:pb-28 scroll-mt-24`}>
         <span className="etichetta">Gli appartamenti</span>
-        <div className="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-x-4 md:gap-x-6 gap-y-10">
+        <h2 className={`${titolo} mt-4 max-w-4xl`}>Quattro appartamenti. Un’unica idea di ospitalità.</h2>
+        <p className="mt-5 max-w-[60ch] text-[17px] leading-[1.7] text-cenere">
+          Spazi indipendenti, atmosfere di montagna e il comfort di sentirsi a casa. Ogni appartamento ha una propria personalità,
+          per rispondere a esigenze diverse senza rinunciare alla stessa cura.
+        </p>
+        <div className="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-x-4 md:gap-x-6 gap-y-10">
           {appartamenti.map((apt) => {
             const nome = apt.nome.replace(/^Appartamento\s+/i, '');
-            const tipo = apt.postiLetto <= 4 ? 'Bilocale' : 'Trilocale';
             return (
               <a key={apt.slug} href={`/appartamento/${apt.slug}`} className="group">
                 <div className="overflow-hidden">
@@ -101,13 +131,34 @@ export default function HomePage() {
                     className="w-full aspect-[3/4] object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                   />
                 </div>
-                <h3 className="font-serif text-[1.9rem] md:text-[2.1rem] mt-4 leading-none group-hover:text-oro transition-colors">{nome}</h3>
+                <p className="etichetta mt-4">{apt.sottotitolo}</p>
+                <h3 className="font-serif text-[1.9rem] md:text-[2.1rem] mt-1 leading-none group-hover:text-oro transition-colors">{nome}</h3>
                 <p className="mt-2 text-sm text-cenere">
-                  {tipo} · {apt.postiLetto} ospiti · {apt.superficieMq} m²
+                  {apt.tipo} · {apt.superficieMq} m² · {apt.postiLetto} ospiti
                 </p>
+                <p className="mt-3 text-[12px] uppercase tracking-[0.12em] text-oro">Scopri l’appartamento →</p>
               </a>
             );
           })}
+        </div>
+      </section>
+
+      {/* Intero chalet */}
+      <section className="bg-bosco text-avorio" aria-labelledby="gruppo">
+        <div className={`${sezione} py-20 md:py-24 grid md:grid-cols-2 gap-8 md:gap-[6vw] items-end`}>
+          <div>
+            <span className="etichetta !text-avorio/70">Intero chalet</span>
+            <h2 id="gruppo" className="font-serif text-[2.3rem] md:text-[3.6rem] leading-[1.08] mt-4 !text-avorio">Una vacanza da condividere.</h2>
+            <p className="mt-4 font-serif italic text-2xl text-avorio/90">Viaggiare insieme, mantenendo i propri spazi.</p>
+          </div>
+          <div>
+            <p className="text-[17px] leading-[1.7] text-avorio/80 max-w-[52ch]">
+              Grazie ai quattro appartamenti indipendenti, Chalet Holly-Wood può accogliere fino a 20 ospiti. Una soluzione ideale
+              per famiglie numerose, gruppi di amici e occasioni speciali, con la libertà di vivere ciascuno il proprio
+              appartamento e ritrovarsi quando si desidera.
+            </p>
+            <a href="/contatti/?appartamento=Intero%20chalet" className="btn btn-chiaro mt-8">Richiedi una proposta per il gruppo</a>
+          </div>
         </div>
       </section>
 
@@ -121,22 +172,21 @@ export default function HomePage() {
         />
         <div className={`${sezione} md:px-[5vw] py-16 md:py-24 flex flex-col justify-center`}>
           <span className="etichetta">Aprica, tutto l’anno</span>
-          <h2 id="stagioni" className={`${titolo} mt-4`}>Sciare d’inverno, respirare d’estate.</h2>
+          <h2 id="stagioni" className={`${titolo} mt-4`}>La montagna in ogni stagione.</h2>
           <div className="mt-10 grid sm:grid-cols-2 gap-8">
-            {[
-              ['Inverno', inverno],
-              ['Estate', estate],
-            ].map(([t, lista]) => (
-              <div key={t as string}>
-                <h3 className="font-serif text-[1.75rem] border-t border-linea pt-3">{t as string}</h3>
-                <ul className="mt-3 space-y-2.5 text-[15px] leading-relaxed text-cenere">
-                  {(lista as string[]).map((x) => (
-                    <li key={x}>{x}</li>
-                  ))}
-                </ul>
+            {stagioni.map((st) => (
+              <div key={st.nome}>
+                <p className="etichetta border-t border-linea pt-3">{st.nome}</p>
+                <h3 className="font-serif text-[1.75rem] mt-2">{st.titolo}</h3>
+                {st.testo.map((t) => (
+                  <p key={t} className="mt-3 text-[15px] leading-relaxed text-cenere">{t}</p>
+                ))}
               </div>
             ))}
           </div>
+          <a href="/aprica/" className="link-freccia mt-10 self-start">
+            Cosa fare ad Aprica <span aria-hidden="true">→</span>
+          </a>
         </div>
       </section>
 
@@ -147,7 +197,7 @@ export default function HomePage() {
       <section className={`${sezione} py-20 md:py-24 grid md:grid-cols-2 gap-8 md:gap-[6vw]`}>
         <div>
           <span className="etichetta">Dotazioni</span>
-          <h2 className={`${titolo} mt-4`}>In ogni appartamento</h2>
+          <h2 className={`${titolo} mt-4`}>Tutto quello che serve. Niente di cui preoccuparsi.</h2>
         </div>
         <ul className="grid sm:grid-cols-2 gap-x-10 border-t border-linea">
           {dotazioni.map((d) => (
@@ -162,7 +212,11 @@ export default function HomePage() {
       <section className="grid md:grid-cols-2 bg-notte-profonda" aria-labelledby="posizione">
         <div className={`${sezione} py-16 md:py-24 flex flex-col justify-center order-2 md:order-1`}>
           <span className="etichetta">Dove si trova</span>
-          <h2 id="posizione" className={`${titolo} mt-4`}>A 800 metri dalla funivia</h2>
+          <h2 id="posizione" className={`${titolo} mt-4`}>Tutto vicino. Il tempo per godersi tutto.</h2>
+          <p className="mt-5 text-[17px] leading-[1.7] text-cenere max-w-[52ch]">
+            Chalet Holly-Wood si trova in una posizione strategica, a pochi passi dal centro di Aprica e comodamente raggiungibile
+            dagli impianti di risalita. La comodità di una posizione centrale, con la montagna sempre a portata di mano.
+          </p>
           <ul className="mt-8 border-t border-linea">
             {distanze.map((d) => (
               <li key={d.luogo} className="flex items-baseline justify-between gap-6 py-4 border-b border-linea">
@@ -175,6 +229,9 @@ export default function HomePage() {
             ))}
           </ul>
           <address className="mt-6 not-italic text-cenere">Via Valtellina 74, 23031 Aprica (SO)</address>
+          <a href={INDICAZIONI_URL} target="_blank" rel="noopener noreferrer" className="link-freccia mt-4 self-start">
+            Indicazioni stradali <span aria-hidden="true">→</span>
+          </a>
         </div>
         <img
           src="/images/esterni/esterno-terrazza-autunno.webp"
@@ -188,18 +245,23 @@ export default function HomePage() {
       <section id="contatti" className="bg-inchiostro text-[#F6F2EB] scroll-mt-20">
         <div className={`${sezione} py-20 md:py-24 grid lg:grid-cols-[1fr_1.4fr] gap-10 lg:gap-16 items-start`}>
           <div>
-            <span className="etichetta !text-avorio/60">Contatti</span>
-            <h2 className="font-serif text-[2.3rem] md:text-[3.6rem] leading-[1.08] mt-4 !text-[#F6F2EB]">Scriveteci per le date</h2>
-            <p className="mt-4 text-[17px] text-[#F6F2EB]/75 max-w-[44ch]">
-              Diteci le date e in quanti siete: vi mandiamo disponibilità e preventivo. Prenotando direttamente non pagate commissioni.
-            </p>
+            <span className="etichetta !text-avorio/60">Richiedi disponibilità</span>
+            <h2 className="font-serif text-[2.3rem] md:text-[3.6rem] leading-[1.08] mt-4 !text-[#F6F2EB]">La vostra prossima vacanza comincia da qui.</h2>
+            <div className="mt-4 space-y-3 text-[17px] leading-[1.7] text-[#F6F2EB]/75 max-w-[46ch]">
+              <p>Un weekend sulla neve, una settimana in famiglia o qualche giorno per ritrovare il piacere di stare all’aria aperta.</p>
+              <p>Qualunque sia l’occasione, Chalet Holly-Wood è pronto ad accogliervi.</p>
+              <p>
+                Raccontateci quando vorreste partire e quante persone sarete: vi aiuteremo a individuare l’appartamento più adatto e
+                vi invieremo una proposta personalizzata.
+              </p>
+            </div>
             <a
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-8 inline-flex justify-center border border-[#F6F2EB]/60 hover:border-white px-8 py-4 text-[13px] tracking-[0.14em] uppercase"
             >
-              Oppure su WhatsApp
+              Scriveteci su WhatsApp
             </a>
           </div>
           <ContactForm />
