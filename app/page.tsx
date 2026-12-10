@@ -23,7 +23,7 @@ const dotazioni = [
 ];
 
 const distanze = [
-  { luogo: 'Impianti di risalita', valore: '800 m', nota: 'Funivia Aprica-Magnolta, 10 minuti a piedi' },
+  { luogo: 'Impianti di risalita', valore: '800 m', nota: 'Funivia Aprica-Magnolta' },
   { luogo: 'Centro del paese', valore: '200 m', nota: 'Negozi, ristoranti e servizi' },
   { luogo: 'Trenino del Bernina', valore: '35 km', nota: 'Patrimonio UNESCO, partenza da Tirano' },
 ];
@@ -162,7 +162,7 @@ export default function HomePage() {
       <section className="grid md:grid-cols-2 bg-notte-profonda" aria-labelledby="posizione">
         <div className={`${sezione} py-16 md:py-24 flex flex-col justify-center order-2 md:order-1`}>
           <span className="etichetta">Dove si trova</span>
-          <h2 id="posizione" className={`${titolo} mt-4`}>Dieci minuti a piedi dalla funivia</h2>
+          <h2 id="posizione" className={`${titolo} mt-4`}>A 800 metri dalla funivia</h2>
           <ul className="mt-8 border-t border-linea">
             {distanze.map((d) => (
               <li key={d.luogo} className="flex items-baseline justify-between gap-6 py-4 border-b border-linea">
@@ -188,7 +188,7 @@ export default function HomePage() {
       <section id="contatti" className="bg-inchiostro text-[#F6F2EB] scroll-mt-20">
         <div className={`${sezione} py-20 md:py-24 grid lg:grid-cols-[1fr_1.4fr] gap-10 lg:gap-16 items-start`}>
           <div>
-            <span className="etichetta !text-[#D9A06A]">Contatti</span>
+            <span className="etichetta !text-avorio/60">Contatti</span>
             <h2 className="font-serif text-[2.3rem] md:text-[3.6rem] leading-[1.08] mt-4 !text-[#F6F2EB]">Scriveteci per le date</h2>
             <p className="mt-4 text-[17px] text-[#F6F2EB]/75 max-w-[44ch]">
               Diteci le date e in quanti siete: vi mandiamo disponibilità e preventivo. Prenotando direttamente non pagate commissioni.

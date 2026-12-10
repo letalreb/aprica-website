@@ -41,7 +41,9 @@ export interface LodgingBusiness {
   url: string;
   image?: string[];
   address: PostalAddress;
-  geo: GeoCoordinates;
+  geo?: GeoCoordinates;
+  slogan?: string;
+  hasMap?: string;
   telephone: string;
   email?: string;
   starRating?: Rating;

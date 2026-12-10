@@ -16,9 +16,9 @@ export function generateOrganizationSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: 'Case Vacanze Chalet Holly-Wood',
+    name: 'Chalet Holly-Wood',
     url: BASE_URL,
-    logo: `${BASE_URL}/logo.png`,
+    logo: `${BASE_URL}/images/brand/insegna-hollywood.png`,
     contactPoint: {
       '@type': 'ContactPoint',
       telephone: '+39-328-438-4332',
@@ -44,12 +44,6 @@ export function generateLodgingBusinessSchema(): LodgingBusiness {
     addressCountry: 'IT',
   };
 
-  const geo: GeoCoordinates = {
-    '@type': 'GeoCoordinates',
-    latitude: 46.1519,
-    longitude: 10.1528,
-  };
-
   const amenities: PropertyValue[] = [
     { '@type': 'LocationFeatureSpecification', name: 'Private parking', value: true },
     { '@type': 'LocationFeatureSpecification', name: 'Ski storage', value: true },
@@ -61,20 +55,21 @@ export function generateLodgingBusinessSchema(): LodgingBusiness {
   return {
     '@context': 'https://schema.org',
     '@type': 'LodgingBusiness',
-    name: 'Case Vacanze Chalet Holly-Wood',
+    name: 'Chalet Holly-Wood',
     description:
       'Appartamenti in affitto ad Aprica: due bilocali da 4 e due trilocali da 6 posti, 20 posti letto in tutto. A 800 metri dalla funivia Aprica-Magnolta e 200 metri dal centro, con box auto privato, cucina completa, lavatrice e Wi-Fi.',
     url: BASE_URL,
+    slogan: 'La montagna, con il piacere di sentirsi a casa.',
     image: [
-      `${BASE_URL}/images/structure-1.jpg`,
-      `${BASE_URL}/images/structure-2.jpg`,
+      `${BASE_URL}/images/foto-2026/casa-autunno-balconi.webp`,
+      `${BASE_URL}/images/esterni/terrazza-estate-relax.webp`,
+      `${BASE_URL}/images/og-chalet-holly-wood.jpg`,
     ],
     address,
-    geo,
+    hasMap: 'https://www.google.com/maps/search/?api=1&query=Via%20Valtellina%2074%2C%2023031%20Aprica%20SO',
     telephone: '+39-328-438-4332',
     amenityFeature: amenities,
     numberOfRooms: 4,
-    petsAllowed: true,
   };
 }
 
@@ -120,7 +115,7 @@ export function generateAccommodationSchema(
 
   const imageUrl = apartment.image
     ? `${BASE_URL}${apartment.image.startsWith('/') ? apartment.image : `/${apartment.image}`}`
-    : `${BASE_URL}/images/IMG_20251220_163427.jpg`;
+    : `${BASE_URL}/images/og-chalet-holly-wood.jpg`;
 
   return {
     '@context': 'https://schema.org',

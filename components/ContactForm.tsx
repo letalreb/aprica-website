@@ -1,10 +1,10 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { FORMSUBMIT_ENDPOINT, WEB3FORMS_KEY, WHATSAPP_URL } from '@/lib/contatti';
 import DateInput from '@/components/DateInput';
 
-const APPARTAMENTI = ['Indifferente', 'Larice', 'Betulla', 'Cembro', 'Abete'];
+export const OPZIONI_APPARTAMENTO = ['Non ho preferenze', 'Larice', 'Betulla', 'Cembro', 'Abete', 'Intero chalet'];
 
 type Stato = 'idle' | 'invio' | 'ok' | 'errore';
 
@@ -12,7 +12,7 @@ function testoWhatsApp(d: Record<string, FormDataEntryValue>) {
   const righe = [
     'Buongiorno, vorrei informazioni sullo Chalet Holly-Wood.',
     d.nome && `Nome: ${d.nome}`,
-    d.appartamento && d.appartamento !== 'Indifferente' && `Appartamento: ${d.appartamento}`,
+    d.appartamento && d.appartamento !== 'Non ho preferenze' && `Appartamento: ${d.appartamento}`,
     d.arrivo && `Arrivo: ${d.arrivo}`,
     d.partenza && `Partenza: ${d.partenza}`,
     d.ospiti && `Ospiti: ${d.ospiti}`,
@@ -47,8 +47,14 @@ const campo =
   'w-full bg-white border border-linea px-4 py-3 text-[15px] text-inchiostro placeholder:text-cenere/70 focus:outline-none focus:border-oro';
 const label = 'block text-[12px] uppercase tracking-[0.14em] text-cenere mb-2';
 
-export default function ContactForm({ appartamento = 'Indifferente' }: { appartamento?: string }) {
+export default function ContactForm({ appartamento = 'Non ho preferenze' }: { appartamento?: string }) {
   const [stato, setStato] = useState<Stato>('idle');
+  const [scelta, setScelta] = useState(appartamento);
+  // Preselezione da link, es. /contatti/?appartamento=Intero%20chalet
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get('appartamento');
+    if (q && OPZIONI_APPARTAMENTO.includes(q)) setScelta(q);
+  }, []);
   const [arrivo, setArrivo] = useState('');
   const [ultimi, setUltimi] = useState<Record<string, FormDataEntryValue>>({});
   const oggi = new Date().toISOString().slice(0, 10);
@@ -72,10 +78,10 @@ export default function ContactForm({ appartamento = 'Indifferente' }: { apparta
 
   if (stato === 'ok') {
     return (
-      <div className="bg-[#F6F2EB] text-inchiostro p-8 md:p-10 border border-linea">
-        <p className="font-serif text-3xl">Grazie, richiesta inviata.</p>
+      <div className="bg-white text-inchiostro p-8 md:p-10 border border-linea">
+        <p className="font-serif text-3xl">Grazie, abbiamo ricevuto la vostra richiesta.</p>
         <p className="mt-3 text-cenere">
-          Vi rispondiamo appena possibile, di solito in giornata. Se avete fretta scriveteci anche su WhatsApp.
+          Non è ancora una prenotazione: verifichiamo la disponibilità e vi inviamo una proposta personalizzata il prima possibile. Se avete fretta, scriveteci anche su WhatsApp.
         </p>
         <button
           type="button"
@@ -91,7 +97,7 @@ export default function ContactForm({ appartamento = 'Indifferente' }: { apparta
   return (
     <form
       onSubmit={onSubmit}
-      className="bg-[#F6F2EB] text-inchiostro p-6 md:p-10 border border-linea grid sm:grid-cols-2 gap-5"
+      className="bg-white text-inchiostro p-6 md:p-10 border border-linea grid sm:grid-cols-2 gap-5"
       aria-label="Richiesta informazioni"
     >
       <div>
@@ -103,27 +109,27 @@ export default function ContactForm({ appartamento = 'Indifferente' }: { apparta
         <input id="cf-email" name="email" type="email" required autoComplete="email" className={campo} />
       </div>
       <div>
-        <label htmlFor="cf-tel" className={label}>Telefono</label>
+        <label htmlFor="cf-tel" className={label}>Telefono (facoltativo)</label>
         <input id="cf-tel" name="telefono" type="tel" autoComplete="tel" className={campo} />
       </div>
       <div>
-        <label htmlFor="cf-app" className={label}>Appartamento</label>
-        <select id="cf-app" name="appartamento" defaultValue={appartamento} className={campo}>
-          {APPARTAMENTI.map((a) => (
+        <label htmlFor="cf-app" className={label}>Appartamento desiderato</label>
+        <select id="cf-app" name="appartamento" value={scelta} onChange={(e) => setScelta(e.target.value)} className={campo}>
+          {OPZIONI_APPARTAMENTO.map((a) => (
             <option key={a}>{a}</option>
           ))}
         </select>
       </div>
       <div>
-        <label htmlFor="cf-arrivo" className={label}>Arrivo</label>
+        <label htmlFor="cf-arrivo" className={label}>Data di arrivo</label>
         <DateInput id="cf-arrivo" name="arrivo" min={oggi} value={arrivo} onChange={(e) => setArrivo(e.target.value)} className={campo} />
       </div>
       <div>
-        <label htmlFor="cf-partenza" className={label}>Partenza</label>
+        <label htmlFor="cf-partenza" className={label}>Data di partenza</label>
         <DateInput id="cf-partenza" name="partenza" min={arrivo || oggi} className={campo} />
       </div>
       <div className="sm:col-span-2">
-        <label htmlFor="cf-ospiti" className={label}>Ospiti</label>
+        <label htmlFor="cf-ospiti" className={label}>Numero di ospiti</label>
         <input id="cf-ospiti" name="ospiti" placeholder="Es. 2 adulti e 2 bambini (5 e 8 anni)" className={campo} />
       </div>
       <div className="sm:col-span-2">
@@ -137,7 +143,7 @@ export default function ContactForm({ appartamento = 'Indifferente' }: { apparta
       <label className="sm:col-span-2 flex gap-3 items-start text-[14px] text-cenere">
         <input type="checkbox" name="privacy" value="accettata" required className="mt-1 accent-[#9C5B2E]" />
         <span>
-          Acconsento all’uso dei miei dati solo per rispondere a questa richiesta. *
+          Ho letto l’<a href="/privacy/" target="_blank" className="underline underline-offset-2 text-inchiostro">informativa privacy</a> e acconsento al trattamento dei miei dati per ricevere una risposta a questa richiesta. *
         </span>
       </label>
 
@@ -145,9 +151,9 @@ export default function ContactForm({ appartamento = 'Indifferente' }: { apparta
         <button
           type="submit"
           disabled={stato === 'invio'}
-          className="inline-flex justify-center bg-oro hover:bg-oro-chiaro disabled:opacity-60 text-white px-8 py-4 text-[13px] tracking-[0.14em] uppercase"
+          className="btn btn-primario disabled:opacity-60"
         >
-          {stato === 'invio' ? 'Invio…' : 'Invia richiesta'}
+          {stato === 'invio' ? 'Invio…' : 'Richiedi disponibilità'}
         </button>
         {stato === 'errore' && (
           <div className="text-[14px] text-[#A33A2B]" role="alert">

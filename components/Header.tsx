@@ -1,209 +1,126 @@
 'use client';
 
-
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 
+const VOCI = [
+  { href: '/appartamenti/', label: 'Appartamenti' },
+  { href: '/aprica/', label: 'Vivere Aprica' },
+  { href: '/galleria/', label: 'Galleria' },
+  { href: '/faq/', label: 'FAQ' },
+  { href: '/contatti/', label: 'Contatti' },
+];
+
 export default function Header() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isHidden, setIsHidden] = useState(false);
-  const lastScrollY = useRef(0);
-  const pathname = usePathname();
-  const isHome = pathname === '/' || pathname === '';
-
-  const toggleMobileMenu = () => {
-    setMobileMenuOpen(!mobileMenuOpen);
-  };
-
-  const closeMobileMenu = () => {
-    setMobileMenuOpen(false);
-  };
+  const [aperto, setAperto] = useState(false);
+  const [scorso, setScorso] = useState(false);
+  const [nascosto, setNascosto] = useState(false);
+  const ultimoY = useRef(0);
+  const pathname = usePathname() || '/';
+  const isHome = pathname === '/';
 
   useEffect(() => {
-    lastScrollY.current = window.scrollY;
-
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-
-      setIsScrolled(currentScrollY > 40);
-
-      // Reveal on scroll-up, hide on scroll-down (app-bar behavior), never hide near the top
-      if (currentScrollY < 80) {
-        setIsHidden(false);
-      } else if (currentScrollY > lastScrollY.current) {
-        setIsHidden(true);
-        setMobileMenuOpen(false);
-      } else {
-        setIsHidden(false);
-      }
-
-      lastScrollY.current = currentScrollY;
+    ultimoY.current = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScorso(y > 40);
+      if (y < 80) setNascosto(false);
+      else if (y > ultimoY.current) {
+        setNascosto(true);
+        setAperto(false);
+      } else setNascosto(false);
+      ultimoY.current = y;
     };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!aperto) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setAperto(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [aperto]);
+
   // Sulla foto d'apertura della home l'header è trasparente con testi bianchi
-  const onPhoto = isHome && !isScrolled && !mobileMenuOpen;
-  const tc = onPhoto ? 'text-white' : 'text-crema';
+  const suFoto = isHome && !scorso && !aperto;
+  const tc = suFoto ? 'text-white' : 'text-inchiostro';
+  const attivo = (href: string) => pathname.startsWith(href.replace(/\/$/, ''));
 
   return (
     <header
-      role="banner"
       className={`fixed top-0 left-0 right-0 z-50 pt-safe transition-all duration-300 ease-out ${
-        isHidden ? '-translate-y-full' : 'translate-y-0'
-      } ${
-        onPhoto
-          ? 'bg-gradient-to-b from-black/45 to-transparent'
-          : 'bg-notte/95 backdrop-blur-md border-b border-linea'
-      }`}
+        nascosto ? '-translate-y-full' : 'translate-y-0'
+      } ${suFoto ? 'bg-gradient-to-b from-black/45 to-transparent' : 'bg-avorio/95 backdrop-blur-md border-b border-linea'}`}
     >
-      <nav
-        role="navigation"
-        aria-label="Navigazione principale"
-        className="container mx-auto px-8 md:px-12 py-5"
-      >
-        <div className="flex justify-between items-center">
-          <a href="/" aria-label="Torna alla home" className="hover:opacity-80 transition-opacity">
-            <img src="/images/brand/insegna-hollywood-header.webp" alt="Chalet Holly-Wood, case vacanza ad Aprica" width={420} height={177} className="h-12 md:h-16 w-auto drop-shadow-[0_3px_8px_rgba(0,0,0,0.35)]" />
-          </a>
+      <nav aria-label="Navigazione principale" className="mx-auto flex max-w-[1400px] items-center justify-between px-5 py-4 md:px-[5vw]">
+        <a href="/" aria-label="Chalet Holly-Wood, torna alla home" className="shrink-0">
+          <img
+            src="/images/brand/insegna-hollywood-header.webp"
+            alt="Chalet Holly-Wood"
+            width={420}
+            height={177}
+            className="h-11 w-auto md:h-14 drop-shadow-[0_3px_8px_rgba(0,0,0,0.3)]"
+          />
+        </a>
 
-          {/* Desktop Menu */}
-          <ul className="hidden md:flex gap-6 items-center" role="menubar">
-            <li role="none">
+        <ul className="hidden items-center gap-7 lg:flex">
+          {VOCI.map((v) => (
+            <li key={v.href}>
               <a
-                href="/"
-                role="menuitem"
-                className={`${tc} hover:text-oro transition-colors text-[15px] tracking-[0.02em]`}
+                href={v.href}
+                aria-current={attivo(v.href) ? 'page' : undefined}
+                className={`${tc} text-[14px] tracking-[0.04em] hover:opacity-70 ${
+                  attivo(v.href) ? 'border-b border-current pb-0.5' : ''
+                }`}
               >
-                Home
+                {v.label}
               </a>
             </li>
-            <li role="none">
-              <a
-                href="/appartamenti"
-                role="menuitem"
-                className={`${tc} hover:text-oro transition-colors text-[15px] tracking-[0.02em]`}
-              >
-                Appartamenti
-              </a>
-            </li>
-            <li role="none">
-              <a
-                href="/galleria"
-                role="menuitem"
-                className={`${tc} hover:text-oro transition-colors text-[15px] tracking-[0.02em]`}
-              >
-                Galleria
-              </a>
-            </li>
-            <li role="none">
-              <a
-                href="/faq"
-                role="menuitem"
-                className={`${tc} hover:text-oro transition-colors text-[15px] tracking-[0.02em]`}
-              >
-                FAQ
-              </a>
-            </li>
-            <li role="none">
-              <a
-                href="/contatti/"
-                role="menuitem"
-                className={`border ${onPhoto ? 'border-white text-white hover:bg-white hover:text-inchiostro' : 'border-oro text-oro hover:bg-oro hover:text-white'} px-5 py-2.5 text-xs uppercase tracking-[0.14em]`}
-              >
-                Contatti
-              </a>
-            </li>
-          </ul>
+          ))}
+          <li>
+            <a href="/contatti/" className={`btn ${suFoto ? 'btn-chiaro' : 'btn-primario'} !min-h-[42px] !px-5 !py-2.5`}>
+              Richiedi disponibilità
+            </a>
+          </li>
+        </ul>
 
-          {/* Mobile Menu Button */}
-          <button
-            className="md:hidden flex flex-col gap-1.5 p-2 focus:outline-none focus:ring-2 focus:ring-oro rounded"
-            onClick={toggleMobileMenu}
-            aria-label={mobileMenuOpen ? 'Chiudi menu' : 'Apri menu'}
-            aria-expanded={mobileMenuOpen}
-          >
-            <span
-              className={`block h-0.5 w-6 ${onPhoto ? 'bg-white' : 'bg-crema'} transition-all duration-300 ${
-                mobileMenuOpen ? 'rotate-45 translate-y-2' : ''
-              }`}
-            ></span>
-            <span
-              className={`block h-0.5 w-6 ${onPhoto ? 'bg-white' : 'bg-crema'} transition-all duration-300 ${
-                mobileMenuOpen ? 'opacity-0' : ''
-              }`}
-            ></span>
-            <span
-              className={`block h-0.5 w-6 ${onPhoto ? 'bg-white' : 'bg-crema'} transition-all duration-300 ${
-                mobileMenuOpen ? '-rotate-45 -translate-y-2' : ''
-              }`}
-            ></span>
-          </button>
-        </div>
-
-        {/* Mobile Menu */}
-        <div
-          className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out ${
-            mobileMenuOpen ? 'max-h-96 opacity-100 mt-4' : 'max-h-0 opacity-0'
-          }`}
+        <button
+          type="button"
+          onClick={() => setAperto((x) => !x)}
+          className={`lg:hidden -mr-2 p-2 ${tc}`}
+          aria-expanded={aperto}
+          aria-controls="menu-mobile"
+          aria-label={aperto ? 'Chiudi il menu' : 'Apri il menu'}
         >
-          <ul className="flex flex-col gap-4 py-4 bg-notte/95 backdrop-blur-md border border-oro/30 px-4" role="menu">
-            <li role="none">
-              <a
-                href="/"
-                role="menuitem"
-                onClick={closeMobileMenu}
-                className="block text-crema hover:text-oro transition-colors text-base font-medium py-2"
-              >
-                Home
-              </a>
-            </li>
-            <li role="none">
-              <a
-                href="/appartamenti"
-                role="menuitem"
-                onClick={closeMobileMenu}
-                className="block text-crema hover:text-oro transition-colors text-base font-medium py-2"
-              >
-                Appartamenti
-              </a>
-            </li>
-            <li role="none">
-              <a
-                href="/galleria"
-                role="menuitem"
-                onClick={closeMobileMenu}
-                className="block text-crema hover:text-oro transition-colors text-base font-medium py-2"
-              >
-                Galleria
-              </a>
-            </li>
-            <li role="none">
-              <a
-                href="/faq"
-                role="menuitem"
-                onClick={closeMobileMenu}
-                className="block text-crema hover:text-oro transition-colors text-base font-medium py-2"
-              >
-                FAQ
-              </a>
-            </li>
-            <li role="none">
-              <a
-                href="/contatti/"
-                role="menuitem"
-                onClick={closeMobileMenu}
-                className="block bg-oro text-white px-5 py-3 text-base font-semibold text-center"
-              >
-                Contatti
-              </a>
-            </li>
-          </ul>
-        </div>
+          <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+            {aperto ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+          </svg>
+        </button>
       </nav>
+
+      {aperto && (
+        <div id="menu-mobile" className="lg:hidden border-t border-linea bg-avorio px-5 pb-8 pt-2">
+          <ul>
+            {VOCI.map((v) => (
+              <li key={v.href} className="border-b border-linea">
+                <a
+                  href={v.href}
+                  onClick={() => setAperto(false)}
+                  aria-current={attivo(v.href) ? 'page' : undefined}
+                  className="block py-4 font-serif text-[1.6rem] text-inchiostro"
+                >
+                  {v.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a href="/contatti/" onClick={() => setAperto(false)} className="btn btn-primario mt-6 w-full">
+            Richiedi disponibilità
+          </a>
+        </div>
+      )}
     </header>
   );
 }

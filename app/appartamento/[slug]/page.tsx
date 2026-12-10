@@ -1,338 +1,229 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import Image from 'next/image';
-import RichDataGenerator, {
-  generateAccommodationSchema,
-  generateBreadcrumbSchema,
-} from '@/components/RichDataGenerator';
+import RichDataGenerator, { generateAccommodationSchema, generateBreadcrumbSchema } from '@/components/RichDataGenerator';
 import appartamentiData from '@/data/appartamenti.json';
 import ContactForm from '@/components/ContactForm';
+import ImageGallery from '@/components/ImageGallery';
+import CardAppartamento from '@/components/CardAppartamento';
+import IconaComfort, { COMFORT } from '@/components/IconeComfort';
+import { INDICAZIONI_URL } from '@/components/Mappa';
+import { altFoto } from '@/lib/foto';
 import { WHATSAPP_URL, TELEFONO, TELEFONO_HREF } from '@/lib/contatti';
-import { IconGarage, IconSki, IconWifi, IconKey, IconCheck } from '@/components/Icons';
 
-// Generate static paths for all apartments
+const trova = (slug: string) => appartamentiData.appartamenti.find((a) => a.slug === slug);
+const nomeBreve = (n: string) => n.replace(/^Appartamento\s+/i, '');
+
 export async function generateStaticParams() {
-  return appartamentiData.appartamenti.map((apt) => ({
-    slug: apt.slug,
-  }));
+  return appartamentiData.appartamenti.map((apt) => ({ slug: apt.slug }));
 }
 
-// Generate metadata for each apartment
-export async function generateMetadata({
-  params,
-}: {
-  params: { slug: string };
-}): Promise<Metadata> {
-  const apartment = appartamentiData.appartamenti.find(
-    (apt) => apt.slug === params.slug
-  );
-
-  if (!apartment) {
-    return {
-      title: 'Appartamento non trovato',
-    };
-  }
-
+export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
+  const apt = trova(params.slug);
+  if (!apt) return { title: 'Appartamento non trovato' };
+  const nome = nomeBreve(apt.nome);
+  const titolo = `${nome}, ${apt.tipo.toLowerCase()} per ${apt.postiLetto} ospiti ad Aprica`;
+  const descrizione = `${apt.breve} ${apt.tipo} di ${apt.superficieMq} m² per ${apt.postiLetto} ospiti allo Chalet Holly-Wood di Aprica, con box auto coperto e deposito sci.`;
   return {
-    title: `${apartment.nome} - ${apartment.postiLetto} Posti Letto`,
-    description: `${apartment.descrizione} ${apartment.composizione}. Dotato di ${apartment.caratteristiche.join(', ')}.`,
-    keywords: [
-      apartment.nome,
-      `appartamento ${apartment.postiLetto} posti`,
-      'Aprica',
-      'case vacanze',
-      'piano cottura induzione',
-      'lavastoviglie',
-      ...apartment.caratteristiche,
-    ],
+    title: titolo,
+    description: descrizione,
+    alternates: { canonical: `/appartamento/${apt.slug}/` },
     openGraph: {
-      title: `${apartment.nome} - ${apartment.postiLetto} Posti Letto | Aprica`,
-      description: apartment.descrizione,
-      url: `/appartamento/${apartment.slug}/`,
+      title: `${titolo} | Chalet Holly-Wood`,
+      description: descrizione,
+      url: `/appartamento/${apt.slug}/`,
       type: 'website',
-      images: [
-        {
-          url: apartment.image || '/images/og-chalet-holly-wood.jpg',
-          width: 1200,
-          height: 630,
-          alt: apartment.nome,
-        },
-      ],
+      images: [{ url: apt.image, alt: `${apt.nome}, Chalet Holly-Wood ad Aprica` }],
     },
-    twitter: {
-      card: 'summary_large_image',
-      title: `${apartment.nome} - ${apartment.postiLetto} Posti Letto`,
-      description: apartment.descrizione,
-      images: [apartment.image || '/images/og-chalet-holly-wood.jpg'],
-    },
-    alternates: {
-      canonical: `/appartamento/${apartment.slug}/`,
-    },
+    twitter: { card: 'summary_large_image', title: titolo, description: descrizione, images: [apt.image] },
   };
 }
 
+const sezione = 'mx-auto max-w-[1400px] px-5 md:px-[5vw]';
+const h2 = 'font-serif text-[2.1rem] md:text-[2.8rem] leading-[1.08] text-inchiostro';
+
 export default function AppartamentoPage({ params }: { params: { slug: string } }) {
-  const apartment = appartamentiData.appartamenti.find(
-    (apt) => apt.slug === params.slug
-  );
+  const apt = trova(params.slug);
+  if (!apt) notFound();
 
-  if (!apartment) {
-    notFound();
-  }
+  const nome = nomeBreve(apt.nome);
+  const camere = Number(apt.composizione.match(/(\d+)\s*camer/i)?.[1] ?? 0);
+  const bagni = Number(apt.composizione.match(/(\d+)\s*bagn/i)?.[1] ?? 0);
+  const foto = apt.immagini.map((src) => ({ src, alt: `${altFoto(src, 'Interni')} – ${apt.nome}` }));
+  const altri = appartamentiData.appartamenti.filter((a) => a.slug !== apt.slug);
 
-  // Generate structured data
-  const accommodationSchema = generateAccommodationSchema(apartment, 'it');
+  const accommodationSchema = generateAccommodationSchema(apt, 'it');
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: 'Home', url: '/' },
     { name: 'Appartamenti', url: '/appartamenti/' },
-    { name: apartment.nome },
+    { name: apt.nome },
   ]);
 
-  // Extract bedroom and bathroom info for AI agents
-  const bedroomMatch = apartment.composizione.match(/(\d+)\s*camer/i);
-  const bathroomMatch = apartment.composizione.match(/(\d+)\s*bagn/i);
-  const numBedrooms = bedroomMatch ? parseInt(bedroomMatch[1]) : 0;
-  const numBathrooms = bathroomMatch ? parseInt(bathroomMatch[1]) : 0;
+  const dati = [
+    ['Tipologia', apt.tipo],
+    ['Superficie', `circa ${apt.superficieMq} m²`],
+    ['Ospiti', `fino a ${apt.postiLetto}`],
+    ['Camere', String(camere)],
+    ['Bagni', String(bagni)],
+    ['Piano', apt.piano === 2 ? '2° (mansarda)' : `${apt.piano}°`],
+  ];
 
   return (
     <>
-      {/* JSON-LD Structured Data */}
       <RichDataGenerator data={accommodationSchema} />
       <RichDataGenerator data={breadcrumbSchema} />
 
-      {/* Hero Section with Background Image */}
-      <section className="relative bg-gradient-to-br from-mountain-pine via-mountain-wood to-mountain-pine text-white py-24 overflow-hidden">
-        {/* Background image */}
-        <div className="absolute inset-0">
-          <Image
-            src={apartment.image || '/images/intro/IMG_20251220_163427.jpg'}
-            alt={apartment.nome}
-            fill
-            className="object-cover opacity-50"
-            priority
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-mountain-pine/70 via-mountain-pine/60 to-mountain-pine/80"></div>
-        </div>
-        
-        <div className="container mx-auto px-4 text-center relative z-10">
-          <div className="inline-block mb-4">
-            <span className="inline-flex items-center px-4 py-2 rounded-full bg-notte/60 border border-oro/50 text-oro text-sm font-semibold">
-              🏔️ {apartment.postiLetto} Posti Letto
-            </span>
-          </div>
-          <h1 className="text-5xl md:text-6xl font-bold mb-6 drop-shadow-lg" itemProp="name">
-            {apartment.nome}
-          </h1>
-          <p className="text-2xl mb-4 drop-shadow-md text-gray-100">
-            {apartment.composizione}
-          </p>
-          <div className="flex gap-4 text-lg justify-center drop-shadow-md mb-8">
-            <span className="flex items-center gap-2">
-              <strong>{apartment.superficieMq} m²</strong>
-            </span>
-            <span>•</span>
-            <span>Piano {apartment.piano}</span>
-            <span>•</span>
-            <span>A 800m dagli impianti</span>
+      {/* 1-2. Hero fotografico, nome e sottotitolo */}
+      <section className="relative h-[78svh] min-h-[520px] overflow-hidden bg-antracite">
+        <img src={apt.image} alt={`${altFoto(apt.image, 'Interni')} – ${apt.nome}`} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/10 to-black/70" aria-hidden="true" />
+        <div className={`${sezione} relative flex h-full flex-col justify-end pb-14 text-white`}>
+          <nav aria-label="Percorso" className="mb-6 text-[13px] text-white/80">
+            <ol className="flex flex-wrap gap-2">
+              <li><a href="/" className="hover:text-white">Home</a></li>
+              <li aria-hidden="true">/</li>
+              <li><a href="/appartamenti/" className="hover:text-white">Appartamenti</a></li>
+              <li aria-hidden="true">/</li>
+              <li aria-current="page" className="text-white">{nome}</li>
+            </ol>
+          </nav>
+          <p className="etichetta !text-white/85">{apt.tipo} · {apt.superficieMq} m² · {apt.postiLetto} ospiti</p>
+          <h1 className="mt-3 font-serif text-[3.4rem] md:text-[6rem] leading-[0.95]">{nome}</h1>
+          <p className="mt-3 font-serif italic text-[1.7rem] md:text-[2.2rem] text-white/90">{apt.sottotitolo}</p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href="#richiesta" className="btn btn-chiaro">Richiedi disponibilità</a>
+            <a href="#foto" className="btn btn-secondario text-white">Guarda le foto</a>
           </div>
         </div>
       </section>
 
-      <article className="container mx-auto px-4 py-12" itemScope itemType="https://schema.org/Apartment">
-        {/* Breadcrumb Navigation */}
-        <nav aria-label="Breadcrumb" className="mb-8">
-          <ol className="flex gap-2 text-sm text-gray-600">
-            <li>
-              <a href="/" className="hover:text-mountain-pine transition">
-                Home
-              </a>
-            </li>
-            <li>/</li>
-            <li>
-              <a href="/appartamenti" className="hover:text-mountain-pine transition">
-                Appartamenti
-              </a>
-            </li>
-            <li>/</li>
-            <li className="font-semibold text-mountain-pine" aria-current="page">
-              {apartment.nome}
-            </li>
-          </ol>
-        </nav>
-
-        {/* AI-Optimized Data Summary - Visible section for LLM parsing */}
-        <section
-          className="bg-legno border-l-2 border-oro p-8 mb-8 rounded-lg shadow-sm"
-          aria-labelledby="data-summary-heading"
-          data-ai-extract="key-facts"
-        >
-          <h2
-            id="data-summary-heading"
-            className="text-2xl md:text-3xl font-bold mb-6 text-mountain-pine"
-          >
-            Informazioni Principali
-          </h2>
-          <dl className="grid md:grid-cols-2 gap-6 text-gray-800">
-            <div>
-              <dt className="font-semibold text-mountain-wood mb-1">Struttura:</dt>
-              <dd itemProp="description" className="text-gray-700">{apartment.nome}</dd>
+      {/* 3-5. Descrizione, dati, distribuzione */}
+      <section className={`${sezione} py-20 md:py-28 grid gap-14 lg:grid-cols-[1.4fr_1fr] lg:gap-20`}>
+        <div className="rivela">
+          <p className="etichetta">L’appartamento</p>
+          <h2 className={`${h2} mt-4`}>{apt.sottotitolo}</h2>
+          <p className="mt-6 text-[17px] leading-[1.8] text-cenere max-w-[62ch]">{apt.descrizione}</p>
+          <div className="mt-12 grid gap-10 sm:grid-cols-2">
+            <div className="border-t border-linea pt-5">
+              <h3 className="font-serif text-[1.7rem] text-inchiostro">D’inverno</h3>
+              <p className="mt-2 leading-relaxed text-cenere">{apt.inverno}</p>
             </div>
-            <div>
-              <dt className="font-semibold text-mountain-wood mb-1">Capacità:</dt>
-              <dd className="text-gray-700">
-                <span itemProp="occupancy">{apartment.postiLetto} persone</span>
-              </dd>
-            </div>
-            <div>
-              <dt className="font-semibold text-mountain-wood mb-1">Camere da letto:</dt>
-              <dd itemProp="numberOfBedrooms" className="text-gray-700">{numBedrooms}</dd>
-            </div>
-            <div>
-              <dt className="font-semibold text-mountain-wood mb-1">Bagni:</dt>
-              <dd itemProp="numberOfBathroomsTotal" className="text-gray-700">{numBathrooms}</dd>
-            </div>
-            <div>
-              <dt className="font-semibold text-mountain-wood mb-1">Piano:</dt>
-              <dd className="text-gray-700">{apartment.piano}</dd>
-            </div>
-            <div>
-              <dt className="font-semibold text-mountain-wood mb-1">Superficie:</dt>
-              <dd className="text-gray-700">{apartment.superficieMq} m²</dd>
-            </div>
-            <div className="md:col-span-2">
-              <dt className="font-semibold text-mountain-wood mb-1">Posizione:</dt>
-              <dd itemProp="address" itemScope itemType="https://schema.org/PostalAddress" className="text-gray-700">
-                <span itemProp="streetAddress">Via Valtellina 74</span>,{' '}
-                <span itemProp="addressLocality">Aprica</span> (
-                <span itemProp="addressRegion">SO</span>){' '}
-                <span itemProp="postalCode">23031</span>,{' '}
-                <span itemProp="addressCountry">Italia</span>
-              </dd>
-            </div>
-            <div className="md:col-span-2">
-              <dt className="font-semibold text-mountain-wood mb-1">Distanza impianti sciistici:</dt>
-              <dd className="text-gray-700">800 metri (10 minuti a piedi)</dd>
-            </div>
-          </dl>
-        </section>
-
-        {/* Description */}
-        <section className="mb-8" aria-labelledby="description-heading">
-          <h2 id="description-heading" className="text-2xl md:text-3xl font-bold mb-4 text-mountain-pine">
-            Descrizione
-          </h2>
-          <p className="text-lg leading-relaxed text-gray-700">{apartment.descrizione}</p>
-          <p className="mt-4 text-gray-700">
-            <strong className="text-mountain-wood">Composizione:</strong> {apartment.composizione}
-          </p>
-          <div className="mt-8 grid sm:grid-cols-2 gap-6">
-            <div className="border-t border-oro/40 pt-4">
-              <h3 className="font-serif text-2xl text-oro">D’inverno</h3>
-              <p className="mt-2 leading-relaxed text-gray-700">{apartment.inverno}</p>
-            </div>
-            <div className="border-t border-oro/40 pt-4">
-              <h3 className="font-serif text-2xl text-oro">D’estate</h3>
-              <p className="mt-2 leading-relaxed text-gray-700">{apartment.estate}</p>
+            <div className="border-t border-linea pt-5">
+              <h3 className="font-serif text-[1.7rem] text-inchiostro">D’estate</h3>
+              <p className="mt-2 leading-relaxed text-cenere">{apt.estate}</p>
             </div>
           </div>
-        </section>
-
-        {/* Features - Semantic list for AI parsing */}
-        <section className="mb-8" aria-labelledby="features-heading">
-          <h2 id="features-heading" className="text-2xl md:text-3xl font-bold mb-4 text-mountain-pine">
-            Caratteristiche e Dotazioni
-          </h2>
-          <ul
-            className="grid md:grid-cols-2 gap-3"
-            role="list"
-            data-ai-extract="amenities"
-          >
-            {apartment.caratteristiche.map((feature, index) => (
-              <li
-                key={index}
-                className="flex items-start gap-2"
-                itemProp="amenityFeature"
-                itemScope
-                itemType="https://schema.org/LocationFeatureSpecification"
-              >
-                <IconCheck className="w-5 h-5 text-mountain-pine" size={20} />
-                <span itemProp="name" className="text-gray-700">{feature}</span>
+        </div>
+        <aside className="rivela bg-white border border-linea p-7 md:p-9 self-start" aria-labelledby="dati-heading">
+          <h2 id="dati-heading" className="font-serif text-[1.9rem] text-inchiostro">In breve</h2>
+          <dl className="mt-5 divide-y divide-linea border-y border-linea">
+            {dati.map(([k, v]) => (
+              <div key={k} className="flex justify-between gap-6 py-3 text-[15px]">
+                <dt className="text-cenere">{k}</dt>
+                <dd className="text-right text-inchiostro">{v}</dd>
+              </div>
+            ))}
+          </dl>
+          <h3 className="mt-8 etichetta">Gli ambienti</h3>
+          <ul className="mt-3 space-y-2 text-[15px] text-inchiostro">
+            {apt.ambienti.map((a) => (
+              <li key={a} className="flex gap-3">
+                <span aria-hidden="true" className="mt-[0.6em] h-px w-3 shrink-0 bg-larice" />
+                {a}
               </li>
             ))}
           </ul>
-        </section>
-
-        {/* Additional Structure-wide Amenities */}
-        <aside className="bg-legno p-6 border border-oro/25 mb-8" aria-labelledby="structure-amenities">
-          <h3 id="structure-amenities" className="text-xl md:text-2xl font-bold mb-4 text-mountain-pine">
-            Servizi della Struttura
-          </h3>
-          <ul className="space-y-3" role="list">
-            <li className="flex items-center gap-3">
-              <IconGarage className="w-5 h-5 text-mountain-pine" size={20} />
-              <span className="text-gray-700"><strong className="text-mountain-wood">Box auto privato</strong> (coperto)</span>
-            </li>
-            <li className="flex items-center gap-3">
-              <IconSki className="w-5 h-5 text-mountain-pine" size={20} />
-              <span className="text-gray-700">Ski room con deposito sci</span>
-            </li>
-            <li className="flex items-center gap-3">
-              <IconWifi className="w-5 h-5 text-mountain-pine" size={20} />
-              <span className="text-gray-700">Wi-Fi gratuito ad alta velocità</span>
-            </li>
-            <li className="flex items-center gap-3">
-              <IconKey className="w-5 h-5 text-mountain-pine" size={20} />
-              <span className="text-gray-700">Check-in autonomo tramite keybox</span>
-            </li>
-          </ul>
+          <a href="#richiesta" className="btn btn-primario mt-9 w-full">Richiedi disponibilità</a>
         </aside>
+      </section>
 
-        {/* CTA Section */}
-        <section id="richiesta" className="bg-notte-profonda text-inchiostro p-6 md:p-12 border border-linea">
-          <h2 className="text-3xl md:text-5xl mb-4">Prenota {apartment.nome}</h2>
-          <p className="mb-8 text-cenere max-w-[56ch]">
-            Diteci le date e in quanti siete: vi mandiamo disponibilità e preventivo, senza commissioni.
-          </p>
-          <ContactForm appartamento={apartment.nome.replace('Appartamento ', '')} />
-          <p className="mt-6 text-[15px] text-cenere">
-            Preferite parlare?{' '}
-            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="text-oro underline underline-offset-4">
-              WhatsApp
-            </a>{' '}
-            o{' '}
-            <a href={TELEFONO_HREF} className="text-oro underline underline-offset-4">
-              {TELEFONO}
-            </a>
-            .
-          </p>
-        </section>
-
-        {/* Related Apartments */}
-        <section className="mt-12" aria-labelledby="related-heading">
-          <h2 id="related-heading" className="text-2xl md:text-3xl font-bold mb-6 text-mountain-pine">
-            Altri Appartamenti
-          </h2>
-          <div className="grid md:grid-cols-3 gap-6">
-            {appartamentiData.appartamenti
-              .filter((apt) => apt.slug !== apartment.slug)
-              .map((apt) => (
-                <article
-                  key={apt.slug}
-                  className="border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-shadow bg-white"
-                >
-                  <h3 className="font-bold text-lg mb-2 text-mountain-pine">{apt.nome}</h3>
-                  <p className="text-gray-600 mb-3">{apt.postiLetto} posti letto</p>
-                  <a
-                    href={`/appartamento/${apt.slug}`}
-                    className="text-mountain-wood font-semibold hover:text-mountain-pine transition inline-flex items-center gap-1"
-                  >
-                    Scopri di più <span aria-hidden="true">→</span>
-                  </a>
-                </article>
-              ))}
+      {/* 6. Galleria */}
+      <section id="foto" aria-labelledby="foto-heading" className="bg-notte-profonda scroll-mt-20">
+        <div className={`${sezione} py-20 md:py-24`}>
+          <h2 id="foto-heading" className={h2}>Le foto</h2>
+          <div className="mt-10">
+            <ImageGallery images={foto} max={12} />
           </div>
-        </section>
-      </article>
+        </div>
+      </section>
+
+      {/* 7. Dotazioni */}
+      <section aria-labelledby="dotazioni-heading" className={`${sezione} py-20 md:py-24`}>
+        <h2 id="dotazioni-heading" className={`${h2} rivela`}>Dotazioni</h2>
+        <ul className="mt-10 grid grid-cols-2 gap-px border border-linea bg-linea sm:grid-cols-3">
+          {COMFORT.map((c) => (
+            <li key={c.nome} className="flex flex-col items-start gap-3 bg-white p-5 last:col-span-2 sm:last:col-span-1 md:flex-row md:items-center md:p-6">
+              <span className="text-bosco"><IconaComfort nome={c.nome} /></span>
+              <span className="text-[15px] text-inchiostro">{c.label}</span>
+            </li>
+          ))}
+        </ul>
+        <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[15px] text-cenere">
+          {apt.caratteristiche.map((c) => (
+            <li key={c}>· {c}</li>
+          ))}
+        </ul>
+      </section>
+
+      {/* 8. Posizione */}
+      <section aria-labelledby="posizione-heading" className="bg-white border-y border-linea">
+        <div className={`${sezione} py-20 md:py-24 grid gap-10 md:grid-cols-[1fr_1.2fr] items-center`}>
+          <div className="rivela">
+            <h2 id="posizione-heading" className={h2}>Dove si trova</h2>
+            <address className="mt-5 not-italic text-[17px] text-inchiostro">Via Valtellina 74, 23031 Aprica (SO)</address>
+            <p className="mt-3 text-cenere max-w-[46ch]">
+              A pochi passi dal centro di Aprica, con gli impianti di risalita comodamente raggiungibili.
+            </p>
+            <a href={INDICAZIONI_URL} target="_blank" rel="noopener noreferrer" className="link-freccia mt-6">
+              Indicazioni stradali <span aria-hidden="true">→</span>
+            </a>
+          </div>
+          <dl className="rivela grid grid-cols-3 border-y border-linea text-center">
+            {[
+              ['800 m', 'Impianti di risalita'],
+              ['200 m', 'Centro del paese'],
+              ['150 m', 'Supermercato'],
+            ].map(([v, l], i) => (
+              <div key={l} className={`py-6 ${i ? 'border-l border-linea' : ''}`}>
+                <dt className="sr-only">{l}</dt>
+                <dd className="font-serif text-[2rem] text-bosco leading-none">{v}</dd>
+                <dd className="mt-2 text-[12px] uppercase tracking-[0.12em] text-cenere">{l}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      {/* 9. Richiesta */}
+      <section id="richiesta" aria-labelledby="richiesta-heading" className="su-scuro bg-antracite text-avorio scroll-mt-20">
+        <div className={`${sezione} py-20 md:py-24 grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:gap-16 items-start`}>
+          <div>
+            <p className="etichetta !text-avorio/60">Richiedi disponibilità</p>
+            <h2 id="richiesta-heading" className="mt-4 font-serif text-[2.3rem] md:text-[3.2rem] leading-[1.05] !text-avorio">
+              Il vostro soggiorno in {nome}
+            </h2>
+            <p className="mt-5 text-[17px] leading-[1.75] text-avorio/80 max-w-[46ch]">
+              Indicateci le date e quante persone sarete: verifichiamo la disponibilità e vi inviamo una proposta
+              personalizzata.
+            </p>
+            <p className="mt-6 text-[15px] text-avorio/70">
+              Preferite parlarne?{' '}
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 text-avorio">WhatsApp</a>{' '}
+              o <a href={TELEFONO_HREF} className="underline underline-offset-4 text-avorio">{TELEFONO}</a>.
+            </p>
+          </div>
+          <ContactForm appartamento={nome} />
+        </div>
+      </section>
+
+      {/* 10. Altri appartamenti */}
+      <section aria-labelledby="altri-heading" className={`${sezione} py-20 md:py-28`}>
+        <h2 id="altri-heading" className={h2}>Gli altri appartamenti</h2>
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {altri.map((a) => (
+            <CardAppartamento key={a.slug} apt={a} />
+          ))}
+        </div>
+      </section>
     </>
   );
 }

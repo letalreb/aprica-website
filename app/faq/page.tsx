@@ -1,18 +1,17 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import FAQSection from '@/components/FAQSection';
 import locales from '@/locales/it.json';
 import { WHATSAPP_URL, TELEFONO_HREF } from '@/lib/contatti';
 
 export const metadata: Metadata = {
-  title: 'Domande Frequenti - Appartamenti Indipendenti Aprica',
+  title: 'Domande frequenti sugli appartamenti vacanze ad Aprica',
   description:
-    'Risposte alle domande più comuni sui nostri appartamenti indipendenti ad Aprica: prezzi, distanza impianti, parcheggio, check-in, dotazioni cucina, Wi-Fi e animali domestici.',
+    'Distanza dagli impianti, box auto, check-in autonomo, dotazioni e prezzi degli appartamenti vacanze di Chalet Holly-Wood ad Aprica.',
   alternates: {
     canonical: '/faq/',
   },
   openGraph: {
-    title: 'Domande Frequenti - Appartamenti Indipendenti Aprica',
+    title: 'Domande frequenti | Chalet Holly-Wood, Aprica',
     description: 'Prezzi, distanza impianti, parcheggio, check-in e dotazioni dei nostri appartamenti indipendenti ad Aprica.',
     url: '/faq/',
     type: 'website',
@@ -27,7 +26,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Domande Frequenti - Appartamenti Indipendenti Aprica',
+    title: 'Domande frequenti | Chalet Holly-Wood, Aprica',
     description: 'Prezzi, check-in, dotazioni e distanze dei nostri appartamenti indipendenti ad Aprica.',
     images: ['/images/og-chalet-holly-wood.jpg'],
   },
@@ -70,92 +69,31 @@ export default function FAQPage() {
   ];
 
   return (
-    <div className="min-h-screen">
-      {/* Hero Section with Background Image */}
-      <section className="relative bg-gradient-to-br from-mountain-pine via-mountain-wood to-mountain-pine text-white py-24 overflow-hidden">
-        {/* Background image */}
-        <div className="absolute inset-0">
-          <Image
-            src="/images/intro/WhatsApp Image 2026-01-12 at 22.34.00 (1).jpeg"
-            alt="Domande frequenti Chalet Holly-Wood"
-            fill
-            className="object-cover opacity-50"
-            priority
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-mountain-pine/70 via-mountain-pine/60 to-mountain-pine/80"></div>
-        </div>
-        
-        <div className="container mx-auto px-4 text-center relative z-10">
-          <div className="inline-block mb-4">
-            <span className="inline-flex items-center px-4 py-2 rounded-full bg-white/20 backdrop-blur-sm text-white text-sm font-semibold">
-              Domande e Risposte
-            </span>
-          </div>
-          <h1 className="text-5xl md:text-6xl font-bold mb-6 drop-shadow-lg">
-            Domande Frequenti
-          </h1>
-          <p className="text-xl text-gray-100 max-w-3xl mx-auto drop-shadow-md">
-            Le domande che ci fanno più spesso prima di prenotare
-          </p>
-        </div>
-      </section>
-
-      <div className="container mx-auto px-4 py-12">
-        {/* Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="mb-8">
-          <ol className="flex gap-2 text-sm text-gray-600">
-            <li>
-              <a href="/" className="hover:text-mountain-pine transition">
-                Home
-              </a>
-            </li>
-            <li>/</li>
-            <li className="font-semibold text-mountain-pine" aria-current="page">
-              FAQ
-            </li>
+    <>
+      <section className="mx-auto max-w-[1400px] px-5 md:px-[5vw] pt-36 md:pt-44 pb-12">
+        <nav aria-label="Percorso" className="mb-6 text-[13px] text-cenere">
+          <ol className="flex gap-2">
+            <li><a href="/" className="hover:text-inchiostro">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" className="text-inchiostro">Domande frequenti</li>
           </ol>
         </nav>
-
-      <FAQSection faqs={faqs} lang="it" />
-
-      {/* Additional CTA */}
-      <section className="mt-16 max-w-4xl mx-auto">
-        <div className="relative">
-          <div className="absolute inset-0 bg-gradient-to-r from-mountain-pine via-mountain-wood to-mountain-pine opacity-10 blur-3xl rounded-3xl"></div>
-          <div className="relative glass border-2 border-white/20 rounded-3xl p-10 shadow-2xl text-center">
-            <div className="inline-block mb-4">
-              <span className="inline-flex items-center px-4 py-2 rounded-full bg-mountain-sunset/20 text-mountain-sunset text-sm font-bold backdrop-blur-sm">
-                Assistenza
-              </span>
-            </div>
-            <h2 className="text-3xl font-bold mb-4 bg-gradient-to-r from-mountain-pine to-mountain-wood bg-clip-text text-transparent">Altre Domande?</h2>
-            <p className="mb-8 text-gray-700">Scriveteci, vi rispondiamo noi.</p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a
-                href="/contatti/"
-                className="bg-gradient-to-r from-mountain-pine to-mountain-wood text-white px-8 py-4 rounded-full font-bold hover:shadow-2xl transition-all duration-500 transform hover:scale-105"
-              >
-                Richiedi informazioni
-              </a>
-              <a
-                href={WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-gradient-to-r from-green-500 to-green-600 text-white px-8 py-4 rounded-full font-bold hover:shadow-2xl transition-all duration-500 transform hover:scale-105"
-              >
-                WhatsApp
-              </a>
-              <a
-                href={TELEFONO_HREF}
-                className="bg-gradient-to-r from-gray-800 to-gray-900 text-white px-8 py-4 rounded-full font-bold hover:shadow-2xl transition-all duration-500 transform hover:scale-105"
-              >
-                Chiama Ora
-              </a>
-            </div>
+        <p className="etichetta">Domande frequenti</p>
+        <h1 className="mt-4 font-serif text-[2.8rem] md:text-[4.4rem] leading-[1.02] text-inchiostro max-w-4xl">Tutto quello che c’è da sapere prima di partire.</h1>
+        <p className="mt-6 max-w-[60ch] text-[17px] leading-[1.75] text-cenere">Distanze, parcheggio, arrivo, dotazioni e prezzi: le risposte alle domande che ci fanno più spesso.</p>
+      </section>
+      <div className="mx-auto max-w-[1000px] px-5 md:px-[5vw] pb-20">
+        <FAQSection faqs={faqs} lang="it" />
+        <div className="mt-16 border-t border-linea pt-10">
+          <p className="font-serif text-[1.9rem] text-inchiostro">Avete altre domande?</p>
+          <p className="mt-2 text-cenere">Scriveteci: vi rispondiamo volentieri.</p>
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+            <a href="/contatti/" className="btn btn-primario">Richiedi informazioni</a>
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="btn btn-secondario text-inchiostro">WhatsApp</a>
+            <a href={TELEFONO_HREF} className="btn btn-secondario text-inchiostro">Chiama</a>
           </div>
         </div>
-      </section>
       </div>
-    </div>
+    </>
   );
 }

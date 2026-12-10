@@ -8,13 +8,15 @@ import RichDataGenerator, {
 } from '@/components/RichDataGenerator';
 import { Analytics } from '@vercel/analytics/next';
 import { WHATSAPP_URL, TELEFONO, TELEFONO_HREF } from '@/lib/contatti';
+import Rivela from '@/components/Rivela';
+import appartamentiData from '@/data/appartamenti.json';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://aprica-website.vercel.app';
 
 
 export const viewport: Viewport = {
-  themeColor: '#211D19',
-  colorScheme: 'dark',
+  themeColor: '#F7F5F0',
+  colorScheme: 'light',
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
@@ -24,24 +26,22 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Appartamenti Indipendenti Aprica | Chalet Holly-Wood - 20 Posti Letto',
+    default: 'Appartamenti vacanze ad Aprica | Chalet Holly-Wood',
     template: '%s | Chalet Holly-Wood',
   },
   description:
     'Appartamenti in affitto ad Aprica: due bilocali da 4 e due trilocali da 6 posti, 20 posti letto in tutto. A 800 m dalla funivia, con box auto privato, cucina completa, lavatrice e Wi-Fi. Prenotazione diretta senza commissioni.',
   keywords: [
-    'appartamenti indipendenti Aprica',
-    'casa vacanza indipendente Aprica',
-    'affitto indipendente Aprica',
-    'case vacanze Aprica',
-    'appartamenti Aprica',
-    'affitto Aprica',
-    'vacanze montagna Lombardia',
-    'sci Aprica',
-    'Valtellina',
-    '20 posti letto',
-    'box auto',
-    'vicino impianti',
+    'appartamenti vacanze Aprica',
+    'affitto appartamenti Aprica',
+    'case vacanza Aprica',
+    'chalet Aprica',
+    'appartamenti vicino impianti sci Aprica',
+    'appartamenti vacanze Valtellina',
+    'vacanze in montagna Aprica',
+    'appartamenti per famiglie Aprica',
+    'affitto appartamenti Aprica estate',
+    'affitto appartamenti Aprica inverno',
   ],
   authors: [{ name: 'Chalet Holly-Wood' }],
   creator: 'Chalet Holly-Wood',
@@ -60,9 +60,9 @@ export const metadata: Metadata = {
     canonical: '/',
   },
   openGraph: {
-    title: 'Appartamenti Indipendenti Aprica | Chalet Holly-Wood',
+    title: 'Chalet Holly-Wood – La montagna, con il piacere di sentirsi a casa',
     description:
-      'Bilocali e trilocali ad Aprica a 800 m dalla funivia, con box auto privato, cucina completa e Wi-Fi. Prenotazione diretta.',
+      'Quattro appartamenti vacanze ad Aprica, in Valtellina, per coppie, famiglie e gruppi fino a 20 ospiti. Box auto coperto, deposito sci, cucina attrezzata.',
     url: '/',
     siteName: 'Chalet Holly-Wood',
     locale: 'it_IT',
@@ -72,14 +72,14 @@ export const metadata: Metadata = {
         url: '/images/og-chalet-holly-wood.jpg',
         width: 1200,
         height: 630,
-        alt: 'Case Vacanze Chalet Holly-Wood',
+        alt: 'Chalet Holly-Wood, appartamenti vacanze ad Aprica',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Case Vacanze Chalet Holly-Wood',
-    description: '4 appartamenti per 20 posti ad Aprica. A 800m dagli impianti sciistici.',
+    title: 'Chalet Holly-Wood – Appartamenti vacanze ad Aprica',
+    description: 'Quattro appartamenti vacanze ad Aprica per coppie, famiglie e gruppi fino a 20 ospiti.',
     images: ['/images/og-chalet-holly-wood.jpg'],
   },
   robots: {
@@ -110,108 +110,79 @@ export default function RootLayout({
   return (
     <html lang="it">
       <head>
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         {/* Structured Data for AI and Search Engines */}
         <RichDataGenerator data={organizationSchema} data-testid="organization-schema" />
         <RichDataGenerator data={lodgingSchema} data-testid="lodging-schema" />
       </head>
       <body className="font-sans text-crema bg-notte antialiased">
+        <Rivela />
         {/* Semantic HTML5 Structure */}
-        <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-0 focus:left-0 bg-mountain-pine text-white px-4 py-2 z-50">
+        <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 bg-bosco text-white px-4 py-2 z-[60]">
           Vai al contenuto principale
         </a>
         
         <Header />
 
-        <main id="main-content" role="main">
+        <main id="main-content">
           {children}
         </main>
 
         <MobileActionBar />
 
-        <footer role="contentinfo" className="bg-notte-profonda text-crema border-t border-oro/40 pb-20 md:pb-0">
-          <div className="container mx-auto px-6 py-16">
-            <div className="grid md:grid-cols-4 gap-12 mb-12">
-              <section aria-labelledby="footer-about" className="md:col-span-1">
-                <div className="text-white mb-4">
-                  <img src="/images/brand/insegna-hollywood.webp" alt="Chalet Holly-Wood, case vacanza ad Aprica" width={1200} height={506} loading="lazy" className="w-64 md:w-72 h-auto drop-shadow-[0_8px_18px_rgba(0,0,0,0.55)]" />
-                </div>
-                <p className="text-crema/80 text-sm leading-relaxed">
-                  Bilocali e trilocali in affitto ad Aprica, a 800 m dalla funivia. 20 posti letto, box auto privato, prenotazione diretta.
-                </p>
-              </section>
-
-              <section aria-labelledby="footer-address">
-                <h3 id="footer-address" className="font-serif font-semibold mb-4 text-2xl text-oro">
-                  Dove Siamo
-                </h3>
-                <address className="not-italic text-crema/80 text-sm leading-relaxed">
-                  Via Valtellina 74<br />
-                  23031 Aprica (SO)<br />
-                  Lombardia, Italia
+        <footer className="su-scuro bg-antracite text-avorio pb-24 md:pb-0">
+          <div className="mx-auto max-w-[1400px] px-5 md:px-[5vw] py-16 md:py-20">
+            <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+              <div>
+                <p className="font-serif text-[2.2rem] leading-none">Chalet Holly-Wood</p>
+                <p className="mt-3 font-serif italic text-xl text-avorio/80">La montagna, con il piacere di sentirsi a casa.</p>
+                <address className="mt-6 not-italic text-sm leading-relaxed text-avorio/70">
+                  Via Valtellina 74<br />23031 Aprica (SO), Valtellina
                 </address>
-              </section>
+                <a href="/contatti/" className="btn btn-chiaro mt-8">Richiedi disponibilità</a>
+              </div>
 
-              <section aria-labelledby="footer-contacts">
-                <h3 id="footer-contacts" className="font-serif font-semibold mb-4 text-2xl text-oro">
-                  Contatti
-                </h3>
-                <ul className="space-y-3 text-sm">
-                  <li>
-                    <a
-                      href={TELEFONO_HREF}
-                      className="text-crema/80 hover:text-oro transition flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-oro/60 rounded px-1"
-                    >
-                      {TELEFONO}
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href="/contatti/"
-                      className="text-crema/80 hover:text-oro transition flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-oro/60 rounded px-1"
-                    >
-                      Richiesta informazioni
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href={WHATSAPP_URL}
-                      className="text-crema/80 hover:text-oro transition flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-oro/60 rounded px-1"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      WhatsApp
-                    </a>
-                  </li>
+              <nav aria-label="Esplora il sito">
+                <h2 className="etichetta !text-avorio/60">Esplora</h2>
+                <ul className="mt-4 space-y-2.5 text-[15px]">
+                  <li><a href="/" className="text-avorio/85 hover:text-white">Home</a></li>
+                  <li><a href="/appartamenti/" className="text-avorio/85 hover:text-white">Appartamenti</a></li>
+                  <li><a href="/aprica/" className="text-avorio/85 hover:text-white">Vivere Aprica</a></li>
+                  <li><a href="/galleria/" className="text-avorio/85 hover:text-white">Galleria</a></li>
+                  <li><a href="/faq/" className="text-avorio/85 hover:text-white">Domande frequenti</a></li>
+                  <li><a href="/#posizione" className="text-avorio/85 hover:text-white">Posizione</a></li>
                 </ul>
-              </section>
+              </nav>
 
-              <section aria-labelledby="footer-links">
-                <h3 id="footer-links" className="font-serif font-semibold mb-4 text-2xl text-oro">
-                  Esplora
-                </h3>
-                <ul className="space-y-3 text-sm">
-                  <li>
-                    <a href="/" className="text-crema/80 hover:text-oro transition focus:outline-none focus:ring-2 focus:ring-oro/60 rounded px-1">
-                      Home
-                    </a>
-                  </li>
-                  <li>
-                    <a href="/appartamenti" className="text-crema/80 hover:text-oro transition focus:outline-none focus:ring-2 focus:ring-oro/60 rounded px-1">
-                      Appartamenti
-                    </a>
-                  </li>
-                  <li>
-                    <a href="/faq" className="text-crema/80 hover:text-oro transition focus:outline-none focus:ring-2 focus:ring-oro/60 rounded px-1">
-                      FAQ
-                    </a>
-                  </li>
+              <nav aria-label="Gli appartamenti">
+                <h2 className="etichetta !text-avorio/60">Appartamenti</h2>
+                <ul className="mt-4 space-y-2.5 text-[15px]">
+                  {appartamentiData.appartamenti.map((a) => (
+                    <li key={a.slug}>
+                      <a href={`/appartamento/${a.slug}/`} className="text-avorio/85 hover:text-white">
+                        {a.nome.replace('Appartamento ', '')} <span className="text-avorio/50">· {a.postiLetto} ospiti</span>
+                      </a>
+                    </li>
+                  ))}
+                  <li><a href="/contatti/?appartamento=Intero%20chalet" className="text-avorio/85 hover:text-white">Intero chalet <span className="text-avorio/50">· 20 ospiti</span></a></li>
                 </ul>
-              </section>
+              </nav>
+
+              <div>
+                <h2 className="etichetta !text-avorio/60">Contatti</h2>
+                <ul className="mt-4 space-y-2.5 text-[15px]">
+                  <li><a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="text-avorio/85 hover:text-white">WhatsApp {TELEFONO}</a></li>
+                  <li><a href={TELEFONO_HREF} className="text-avorio/85 hover:text-white">Telefono {TELEFONO}</a></li>
+                  <li><a href="/contatti/" className="text-avorio/85 hover:text-white">Modulo di richiesta</a></li>
+                </ul>
+              </div>
             </div>
 
-            <div className="border-t border-oro/25 pt-8 text-center">
-              <p className="text-cenere text-sm">
-                &copy; {new Date().getFullYear()} Chalet Holly-Wood. Tutti i diritti riservati.
+            <div className="mt-14 flex flex-col gap-3 border-t border-white/15 pt-6 text-[13px] text-avorio/60 md:flex-row md:justify-between">
+              <p>&copy; {new Date().getFullYear()} Chalet Holly-Wood · Aprica (SO)</p>
+              <p className="flex gap-5">
+                <a href="/privacy/" className="hover:text-white">Privacy Policy</a>
+                <a href="/cookie/" className="hover:text-white">Cookie Policy</a>
               </p>
             </div>
           </div>

@@ -1,15 +1,14 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import ImageGallery from '@/components/ImageGallery';
 
 export const metadata: Metadata = {
-  title: 'Galleria Foto - Appartamenti Indipendenti Aprica',
+  title: 'Foto degli appartamenti vacanze ad Aprica',
   description: 'Le foto degli appartamenti dello Chalet Holly-Wood ad Aprica: interni, terrazze e panorama, d’inverno e d’estate.',
   alternates: {
     canonical: '/galleria/',
   },
   openGraph: {
-    title: 'Galleria Foto - Appartamenti Indipendenti Aprica',
+    title: 'Foto degli appartamenti vacanze ad Aprica | Chalet Holly-Wood',
     description: 'Interni, terrazze e panorama degli appartamenti dello Chalet Holly-Wood ad Aprica.',
     url: '/galleria/',
     type: 'website',
@@ -24,7 +23,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Galleria Foto - Appartamenti Indipendenti Aprica',
+    title: 'Foto degli appartamenti vacanze ad Aprica | Chalet Holly-Wood',
     description: 'Foto degli appartamenti dello Chalet Holly-Wood ad Aprica.',
     images: ['/images/intro/IMG_20251220_163427.jpg'],
   },
@@ -228,66 +227,29 @@ const allImages = [
 
 export default function GalleriaPage() {
   return (
-    <div className="min-h-screen">
-      {/* Hero Section with Background Image */}
-      <section className="relative bg-gradient-to-br from-mountain-pine via-mountain-wood to-mountain-pine text-white py-24 overflow-hidden">
-        {/* Background image */}
-        <div className="absolute inset-0">
-          <Image
-            src="/images/intro/IMG_20251220_163427.jpg"
-            alt="Galleria fotografica Chalet Holly-Wood"
-            fill
-            className="object-cover opacity-50"
-            priority
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-mountain-pine/70 via-mountain-pine/60 to-mountain-pine/80"></div>
-        </div>
-        
-        <div className="container mx-auto px-4 text-center relative z-10">
-          <div className="inline-block mb-4">
-            <span className="inline-flex items-center px-4 py-2 rounded-full bg-white/20 backdrop-blur-sm text-white text-sm font-semibold">
-              Galleria Fotografica
-            </span>
-          </div>
-          <h1 className="text-5xl md:text-6xl font-bold mb-6 drop-shadow-lg">
-            Galleria Fotografica
-          </h1>
-          <p className="text-xl text-gray-100 max-w-3xl mx-auto drop-shadow-md">
-            Interni, terrazze e il panorama dalle finestre, d’inverno e d’estate.
-          </p>
-        </div>
+    <>
+      <section className="mx-auto max-w-[1400px] px-5 md:px-[5vw] pt-36 md:pt-44 pb-12">
+        <nav aria-label="Percorso" className="mb-6 text-[13px] text-cenere">
+          <ol className="flex gap-2">
+            <li><a href="/" className="hover:text-inchiostro">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" className="text-inchiostro">Galleria</li>
+          </ol>
+        </nav>
+        <p className="etichetta">Galleria</p>
+        <h1 className="mt-4 font-serif text-[2.8rem] md:text-[4.4rem] leading-[1.02] text-inchiostro max-w-4xl">Il piacere di svegliarsi in montagna.</h1>
+        <p className="mt-6 max-w-[60ch] text-[17px] leading-[1.75] text-cenere">Interni, terrazze e il panorama dalle finestre, d’inverno e d’estate: le foto reali di Chalet Holly-Wood.</p>
       </section>
-
-      <div className="container mx-auto px-4 pb-12">
-        {/* Image Gallery */}
+      <div className="mx-auto max-w-[1400px] px-5 md:px-[5vw] pb-20">
         <ImageGallery images={allImages} />
-
-        {/* CTA */}
-        <div className="mt-16 text-center">
-          <div className="max-w-4xl mx-auto relative">
-            <div className="absolute inset-0 bg-gradient-to-r from-mountain-sunset via-mountain-wood to-mountain-pine opacity-10 blur-3xl rounded-3xl"></div>
-            <div className="relative glass border-2 border-white/20 rounded-3xl p-12 shadow-2xl">
-              <div className="inline-block mb-4">
-                <span className="inline-flex items-center px-4 py-2 rounded-full bg-mountain-sunset/20 text-mountain-sunset text-sm font-bold backdrop-blur-sm">
-                  Contatti
-                </span>
-              </div>
-              <h2 className="text-4xl font-bold mb-4 bg-gradient-to-r from-mountain-pine to-mountain-sunset bg-clip-text text-transparent">
-                Vi piace?
-              </h2>
-              <p className="text-xl mb-8 text-gray-700">
-                Guardate gli appartamenti uno per uno e scegliete quello giusto per voi.
-              </p>
-              <a
-                href="/appartamenti"
-                className="inline-block bg-gradient-to-r from-mountain-pine to-mountain-wood text-white px-8 py-4 rounded-full font-bold hover:shadow-2xl transition-all transform hover:scale-105 shadow-lg"
-              >
-                Scopri gli Appartamenti →
-              </a>
-            </div>
+        <div className="mt-16 flex flex-col items-start gap-4 border-t border-linea pt-10 sm:flex-row sm:items-center sm:justify-between">
+          <p className="font-serif text-[1.9rem] text-inchiostro">Vi piace? Scegliete il vostro appartamento.</p>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <a href="/appartamenti/" className="btn btn-secondario text-inchiostro">Scopri gli appartamenti</a>
+            <a href="/contatti/" className="btn btn-primario">Richiedi disponibilità</a>
           </div>
         </div>
       </div>
-    </div>
+    </>
   );
 }

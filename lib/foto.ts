@@ -1,0 +1,30 @@
+// Testi alternativi delle foto, usati da galleria e pagine appartamento.
+export const ALT_FOTO: Record<string, string> = {
+  '/images/foto-2026/soggiorno-trilocale-scala.webp': 'Soggiorno sotto le travi con la scala in legno e il muro in pietra',
+  '/images/foto-2026/cucina-trilocale.webp': 'Cucina sotto le travi in legno, con pensili cannettati e muro in pietra',
+  '/images/foto-2026/mansarda-camera-matrimoniale.webp': 'Camera matrimoniale in mansarda con travi in legno a vista',
+  '/images/foto-2026/mansarda-camera-dalla-porta.webp': 'Camera in mansarda con lucernario',
+  '/images/foto-2026/mansarda-cameretta.webp': 'Cameretta in mansarda con scrivania e letto singolo',
+  '/images/foto-2026/muro-pietra-dettaglio.webp': 'Dettaglio del muro in pietra antica',
+  '/images/foto-2026/cucina-trilocale-muro-pietra.webp': 'Cucina sotto le travi con il muro in pietra illuminato',
+  '/images/foto-2026/casa-luci-fiocchi-neve.webp': 'La casa in larice con la recinzione della terrazza decorata di luci a fiocco di neve',
+  '/images/foto-2026/notte-albero-natale.webp': 'La casa di sera, con l’albero di Natale e il braciere acceso sulla terrazza',
+  '/images/foto-2026/facciata-strada-sole.webp': 'La casa vista dalla strada, con i box auto in legno',
+  '/images/foto-2026/camera-matrimoniale-larice.webp': 'Camera matrimoniale con piumone alpino e armadio a specchio',
+  '/images/foto-2026/cucina-corridoio.webp': 'Cucina con frigorifero e dispensa',
+  '/images/foto-2026/cucina-isola-porte.webp': 'Cucina con penisola e mobile contenitore',
+  '/images/foto-2026/terrazza-fuoco-campanile.webp': 'Braciere acceso sulla terrazza con vista sul paese e sul campanile',
+  '/images/foto-2026/terrazza-fuoco-tramonto.webp': 'La terrazza al tramonto con le montagne innevate',
+  '/images/foto-2026/terrazza-luci-notte.webp': 'La terrazza illuminata la sera',
+  '/images/foto-2026/soggiorno-divano-balcone.webp': 'Soggiorno con divano e porta finestra sul balcone',
+  '/images/foto-2026/vista-dal-balcone.webp': 'Vista sul paese e sulle montagne dal balcone',
+  '/images/foto-2026/cucina-soggiorno.webp': 'Cucina e soggiorno con parquet in rovere',
+  '/images/foto-2026/tavolo-tv-muro-pietra.webp': 'Zona pranzo con TV e muro in pietra a vista',
+  '/images/foto-2026/cucina-pensili-legno.webp': 'Cucina con pensili in legno e piano a induzione',
+  '/images/foto-2026/cucina-muro-pietra.webp': 'Cucina e muro in pietra a vista',
+  '/images/foto-2026/casa-autunno-balconi.webp': 'La casa in larice con i balconi in legno, tra i boschi d’autunno',
+  '/images/esterni/terrazza-estate-relax.webp': 'Terrazza con salotto esterno e vista sulla valle',
+  '/images/esterni/esterno-terrazza-autunno.webp': 'La terrazza dello chalet in autunno',
+};
+
+export const altFoto = (src: string, fallback: string) => ALT_FOTO[src] ?? fallback;

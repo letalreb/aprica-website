@@ -4,7 +4,7 @@ import { useState } from 'react';
 
 import { WHATSAPP } from '@/lib/contatti';
 import DateInput from '@/components/DateInput';
-const APPARTAMENTI = ['Indifferente', 'Larice', 'Betulla', 'Cembro', 'Abete'];
+const APPARTAMENTI = ['Non ho preferenze', 'Larice', 'Betulla', 'Cembro', 'Abete', 'Intero chalet'];
 
 function fmt(d: string) {
   if (!d) return '';
@@ -18,13 +18,13 @@ export default function BookingBar() {
   const [partenza, setPartenza] = useState('');
   const [adulti, setAdulti] = useState(2);
   const [bambini, setBambini] = useState(0);
-  const [app, setApp] = useState('Indifferente');
+  const [app, setApp] = useState('Non ho preferenze');
 
   const testo = [
     'Buongiorno, vorrei sapere se è libero uno chalet Holly-Wood',
     arrivo || partenza ? `dal ${fmt(arrivo) || '…'} al ${fmt(partenza) || '…'}` : '',
     `per ${adulti} adult${adulti === 1 ? 'o' : 'i'}${bambini ? ` e ${bambini} bambin${bambini === 1 ? 'o' : 'i'}` : ''}`,
-    app !== 'Indifferente' ? `(appartamento ${app})` : '',
+    app !== 'Non ho preferenze' ? `(appartamento ${app})` : '',
   ]
     .filter(Boolean)
     .join(' ');
@@ -36,38 +36,38 @@ export default function BookingBar() {
 
   return (
     <form
-      className="relative z-10 -mt-12 md:-mt-11 mx-4 md:mx-[5vw] bg-white grid grid-cols-2 md:grid-cols-[1fr_1fr_0.8fr_0.8fr_1fr_auto] shadow-[0_24px_48px_-24px_rgba(42,36,32,0.45)]"
+      className="relative z-10 -mt-12 lg:-mt-11 mx-4 md:mx-[5vw] bg-white grid grid-cols-2 lg:grid-cols-[1fr_1fr_0.8fr_0.8fr_1fr_auto] shadow-[0_24px_48px_-24px_rgba(48,51,47,0.45)] max-w-[1400px] lg:mx-auto lg:w-[90vw]"
       onSubmit={(e) => {
         e.preventDefault();
         window.open(href, '_blank', 'noopener');
       }}
       aria-label="Richiesta di disponibilità"
     >
-      <label className={`${cella} border-r border-b md:border-b-0`}>
+      <label className={`${cella} border-r border-b lg:border-b-0`}>
         <span className={etichetta}>Arrivo</span>
         <DateInput className={campo} value={arrivo} min={new Date().toISOString().slice(0, 10)} onChange={(e) => setArrivo(e.target.value)} />
       </label>
-      <label className={`${cella} border-b md:border-b-0 md:border-r`}>
+      <label className={`${cella} border-b lg:border-b-0 lg:border-r`}>
         <span className={etichetta}>Partenza</span>
         <DateInput className={campo} value={partenza} min={arrivo || new Date().toISOString().slice(0, 10)} onChange={(e) => setPartenza(e.target.value)} />
       </label>
-      <label className={`${cella} border-r border-b md:border-b-0`}>
+      <label className={`${cella} border-r border-b lg:border-b-0`}>
         <span className={etichetta}>Adulti</span>
         <select className={campo} value={adulti} onChange={(e) => setAdulti(Number(e.target.value))}>
-          {[1, 2, 3, 4, 5, 6].map((n) => (
+          {Array.from({ length: 20 }, (_, i) => i + 1).map((n) => (
             <option key={n} value={n}>{n}</option>
           ))}
         </select>
       </label>
-      <label className={`${cella} border-b md:border-b-0 md:border-r`}>
+      <label className={`${cella} border-b lg:border-b-0 lg:border-r`}>
         <span className={etichetta}>Bambini</span>
         <select className={campo} value={bambini} onChange={(e) => setBambini(Number(e.target.value))}>
-          {[0, 1, 2, 3, 4].map((n) => (
+          {Array.from({ length: 11 }, (_, i) => i).map((n) => (
             <option key={n} value={n}>{n}</option>
           ))}
         </select>
       </label>
-      <label className={`${cella} col-span-2 md:col-span-1`}>
+      <label className={`${cella} col-span-2 lg:col-span-1`}>
         <span className={etichetta}>Appartamento</span>
         <select className={campo} value={app} onChange={(e) => setApp(e.target.value)}>
           {APPARTAMENTI.map((a) => (
@@ -77,9 +77,9 @@ export default function BookingBar() {
       </label>
       <button
         type="submit"
-        className="col-span-2 md:col-span-1 bg-oro hover:bg-oro-chiaro text-white px-8 py-4 text-[13px] tracking-[0.14em] uppercase"
+        className="btn btn-primario col-span-2 lg:col-span-1 !min-h-[64px]"
       >
-        Chiedi disponibilità
+        Chiedi su WhatsApp
       </button>
     </form>
   );

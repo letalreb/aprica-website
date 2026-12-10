@@ -1,15 +1,16 @@
-@import '@fontsource/eb-garamond/400.css';
-@import '@fontsource/eb-garamond/400-italic.css';
-@import '@fontsource/eb-garamond/500.css';
-@import '@fontsource/figtree/400.css';
-@import '@fontsource/figtree/600.css';
+@import '@fontsource/cormorant-garamond/500.css';
+@import '@fontsource/cormorant-garamond/500-italic.css';
+@import '@fontsource/cormorant-garamond/600.css';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 
 :root {
-  --foreground-rgb: 42, 36, 32;
+  --foreground-rgb: 48, 51, 47;
 }
 
 * {
@@ -22,7 +23,7 @@ html {
 
 body {
   color: rgb(var(--foreground-rgb));
-  background: #F6F2EB;
+  background: #F7F5F0;
   font-feature-settings: 'kern' 1;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -38,9 +39,9 @@ button,
 }
 
 /* Native-style press feedback: immediate scale-down while finger/pointer is down */
-a:active,
-button:active {
-  transform: scale(0.96);
+button:active,
+.btn:active {
+  transform: scale(0.97);
 }
 
 /* Safe-area insets for notched devices (iPhone) */
@@ -165,10 +166,14 @@ a, button {
 /* Enhanced focus states for keyboard navigation */
 a:focus-visible,
 button:focus-visible {
-  outline: 3px solid #D9A23B;
+  outline: 2px solid #34483D;
   outline-offset: 3px;
-  border-radius: 4px;
 }
+input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid #34483D;
+  outline-offset: 1px;
+}
+.su-scuro a:focus-visible, .su-scuro button:focus-visible { outline-color: #F7F5F0; }
 
 /* Ensure minimum touch target size (44x44px WCAG) */
 .touch-target {
@@ -210,26 +215,37 @@ button:focus-visible {
   }
 }
 
-/* Cornice dorata: il dettaglio ricorrente dello stile */
-.cornice { position: relative; }
-.cornice::after {
-  content: '';
-  position: absolute;
-  inset: 10px;
-  border: 1px solid rgba(212, 160, 74, 0.55);
-  pointer-events: none;
+/* Titoli in Cormorant Garamond */
+h1, h2, h3, .font-serif { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500 !important; font-synthesis: none; letter-spacing: -0.005em; }
+.bg-clip-text.text-transparent { background-image: none !important; color: #30332F !important; -webkit-text-fill-color: #30332F; }
+.etichetta { font-family: Inter, system-ui, sans-serif !important; font-size: 12px; font-weight: 500 !important; letter-spacing: .2em; text-transform: uppercase; color: #79634F; }
+
+/* Pulsanti */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; padding: .85rem 1.75rem; font-size: 13px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
+.btn-primario { background: #34483D; color: #fff; }
+.btn-primario:hover { background: #283830; }
+.btn-secondario { border: 1px solid currentColor; }
+.btn-secondario:hover { background: rgba(255,255,255,.12); }
+.btn-chiaro { background: #F7F5F0; color: #30332F; }
+.btn-chiaro:hover { background: #fff; }
+.link-freccia { display: inline-flex; gap: .4rem; font-size: 12.5px; font-weight: 500; letter-spacing: .1em; white-space: nowrap; text-transform: uppercase; color: #34483D; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+
+/* Pulsanti delle pagine interne ancora con le classi vecchie */
+.bg-green-500, .bg-green-600, .from-green-500 { background: #34483D !important; color: #fff !important; border-radius: 0 !important; }
+.bg-blue-500, .bg-blue-600, .bg-gray-800, .bg-gray-900, .from-blue-500, .from-gray-800 { background: transparent !important; color: #30332F !important; border: 1px solid #30332F !important; border-radius: 0 !important; }
+.hover\:bg-green-600:hover { background: #283830 !important; }
+.hover\:bg-blue-600:hover, .hover\:bg-gray-900:hover { background: #30332F !important; color: #F7F5F0 !important; }
+
+/* Ingresso discreto delle sezioni (solo con JS attivo e senza riduzione del movimento) */
+.js .rivela { opacity: 0; transform: translateY(14px); transition: opacity .8s ease, transform .8s cubic-bezier(0.16, 1, 0.3, 1); }
+.js .rivela.visibile { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .js .rivela { opacity: 1; transform: none; } }
+
+/* Zoom leggero delle foto nelle card */
+@media (hover: hover) and (pointer: fine) {
+  .zoom img { transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
+  .zoom:hover img { transform: scale(1.03); }
 }
-
-/* Titoli in EB Garamond, peso regolare */
-h1, h2, h3, .font-serif { font-family: 'EB Garamond', Georgia, serif; font-weight: 400 !important; font-synthesis: none; letter-spacing: -0.01em; }
-.bg-clip-text.text-transparent { background-image: none !important; color: #2A2420 !important; -webkit-text-fill-color: #2A2420; }
-.etichetta { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #9C5B2E; }
-
-/* Pulsanti contatto delle pagine interne nello stile del sito */
-.bg-green-500, .bg-green-600, .from-green-500 { background: #9C5B2E !important; color: #fff !important; border-radius: 0 !important; }
-.bg-blue-500, .bg-blue-600, .bg-gray-800, .bg-gray-900, .from-blue-500, .from-gray-800 { background: transparent !important; color: #2A2420 !important; border: 1px solid #2A2420 !important; border-radius: 0 !important; }
-.hover\:bg-green-600:hover { background: #B26B3A !important; }
-.hover\:bg-blue-600:hover, .hover\:bg-gray-900:hover { background: #2A2420 !important; color: #F6F2EB !important; }
 
 /* Campi data: icona calendario visibile e cliccabile su tutto il campo */
 .campo-data { position: relative; min-height: 3rem; }
@@ -237,3 +253,10 @@ h1, h2, h3, .font-serif { font-family: 'EB Garamond', Georgia, serif; font-weigh
   cursor: pointer;
   opacity: 0.7;
 }
+
+/* Pagine legali */
+.legale h2 { font-size: 1.8rem; color: #30332F; margin-top: 2.2rem; }
+.legale ul { list-style: disc; padding-left: 1.25rem; }
+.legale li { margin-top: .35rem; }
+.legale a { color: #34483D; text-decoration: underline; text-underline-offset: 3px; }
+.legale .dacompletare { background: #F4E7C9; color: #30332F; padding: 0 .3em; }
