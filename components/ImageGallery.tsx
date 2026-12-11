@@ -87,13 +87,13 @@ export default function ImageGallery({ images, title, max }: ImageGalleryProps) 
 
   return (
     <>
-      <section>
-        {title && <h3 className="font-serif text-[1.8rem] mb-6 text-inchiostro">{title}</h3>}
+      <div>
+        {title && <h3 className="mb-6">{title}</h3>}
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 md:gap-3">
           {visibili.map((image, index) => (
             <button
               key={index}
-              className="aspect-square overflow-hidden hover:opacity-90 transition-opacity cursor-pointer group"
+              className="cornice aspect-square cursor-pointer outline-offset-[-2px] transition-opacity hover:opacity-90"
               onClick={() => openLightbox(index)}
               type="button"
               aria-label={`Ingrandisci: ${getAlt(image, index)}`}
@@ -101,76 +101,72 @@ export default function ImageGallery({ images, title, max }: ImageGalleryProps) 
               <img
                 src={getSrc(image)}
                 alt={getAlt(image, index)}
-                loading="lazy"
-                className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
+                loading={index < 4 ? 'eager' : 'lazy'}
+                fetchPriority={index === 0 ? 'high' : undefined}
+                className="foto"
               />
             </button>
           ))}
         </div>
         {max && !tutte && images.length > max && (
-          <button type="button" onClick={() => setTutte(true)} className="btn btn-secondario mt-8 text-inchiostro">
+          <button type="button" onClick={() => setTutte(true)} className="btn btn-secondario mt-8 text-ink">
             Mostra tutte le {images.length} foto
           </button>
         )}
-      </section>
+      </div>
 
-      {/* Lightbox Modal */}
+      {/* Lightbox */}
       {selectedImage !== null && (
         <div
-          className="fixed inset-0 bg-black/95 z-50 flex items-center justify-center overscroll-contain pt-safe pb-safe"
+          className="su-scuro fixed inset-0 z-50 flex items-center justify-center overscroll-contain bg-ink pt-safe pb-safe"
           onClick={closeLightbox}
           onKeyDown={handleKeyDown}
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
           tabIndex={0}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Foto ingrandita"
         >
-          {/* Close Button */}
           <button
+            type="button"
             onClick={closeLightbox}
-            className="absolute top-4 right-4 text-white text-4xl font-light hover:text-gray-300 transition-colors z-10"
+            className="absolute right-3 top-3 z-10 flex h-12 w-12 items-center justify-center text-ondark transition-colors hover:bg-ink-2"
             aria-label="Chiudi"
           >
-            ×
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M6 6l12 12M18 6L6 18" /></svg>
           </button>
-
-          {/* Previous Button */}
           <button
+            type="button"
             onClick={(e) => {
               e.stopPropagation();
               goToPrevious();
             }}
-            className="absolute left-4 text-white text-5xl font-light hover:text-gray-300 transition-colors z-10"
-            aria-label="Immagine precedente"
+            className="absolute left-2 z-10 hidden h-12 w-12 items-center justify-center text-ondark transition-colors hover:bg-ink-2 sm:flex"
+            aria-label="Foto precedente"
           >
-            ‹
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M15 5l-7 7 7 7" /></svg>
           </button>
-
-          {/* Image */}
-          <div
-            className="max-w-7xl max-h-[90vh] mx-auto px-16"
-            onClick={(e) => e.stopPropagation()}
-          >
+          <figure className="max-h-full max-w-6xl px-4" onClick={(e) => e.stopPropagation()}>
             <img
               src={getSrc(images[selectedImage])}
               alt={getAlt(images[selectedImage], selectedImage)}
-              className="max-w-full max-h-[90vh] object-contain mx-auto brightness-105 contrast-110 saturate-110"
+              className="mx-auto max-h-[84vh] max-w-full object-contain"
             />
-            {/* Counter */}
-            <div className="text-white text-center mt-4 text-sm">
-              {selectedImage + 1} / {images.length}
-            </div>
-          </div>
-
-          {/* Next Button */}
+            <figcaption className="mt-4 text-center text-[length:var(--text-sm)] text-ondark-muted">
+              {getAlt(images[selectedImage], selectedImage)}, {selectedImage + 1} di {images.length}
+            </figcaption>
+          </figure>
           <button
+            type="button"
             onClick={(e) => {
               e.stopPropagation();
               goToNext();
             }}
-            className="absolute right-4 text-white text-5xl font-light hover:text-gray-300 transition-colors z-10"
-            aria-label="Immagine successiva"
+            className="absolute right-2 z-10 hidden h-12 w-12 items-center justify-center text-ondark transition-colors hover:bg-ink-2 sm:flex"
+            aria-label="Foto successiva"
           >
-            ›
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M9 5l7 7-7 7" /></svg>
           </button>
         </div>
       )}

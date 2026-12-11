@@ -7,7 +7,7 @@ type IconProps = {
 
 // Lavatrice & Lavastoviglie
 export const IconWasher = ({ className = "w-6 h-6", size = 24 }: IconProps) => (
-  <svg 
+  <svg aria-hidden="true"
     xmlns="http://www.w3.org/2000/svg" 
     viewBox="0 0 24 24" 
     fill="none" 
@@ -29,7 +29,7 @@ export const IconWasher = ({ className = "w-6 h-6", size = 24 }: IconProps) => (
 
 // Wi-Fi Veloce
 export const IconWifi = ({ className = "w-6 h-6", size = 24 }: IconProps) => (
-  <svg 
+  <svg aria-hidden="true"
     xmlns="http://www.w3.org/2000/svg" 
     viewBox="0 0 24 24" 
     fill="none" 
@@ -50,7 +50,7 @@ export const IconWifi = ({ className = "w-6 h-6", size = 24 }: IconProps) => (
 
 // Netflix & TV
 export const IconTv = ({ className = "w-6 h-6", size = 24 }: IconProps) => (
-  <svg 
+  <svg aria-hidden="true"
     xmlns="http://www.w3.org/2000/svg" 
     viewBox="0 0 24 24" 
     fill="none" 
@@ -71,7 +71,7 @@ export const IconTv = ({ className = "w-6 h-6", size = 24 }: IconProps) => (
 
 // Bagno Elegante
 export const IconShower = ({ className = "w-6 h-6", size = 24 }: IconProps) => (
-  <svg 
+  <svg aria-hidden="true"
     xmlns="http://www.w3.org/2000/svg" 
     viewBox="0 0 24 24" 
     fill="none" 
@@ -99,7 +99,7 @@ export const IconShower = ({ className = "w-6 h-6", size = 24 }: IconProps) => (
 
 // Garage Privato (Car)
 export const IconGarage = ({ className = "w-6 h-6", size = 24 }: IconProps) => (
-  <svg 
+  <svg aria-hidden="true"
     xmlns="http://www.w3.org/2000/svg" 
     viewBox="0 0 24 24" 
     fill="none" 
@@ -120,7 +120,7 @@ export const IconGarage = ({ className = "w-6 h-6", size = 24 }: IconProps) => (
 
 // Ski Room (Snowflake)
 export const IconSki = ({ className = "w-6 h-6", size = 24 }: IconProps) => (
-  <svg 
+  <svg aria-hidden="true"
     xmlns="http://www.w3.org/2000/svg" 
     viewBox="0 0 24 24" 
     fill="none" 
@@ -145,7 +145,7 @@ export const IconSki = ({ className = "w-6 h-6", size = 24 }: IconProps) => (
 
 // Check-in (Key)
 export const IconKey = ({ className = "w-6 h-6", size = 24 }: IconProps) => (
-  <svg 
+  <svg aria-hidden="true"
     xmlns="http://www.w3.org/2000/svg" 
     viewBox="0 0 24 24" 
     fill="none" 
@@ -165,7 +165,7 @@ export const IconKey = ({ className = "w-6 h-6", size = 24 }: IconProps) => (
 
 // Checkmark
 export const IconCheck = ({ className = "w-6 h-6", size = 24 }: IconProps) => (
-  <svg 
+  <svg aria-hidden="true"
     xmlns="http://www.w3.org/2000/svg" 
     viewBox="0 0 24 24" 
     fill="none" 

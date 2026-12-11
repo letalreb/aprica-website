@@ -9,32 +9,21 @@ type Apt = {
   image: string;
 };
 
-export default function CardAppartamento({ apt, titoloLivello = 3 }: { apt: Apt; titoloLivello?: 2 | 3 }) {
+export default function CardAppartamento({ apt, titoloLivello = 3, priorita = false }: { apt: Apt; titoloLivello?: 2 | 3; priorita?: boolean }) {
   const nome = apt.nome.replace(/^Appartamento\s+/i, '');
   const H = titoloLivello === 2 ? 'h2' : 'h3';
   return (
-    <article className="group flex flex-col bg-white border border-linea">
-      <a href={`/appartamento/${apt.slug}/`} className="zoom block overflow-hidden" tabIndex={-1} aria-hidden="true">
-        <img
-          src={apt.image}
-          alt=""
-          loading="lazy"
-          width={800}
-          height={1000}
-          className="aspect-[4/5] w-full object-cover"
-        />
-      </a>
-      <div className="flex flex-1 flex-col p-6">
-        <p className="etichetta">{apt.sottotitolo}</p>
-        <H className="mt-2 font-serif text-[2.1rem] leading-none text-inchiostro">{nome}</H>
-        <p className="mt-3 text-[15px] leading-relaxed text-cenere">{apt.breve}</p>
-        <p className="mt-4 border-t border-linea pt-4 text-[14px] text-inchiostro">
-          {apt.tipo} · {apt.superficieMq} m² · {apt.postiLetto} ospiti
-        </p>
-        <a href={`/appartamento/${apt.slug}/`} className="link-freccia mt-5 self-start" aria-label={`Scopri l’appartamento ${nome}`}>
-          Scopri l’appartamento <span aria-hidden="true">→</span>
-        </a>
+    <a href={`/appartamento/${apt.slug}/`} className="carta-link block h-full no-underline">
+      <div className="cornice aspect-[4/5]">
+        <img src={apt.image} alt={`${apt.nome}: interni`} loading={priorita ? 'eager' : 'lazy'} fetchPriority={priorita ? 'high' : undefined} width={800} height={1000} className="foto" />
       </div>
-    </article>
+      <H className="titolo-carta mt-5 !text-[length:var(--text-2xl)]">{nome}</H>
+      <p className="corsivo mt-1 text-muted">{apt.sottotitolo}</p>
+      <p className="mt-3 text-[15px] font-medium text-ink">
+        {apt.tipo} di {apt.superficieMq} m², fino a {apt.postiLetto} ospiti.
+      </p>
+      <p className="mt-2 text-[15px] leading-relaxed text-ink-2">{apt.breve}</p>
+      <span className="link mt-4 inline-block">Scopri l’appartamento</span>
+    </a>
   );
 }

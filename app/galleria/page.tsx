@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import ImageGallery from '@/components/ImageGallery';
+import Intestazione from '@/components/Intestazione';
 
 export const metadata: Metadata = {
   title: 'Foto degli appartamenti vacanze ad Aprica',
@@ -228,28 +229,25 @@ const allImages = [
 export default function GalleriaPage() {
   return (
     <>
-      <section className="mx-auto max-w-[1400px] px-5 md:px-[5vw] pt-36 md:pt-44 pb-12">
-        <nav aria-label="Percorso" className="mb-6 text-[13px] text-cenere">
-          <ol className="flex gap-2">
-            <li><a href="/" className="hover:text-inchiostro">Home</a></li>
-            <li aria-hidden="true">/</li>
-            <li aria-current="page" className="text-inchiostro">Galleria</li>
-          </ol>
-        </nav>
-        <p className="etichetta">Galleria</p>
-        <h1 className="mt-4 font-serif text-[2.8rem] md:text-[4.4rem] leading-[1.02] text-inchiostro max-w-4xl">Il piacere di svegliarsi in montagna.</h1>
-        <p className="mt-6 max-w-[60ch] text-[17px] leading-[1.75] text-cenere">Interni, terrazze e il panorama dalle finestre, d’inverno e d’estate: le foto reali di Chalet Holly-Wood.</p>
+      <Intestazione
+        percorso="Galleria"
+        titolo="Il piacere di svegliarsi in montagna"
+        riga="Interni, terrazze e il panorama dalle finestre, d’inverno e d’estate: le foto reali di Chalet Holly-Wood."
+      />
+      <section className="pb-[var(--section-gap)] pt-[var(--section-gap-s)]" aria-label="Foto">
+        <div className="container">
+          <ImageGallery images={allImages} />
+        </div>
       </section>
-      <div className="mx-auto max-w-[1400px] px-5 md:px-[5vw] pb-20">
-        <ImageGallery images={allImages} />
-        <div className="mt-16 flex flex-col items-start gap-4 border-t border-linea pt-10 sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-serif text-[1.9rem] text-inchiostro">Vi piace? Scegliete il vostro appartamento.</p>
+      <section className="sezione-s fascia-paper-2" aria-labelledby="dopo-foto">
+        <div className="container flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
+          <h2 id="dopo-foto">Scegliete il vostro appartamento</h2>
           <div className="flex flex-col gap-3 sm:flex-row">
-            <a href="/appartamenti/" className="btn btn-secondario text-inchiostro">Scopri gli appartamenti</a>
+            <a href="/appartamenti/" className="btn btn-secondario text-ink">Scopri gli appartamenti</a>
             <a href="/contatti/" className="btn btn-primario">Richiedi disponibilità</a>
           </div>
         </div>
-      </div>
+      </section>
     </>
   );
 }

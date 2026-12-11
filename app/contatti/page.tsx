@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import ContactForm from '@/components/ContactForm';
 import Mappa, { INDICAZIONI_URL } from '@/components/Mappa';
+import Intestazione from '@/components/Intestazione';
 import RichDataGenerator, { generateBreadcrumbSchema } from '@/components/RichDataGenerator';
 import { WHATSAPP_URL, TELEFONO, TELEFONO_HREF } from '@/lib/contatti';
 
@@ -11,57 +12,50 @@ export const metadata: Metadata = {
   alternates: { canonical: '/contatti/' },
 };
 
-const sezione = 'mx-auto max-w-[1400px] px-5 md:px-[5vw]';
 
 export default function ContattiPage() {
   return (
     <>
       <RichDataGenerator data={generateBreadcrumbSchema([{ name: 'Home', url: '/' }, { name: 'Contatti' }])} />
-      <section className={`${sezione} pt-36 md:pt-44 pb-24 grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20`}>
-        <div>
-          <nav aria-label="Percorso" className="mb-6 text-[13px] text-cenere">
-            <ol className="flex gap-2">
-              <li><a href="/" className="hover:text-inchiostro">Home</a></li>
-              <li aria-hidden="true">/</li>
-              <li aria-current="page" className="text-inchiostro">Contatti</li>
-            </ol>
-          </nav>
-          <p className="etichetta">Richiedi disponibilità</p>
-          <h1 className="mt-4 font-serif text-[2.8rem] md:text-[4.2rem] leading-[1.02] text-inchiostro">
-            La vostra prossima vacanza comincia da qui.
-          </h1>
-          <p className="mt-6 text-[17px] leading-[1.75] text-cenere max-w-[46ch]">
-            Raccontateci quando vorreste partire e quante persone sarete: vi aiuteremo a individuare l’appartamento più adatto
-            e vi invieremo una proposta personalizzata. La richiesta non è vincolante e non equivale a una prenotazione.
-          </p>
-          <dl className="mt-10 space-y-6 text-[15px]">
-            <div>
-              <dt className="etichetta">WhatsApp</dt>
-              <dd className="mt-1">
-                <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="text-lg text-inchiostro underline-offset-4 hover:underline">{TELEFONO}</a>
-              </dd>
-            </div>
-            <div>
-              <dt className="etichetta">Telefono</dt>
-              <dd className="mt-1">
-                <a href={TELEFONO_HREF} className="text-lg text-inchiostro underline-offset-4 hover:underline">{TELEFONO}</a>
-              </dd>
-            </div>
-            <div>
-              <dt className="etichetta">Indirizzo</dt>
-              <dd className="mt-1 text-lg text-inchiostro">Via Valtellina 74, 23031 Aprica (SO)</dd>
-              <dd className="mt-2">
-                <a href={INDICAZIONI_URL} target="_blank" rel="noopener noreferrer" className="link-freccia">
-                  Indicazioni stradali <span aria-hidden="true">→</span>
-                </a>
-              </dd>
-            </div>
-          </dl>
+      <Intestazione
+        percorso="Contatti"
+        titolo="Richiedi disponibilità"
+        riga="La vostra prossima vacanza comincia da qui."
+      />
+      <section className="pb-[var(--section-gap)] pt-[var(--section-gap-s)]" aria-label="Richiesta e recapiti">
+        <div className="container griglia gap-y-12">
+          <div className="col-span-12 lg:col-span-5">
+            <p className="testo">
+              Raccontateci quando vorreste partire e quante persone sarete: vi aiuteremo a individuare l’appartamento più adatto e
+              vi invieremo una proposta personalizzata. La richiesta non è vincolante e non equivale a una prenotazione.
+            </p>
+            <dl className="mt-10 border-t border-rule">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-rule py-4">
+                <dt className="text-muted">WhatsApp</dt>
+                <dd><a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="link whitespace-nowrap">{TELEFONO}</a></dd>
+              </div>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-rule py-4">
+                <dt className="text-muted">Telefono</dt>
+                <dd><a href={TELEFONO_HREF} className="link whitespace-nowrap">{TELEFONO}</a></dd>
+              </div>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-rule py-4">
+                <dt className="text-muted">Indirizzo</dt>
+                <dd className="text-right text-ink">Via Valtellina 74, 23031 Aprica (SO)</dd>
+              </div>
+            </dl>
+            <a href={INDICAZIONI_URL} target="_blank" rel="noopener noreferrer" className="link mt-6 inline-block">
+              Indicazioni stradali
+            </a>
+          </div>
+          <div className="col-span-12 lg:col-span-6 lg:col-start-7">
+            <ContactForm />
+          </div>
         </div>
-        <ContactForm />
       </section>
-      <section className={`${sezione} pb-24`} aria-label="Mappa">
-        <Mappa className="aspect-[4/3] md:aspect-[21/9]" />
+      <section className="pb-[var(--section-gap)]" aria-label="Mappa">
+        <div className="container">
+          <Mappa className="aspect-[4/3] md:aspect-[21/9]" />
+        </div>
       </section>
     </>
   );

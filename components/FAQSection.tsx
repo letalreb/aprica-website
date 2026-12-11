@@ -24,14 +24,14 @@ export default function FAQSection({ faqs, lang = 'it' }: FAQSectionProps) {
         <h2 id="faq-heading" className="sr-only">
           {lang === 'en' ? 'Frequently Asked Questions' : 'Domande frequenti'}
         </h2>
-        <div className="border-t border-linea">
+        <div className="border-t border-ink">
           {faqs.map((faq, index) => (
-            <details key={index} className="group border-b border-linea" open={index < 2}>
-              <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-6 [&::-webkit-details-marker]:hidden">
-                <h3 className="font-serif text-[1.6rem] leading-snug text-inchiostro md:text-[1.9rem]">{faq.question}</h3>
-                <span aria-hidden="true" className="mt-2 text-2xl leading-none text-bosco transition-transform group-open:rotate-45">+</span>
+            <details key={index} className="group border-b border-rule" open={index < 2}>
+              <summary className="flex min-h-[44px] cursor-pointer list-none items-start justify-between gap-6 py-6 [&::-webkit-details-marker]:hidden">
+                <h3>{faq.question}</h3>
+                <span aria-hidden="true" className="mt-1 text-2xl leading-none text-accent transition-transform group-open:rotate-45">+</span>
               </summary>
-              <p className="max-w-[64ch] pb-7 text-[16px] leading-[1.75] text-cenere">{faq.answer}</p>
+              <p className="testo max-w-[64ch] pb-7">{faq.answer}</p>
             </details>
           ))}
         </div>

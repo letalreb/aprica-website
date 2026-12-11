@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import FAQSection from '@/components/FAQSection';
 import locales from '@/locales/it.json';
 import { WHATSAPP_URL, TELEFONO_HREF } from '@/lib/contatti';
+import Intestazione from '@/components/Intestazione';
 
 export const metadata: Metadata = {
   title: 'Domande frequenti sugli appartamenti vacanze ad Aprica',
@@ -70,30 +71,31 @@ export default function FAQPage() {
 
   return (
     <>
-      <section className="mx-auto max-w-[1400px] px-5 md:px-[5vw] pt-36 md:pt-44 pb-12">
-        <nav aria-label="Percorso" className="mb-6 text-[13px] text-cenere">
-          <ol className="flex gap-2">
-            <li><a href="/" className="hover:text-inchiostro">Home</a></li>
-            <li aria-hidden="true">/</li>
-            <li aria-current="page" className="text-inchiostro">Domande frequenti</li>
-          </ol>
-        </nav>
-        <p className="etichetta">Domande frequenti</p>
-        <h1 className="mt-4 font-serif text-[2.8rem] md:text-[4.4rem] leading-[1.02] text-inchiostro max-w-4xl">Tutto quello che c’è da sapere prima di partire.</h1>
-        <p className="mt-6 max-w-[60ch] text-[17px] leading-[1.75] text-cenere">Distanze, parcheggio, arrivo, dotazioni e prezzi: le risposte alle domande che ci fanno più spesso.</p>
-      </section>
-      <div className="mx-auto max-w-[1000px] px-5 md:px-[5vw] pb-20">
-        <FAQSection faqs={faqs} lang="it" />
-        <div className="mt-16 border-t border-linea pt-10">
-          <p className="font-serif text-[1.9rem] text-inchiostro">Avete altre domande?</p>
-          <p className="mt-2 text-cenere">Scriveteci: vi rispondiamo volentieri.</p>
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <a href="/contatti/" className="btn btn-primario">Richiedi informazioni</a>
-            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="btn btn-secondario text-inchiostro">WhatsApp</a>
-            <a href={TELEFONO_HREF} className="btn btn-secondario text-inchiostro">Chiama</a>
+      <Intestazione
+        percorso="Domande frequenti"
+        titolo="Tutto quello che c’è da sapere prima di partire"
+        riga="Distanze, parcheggio, arrivo, dotazioni e prezzi: le risposte alle domande che ci fanno più spesso."
+      />
+      <section className="pb-[var(--section-gap)] pt-[var(--section-gap-s)]" aria-label="Domande e risposte">
+        <div className="container griglia">
+          <div className="col-span-12 lg:col-span-9 lg:col-start-4">
+            <FAQSection faqs={faqs} lang="it" />
           </div>
         </div>
-      </div>
+      </section>
+      <section className="sezione-s fascia-paper-2" aria-labelledby="altre-domande">
+        <div className="container flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
+          <div>
+            <h2 id="altre-domande">Avete altre domande?</h2>
+            <p className="testo mt-3">Scriveteci: vi rispondiamo volentieri.</p>
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <a href="/contatti/" className="btn btn-primario">Richiedi informazioni</a>
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="btn btn-secondario text-ink">WhatsApp</a>
+            <a href={TELEFONO_HREF} className="btn btn-secondario text-ink">Chiama</a>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

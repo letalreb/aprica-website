@@ -22,9 +22,9 @@ export default function PrivacyPage() {
 
       <h2>Titolare del trattamento</h2>
       <p>
-        <DC>[Nome e cognome o ragione sociale del titolare – da completare]</DC>, <DC>[indirizzo – da completare]</DC>,{' '}
-        <DC>[codice fiscale o partita IVA – da completare]</DC>. Contatti: telefono {TELEFONO}, email{' '}
-        <DC>[indirizzo email per le richieste privacy – da completare]</DC>.
+        <DC>[Nome e cognome o ragione sociale del titolare: da completare]</DC>, <DC>[indirizzo: da completare]</DC>,{' '}
+        <DC>[codice fiscale o partita IVA: da completare]</DC>. Contatti: telefono {TELEFONO}, email{' '}
+        <DC>[indirizzo email per le richieste privacy: da completare]</DC>.
       </p>
 
       <h2>Quali dati trattiamo</h2>

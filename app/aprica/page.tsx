@@ -8,7 +8,6 @@ export const metadata: Metadata = {
   alternates: { canonical: '/aprica/' },
 };
 
-const sezione = 'mx-auto max-w-[1400px] px-5 md:px-[5vw]';
 
 const inverno = [
   ['Sci per tutti', 'Circa 50 km di piste collegate, dalle facili per chi inizia alle più impegnative della Magnolta, con scuole sci e campi scuola per i bambini.'],
@@ -28,13 +27,13 @@ const dintorni = [
 
 function Blocco({ titolo, voci }: { titolo: string; voci: string[][] }) {
   return (
-    <section className="rivela border-t border-linea pt-10">
-      <h2 className="font-serif text-[2.2rem] md:text-[2.8rem] text-inchiostro">{titolo}</h2>
-      <dl className="mt-8 grid gap-8 md:grid-cols-2">
+    <section className="rivela griglia gap-y-8 border-t border-rule pt-10" aria-label={titolo}>
+      <h2 className="col-span-12 lg:col-span-4">{titolo}</h2>
+      <dl className="col-span-12 lg:col-span-8">
         {voci.map(([t, d]) => (
-          <div key={t}>
-            <dt className="font-serif text-[1.6rem] text-inchiostro">{t}</dt>
-            <dd className="mt-2 text-[16px] leading-[1.75] text-cenere">{d}</dd>
+          <div key={t} className="grid gap-2 border-b border-rule py-6 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-[var(--gap-columns)]">
+            <dt className="font-serif text-[length:var(--text-title)] text-ink">{t}</dt>
+            <dd className="testo">{d}</dd>
           </div>
         ))}
       </dl>
@@ -46,43 +45,52 @@ export default function ApricaPage() {
   return (
     <>
       <RichDataGenerator data={generateBreadcrumbSchema([{ name: 'Home', url: '/' }, { name: 'Vivere Aprica' }])} />
-      <section className="relative h-[70svh] min-h-[480px] overflow-hidden bg-antracite">
-        <img src="/images/foto-2026/terrazza-fuoco-tramonto.webp" alt="La terrazza dello chalet al tramonto, con le montagne innevate" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/40 to-black/65" aria-hidden="true" />
-        <div className={`${sezione} relative flex h-full flex-col justify-end pb-14 text-white`}>
-          <nav aria-label="Percorso" className="mb-6 text-[13px] text-white/80">
+      <section className="su-foto relative flex min-h-[100svh] flex-col justify-end overflow-hidden bg-ink" aria-labelledby="titolo-aprica">
+        <img src="/images/foto-2026/terrazza-fuoco-tramonto.webp" alt="La terrazza dello chalet al tramonto, con le montagne innevate" fetchPriority="high" className="foto absolute inset-0" />
+        <div className="velo absolute inset-0" aria-hidden="true" />
+        <div className="container relative pb-12 pt-40 md:pb-16">
+          <nav aria-label="Percorso" className="mb-8 text-[length:var(--text-sm)] text-ondark-muted">
             <ol className="flex gap-2">
-              <li><a href="/" className="hover:text-white">Home</a></li>
+              <li><a href="/" className="hover:text-ondark hover:underline">Home</a></li>
               <li aria-hidden="true">/</li>
-              <li aria-current="page" className="text-white">Vivere Aprica</li>
+              <li aria-current="page" className="text-ondark">Vivere Aprica</li>
             </ol>
           </nav>
-          <p className="etichetta !text-white/85">Aprica · Valtellina</p>
-          <h1 className="mt-3 font-serif text-[2.9rem] md:text-[5rem] leading-[1.0]">La montagna da vivere, con i propri tempi.</h1>
+          <h1 id="titolo-aprica">La montagna da vivere, con i propri tempi.</h1>
+          <p className="lead mt-5 !text-ondark">Cosa fare ad Aprica d’inverno e d’estate, a pochi passi dallo chalet.</p>
         </div>
       </section>
 
-      <div className={`${sezione} py-20 md:py-28 space-y-20`}>
-        <p className="rivela max-w-[60ch] text-[18px] leading-[1.8] text-cenere">
-          Aprica si trova tra la Valtellina e la Val Camonica, a circa 1.200 metri di quota. D’inverno è una stazione sciistica
-          adatta a tutti, d’estate un punto di partenza per sentieri, natura e bicicletta. Ecco qualche idea per le vostre
-          giornate.
-        </p>
-        <Blocco titolo="In inverno" voci={inverno} />
-        <Blocco titolo="In estate" voci={estate} />
-        <Blocco titolo="Nei dintorni" voci={dintorni} />
-        <p className="text-[14px] text-cenere">
-          Orari, aperture degli impianti e calendari delle attività cambiano di stagione in stagione: vi consigliamo di
-          verificarli prima della partenza sui siti ufficiali.
-        </p>
-        <div className="flex flex-col items-start gap-4 border-t border-linea pt-10 sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-serif text-[1.9rem] text-inchiostro">Il punto di partenza ideale? Una casa in montagna.</p>
+      <div className="sezione">
+        <div className="container space-y-20">
+          <div>
+          <p className="statement max-w-[24ch] !text-[length:var(--text-3xl)]">
+            Aprica si trova tra la Valtellina e la Val Camonica, a circa 1.200 metri di quota.
+          </p>
+          <p className="testo mt-6 max-w-[60ch]">
+            D’inverno è una stazione sciistica adatta a tutti, d’estate un punto di partenza per sentieri, natura e bicicletta.
+            Ecco qualche idea per le vostre giornate.
+          </p>
+          </div>
+          <Blocco titolo="In inverno" voci={inverno} />
+          <Blocco titolo="In estate" voci={estate} />
+          <Blocco titolo="Nei dintorni" voci={dintorni} />
+          <p className="nota">
+            Orari, aperture degli impianti e calendari delle attività cambiano di stagione in stagione: vi consigliamo di
+            verificarli prima della partenza sui siti ufficiali.
+          </p>
+        </div>
+      </div>
+
+      <section className="sezione-s fascia-paper-2" aria-labelledby="partenza">
+        <div className="container flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
+          <h2 id="partenza">Il punto di partenza: una casa in montagna</h2>
           <div className="flex flex-col gap-3 sm:flex-row">
-            <a href="/appartamenti/" className="btn btn-secondario text-inchiostro">Scopri gli appartamenti</a>
+            <a href="/appartamenti/" className="btn btn-secondario text-ink">Scopri gli appartamenti</a>
             <a href="/contatti/" className="btn btn-primario">Richiedi disponibilità</a>
           </div>
         </div>
-      </div>
+      </section>
     </>
   );
 }

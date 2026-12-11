@@ -30,28 +30,28 @@ export default function BookingBar() {
     .join(' ');
   const href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(testo + '. Grazie!')}`;
 
-  const campo = 'block w-full bg-transparent text-inchiostro font-semibold text-[15px] focus:outline-none';
-  const etichetta = 'block text-[11px] tracking-[0.14em] uppercase text-cenere mb-1';
-  const cella = 'px-5 py-4 border-linea';
+  const campo = 'campo';
+  const etichetta = 'etichetta-campo';
+  const cella = 'block min-w-0';
 
   return (
     <form
-      className="relative z-10 -mt-12 lg:-mt-11 mx-4 md:mx-[5vw] bg-white grid grid-cols-2 lg:grid-cols-[1fr_1fr_0.8fr_0.8fr_1fr_auto] shadow-[0_24px_48px_-24px_rgba(48,51,47,0.45)] max-w-[1400px] lg:mx-auto lg:w-[90vw]"
+      className="su-chiaro grid grid-cols-2 gap-x-4 gap-y-4 bg-paper p-5 text-ink md:p-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,0.7fr)_minmax(0,0.7fr)_minmax(0,1.1fr)_auto] lg:items-end"
       onSubmit={(e) => {
         e.preventDefault();
         window.open(href, '_blank', 'noopener');
       }}
       aria-label="Richiesta di disponibilità"
     >
-      <label className={`${cella} border-r border-b lg:border-b-0`}>
+      <label className={cella}>
         <span className={etichetta}>Arrivo</span>
         <DateInput className={campo} value={arrivo} min={new Date().toISOString().slice(0, 10)} onChange={(e) => setArrivo(e.target.value)} />
       </label>
-      <label className={`${cella} border-b lg:border-b-0 lg:border-r`}>
+      <label className={cella}>
         <span className={etichetta}>Partenza</span>
         <DateInput className={campo} value={partenza} min={arrivo || new Date().toISOString().slice(0, 10)} onChange={(e) => setPartenza(e.target.value)} />
       </label>
-      <label className={`${cella} border-r border-b lg:border-b-0`}>
+      <label className={cella}>
         <span className={etichetta}>Adulti</span>
         <select className={campo} value={adulti} onChange={(e) => setAdulti(Number(e.target.value))}>
           {Array.from({ length: 20 }, (_, i) => i + 1).map((n) => (
@@ -59,7 +59,7 @@ export default function BookingBar() {
           ))}
         </select>
       </label>
-      <label className={`${cella} border-b lg:border-b-0 lg:border-r`}>
+      <label className={cella}>
         <span className={etichetta}>Bambini</span>
         <select className={campo} value={bambini} onChange={(e) => setBambini(Number(e.target.value))}>
           {Array.from({ length: 11 }, (_, i) => i).map((n) => (
@@ -77,7 +77,7 @@ export default function BookingBar() {
       </label>
       <button
         type="submit"
-        className="btn btn-primario col-span-2 lg:col-span-1 !min-h-[64px]"
+        className="btn btn-primario col-span-2 lg:col-span-1 !min-h-[52px]"
       >
         Chiedi su WhatsApp
       </button>

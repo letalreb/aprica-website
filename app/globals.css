@@ -1,262 +1,148 @@
+/* Hallmark · shape: Photographic · genre: editorial · theme: brand · redesign: full
+ * paper: oklch(97% 0.007 89) · accent: oklch(38.1% 0.031 160) · display: Cormorant Garamond · body: Inter · hero: Poster (/), Ledge (/appartamento), Ledge (/aprica), Banner (/appartamenti), Banner (/galleria), Banner (/faq), Banner (/contatti), Banner (/privacy), Banner (/cookie) · nav: edge-aligned · footer: mast · signature: la facciata in larice contro il bosco d'autunno, a tutta pagina, con la richiesta di date sopra
+ * axes: ivory/serif/forest · posture: Poster · colour posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V3 · weakest: V, struttura vicina al sito precedente per scelta del proprietario (layout e testi approvati); variata con Poster, Figure delle distanze e chiusura con il modulo */
+/* Hallmark · dropped HomeSlideshow da / · 83: le foto superavano un terzo della pagina; restano tutte in /galleria/ */
+/* Hallmark · waive 23 · l'inchiostro antracite (oklch 31.7% 0.008 138) cade entro la distanza del verde bosco e le foto della casa hanno toni oliva · palette scelta dal proprietario nel brief; il campo d'accento è solo nei pulsanti, nei link e nella fascia verde */
+/* Hallmark · waive 83 · /galleria/ è la galleria fotografica · la pagina esiste per mostrare le foto */
+/* Hallmark · waive 44c · /appartamenti/, /galleria/, /faq/, /contatti/ usano la postura Banner (50-60% della schermata) · il primo contenuto (le case, le foto, le risposte, il modulo) deve comparire sopra la piega */
+/* Hallmark · dropped #posizione-heading · /appartamento: la posizione ora è una colonna della sezione Dotazioni, senza un id proprio */
+/* Hallmark · dropped esterno-terrazza-autunno.webp, terrazza-fuoco-campanile.webp, le foto della presentazione da / · 83: foto oltre un terzo della pagina; restano in /galleria/ */
+/* Hallmark · reworded i titoli figurati diventano la riga sotto il titolo semplice (es. "Quattro appartamenti. Un'unica idea di ospitalità." sotto "I nostri appartamenti") · 54 */
+/* Hallmark · copy: i testi sono del proprietario; spostati, non riscritti, salvo le righe elencate nella consegna */
 @import '@fontsource/cormorant-garamond/500.css';
 @import '@fontsource/cormorant-garamond/500-italic.css';
 @import '@fontsource/cormorant-garamond/600.css';
 @import '@fontsource/inter/400.css';
 @import '@fontsource/inter/500.css';
 @import '@fontsource/inter/600.css';
+@import "./tokens.css";
+
 @tailwind base;
+
+/* Hallmark base.css, dentro il layer base di Tailwind così viene dopo il Preflight e sotto le utility */
+@layer base {
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scrollbar-color: var(--color-muted) var(--color-paper); scroll-padding-top: var(--space-3xl); }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.55; -webkit-font-smoothing: antialiased; caret-color: var(--color-accent); }
+::selection { background: color-mix(in oklab, var(--color-accent) 22%, transparent); color: var(--color-ink); }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight, 700); font-synthesis: none; letter-spacing: var(--tracking-display); line-height: 1.05; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+h1 { max-width: 20ch; font-size: var(--text-display); } h2 { max-width: 30ch; font-size: var(--text-section); } h3 { max-width: 40ch; font-size: var(--text-title); line-height: 1.2; }
+.lead { font-size: var(--text-lead); line-height: 1.45; max-width: 52ch; }
+p { margin: 0; text-wrap: pretty; }
+p:not([class]) { max-width: 65ch; }
+img, video { max-width: 100%; height: auto; display: block; }
+svg { display: block; }
+[hidden] { display: none !important; }
+button, input, select, textarea { font: inherit; }
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); box-sizing: border-box; }
+.num, .figure, td.num { font-variant-numeric: tabular-nums; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[data-slot] { position: relative; overflow: hidden; background: linear-gradient(160deg, var(--color-paper-2, var(--color-paper)), var(--color-paper-3, var(--color-paper))); }
+[data-slot] > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+[data-slot]:has(> img) > :not(img):not([data-keep]) { display: none !important; }
+@media (max-width: 60rem) { :root { --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; --section-gap-l: 120px; } }
+@media (max-width: 40rem) { :root { --gutter: 16px; --section-gap-s: 56px; --section-gap: 72px; --section-gap-l: 96px; --gap-columns: 16px; } }
+@media (prefers-reduced-motion: reduce) { *:not(.keep-motion), *:not(.keep-motion)::before, *:not(.keep-motion)::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+}
 @tailwind components;
 @tailwind utilities;
 
+/* ---------- Ritmo e struttura ---------- */
+.sezione { padding-block: var(--section-gap); }
+.sezione-s { padding-block: var(--section-gap-s); }
+.sezione-l { padding-block: var(--section-gap-l); }
+.griglia { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); }
+.lead { color: var(--color-ink-2); }
+.nota { font-size: var(--text-sm); color: var(--color-muted); }
+.corsivo { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: var(--text-xl); line-height: 1.3; }
+.statement { font-family: var(--font-display); font-weight: 500; font-size: var(--text-display-s); line-height: 1.12; letter-spacing: var(--tracking-display); text-wrap: balance; }
+.testo p + p { margin-top: var(--space-md); }
+.testo { color: var(--color-ink-2); font-size: 1.0625rem; line-height: 1.7; }
 
-:root {
-  --foreground-rgb: 48, 51, 47;
+/* Fasce scure (antracite e verde bosco) */
+.su-scuro { color: var(--color-on-dark); }
+.su-scuro .lead, .su-scuro .testo, .su-scuro .nota { color: var(--color-on-dark-muted); }
+.su-scuro :focus-visible { outline-color: var(--color-focus-on-dark); }
+.su-foto :focus-visible { outline: 2px solid var(--color-focus-on-dark); outline-offset: 2px; box-shadow: 0 0 0 5px var(--color-ink); }
+.fascia-ink { background: var(--color-ink); }
+.fascia-accent { background: var(--color-accent); }
+.fascia-paper-2 { background: var(--color-paper-2); }
+
+/* ---------- Comandi ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs);
+  min-height: 48px; padding: 0 var(--space-lg); white-space: nowrap;
+  font-family: var(--font-body); font-size: var(--text-md); font-weight: 500; text-decoration: none;
+  border: 1px solid transparent; border-radius: 2px; cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
 }
-
-* {
-  scroll-behavior: smooth;
+.btn:active { transform: translateY(1px); }
+.btn:disabled, .btn[aria-disabled='true'] { background: var(--color-paper-2); color: var(--color-muted); border-color: var(--color-rule); cursor: not-allowed; transform: none; }
+.btn-primario { background: var(--color-accent); color: var(--color-accent-ink); }
+.btn-primario:hover { background: var(--color-accent-2); }
+.btn-chiaro { background: var(--color-paper); color: var(--color-ink); }
+.btn-chiaro:hover { background: var(--color-paper-3); }
+.btn-secondario { border-color: currentColor; color: inherit; background: transparent; }
+.btn-secondario:hover { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
+.su-scuro .btn-secondario:hover, .su-foto .btn-secondario:hover { background: var(--color-paper); border-color: var(--color-paper); color: var(--color-ink); }
+.link {
+  color: var(--color-accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em;
+  transition: color var(--dur-short) var(--ease-out), text-decoration-color var(--dur-short) var(--ease-out);
 }
+.link:hover { color: var(--color-accent-2); text-decoration-thickness: 2px; }
+.su-scuro .link { color: var(--color-on-dark); }
+/* Un pannello chiaro dentro una fascia scura torna ai colori della carta */
+.su-chiaro { color: var(--color-ink); }
+.su-chiaro .link { color: var(--color-accent); }
+.su-chiaro .lead, .su-chiaro .testo { color: var(--color-ink-2); }
+.su-chiaro :focus-visible { outline-color: var(--color-focus); }
 
-html {
-  -webkit-text-size-adjust: 100%;
+/* ---------- Campi ---------- */
+.campo {
+  width: 100%; min-height: 52px; padding: 0 var(--space-md);
+  background: var(--color-paper-3); color: var(--color-ink);
+  border: 1px solid var(--color-muted); border-radius: 2px;
+  transition: border-color var(--dur-short) var(--ease-out);
 }
+textarea.campo { padding-block: var(--space-sm); min-height: 128px; }
+.campo:hover { border-color: var(--color-ink); }
+.campo:focus-visible { outline: none; border-color: var(--color-accent); box-shadow: 0 0 0 2px var(--color-focus); }
+.campo:disabled { background: var(--color-paper-2); color: var(--color-muted); border-color: var(--color-rule); cursor: not-allowed; }
+.campo[aria-invalid='true'] { border-color: var(--color-error); }
+.etichetta-campo { display: block; margin-bottom: var(--space-xs); font-size: var(--text-sm); color: var(--color-ink-2); }
+.campo-data { cursor: pointer; }
+.campo-data::-webkit-calendar-picker-indicator { cursor: pointer; opacity: 0.7; }
 
-body {
-  color: rgb(var(--foreground-rgb));
-  background: #F7F5F0;
-  font-feature-settings: 'kern' 1;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  overscroll-behavior-y: none;
-}
+/* ---------- Foto ---------- */
+.foto { width: 100%; height: 100%; object-fit: cover; }
+.cornice { overflow: hidden; background: var(--color-paper-2); }
+.carta-link { transition: background-color var(--dur-short) var(--ease-out); }
+.carta-link:hover .titolo-carta { color: var(--color-accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+.titolo-carta { transition: color var(--dur-short) var(--ease-out); }
 
-/* Remove the gray flash Android/iOS show on tap so buttons feel native */
-a,
-button,
-[role='button'] {
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
-}
+/* Velatura sulle foto a tutta pagina */
+.su-foto { color: var(--color-on-dark); }
+.velo { background: linear-gradient(to top, var(--color-scrim) 0%, var(--color-scrim) 18%, var(--color-scrim-soft) 70%); }
+.velo-alto { background: linear-gradient(to bottom, var(--color-scrim-strong) 0%, var(--color-scrim) 55%, var(--color-scrim-soft) 100%); }
 
-/* Native-style press feedback: immediate scale-down while finger/pointer is down */
-button:active,
-.btn:active {
-  transform: scale(0.97);
-}
-
-/* Safe-area insets for notched devices (iPhone) */
-.pt-safe {
-  padding-top: env(safe-area-inset-top);
-}
-
-.pb-safe {
-  padding-bottom: env(safe-area-inset-bottom);
-}
-
-.mb-safe {
-  margin-bottom: env(safe-area-inset-bottom);
-}
-
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-  
-  .line-clamp-2 {
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-  
-  .line-clamp-3 {
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-}
-
-/* Custom animations */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(40px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes scaleIn {
-  from {
-    opacity: 0;
-    transform: scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes shimmer {
-  0% {
-    background-position: -1000px 0;
-  }
-  100% {
-    background-position: 1000px 0;
-  }
-}
-
-.animate-fadeIn {
-  animation: fadeIn 0.6s ease-out;
-}
-
-.animate-slideUp {
-  animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.animate-scaleIn {
-  animation: scaleIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* Glassmorphism effect */
-.glass {
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-}
-
-/* Elegant card hover effect */
-.card-elegant {
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* Guarded by (hover: hover) so touch devices don't get a "stuck" hover state after a tap */
-@media (hover: hover) and (pointer: fine) {
-  .card-elegant:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
-  }
-}
-
-.card-elegant:active {
-  transform: scale(0.98);
-}
-
-/* Smooth transitions for all interactive elements (transform gets a snappier duration for tap feedback) */
-a, button {
-  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-    color 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* Enhanced focus states for keyboard navigation */
-a:focus-visible,
-button:focus-visible {
-  outline: 2px solid #34483D;
-  outline-offset: 3px;
-}
-input:focus-visible, select:focus-visible, textarea:focus-visible {
-  outline: 2px solid #34483D;
-  outline-offset: 1px;
-}
-.su-scuro a:focus-visible, .su-scuro button:focus-visible { outline-color: #F7F5F0; }
-
-/* Ensure minimum touch target size (44x44px WCAG) */
-.touch-target {
-  min-width: 44px;
-  min-height: 44px;
-}
-
-/* Screen reader only content */
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border-width: 0;
-}
-
-.focus\:not-sr-only:focus {
-  position: static;
-  width: auto;
-  height: auto;
-  padding: inherit;
-  margin: inherit;
-  overflow: visible;
-  clip: auto;
-  white-space: normal;
-}
-
-
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-/* Titoli in Cormorant Garamond */
-h1, h2, h3, .font-serif { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500 !important; font-synthesis: none; letter-spacing: -0.005em; }
-.bg-clip-text.text-transparent { background-image: none !important; color: #30332F !important; -webkit-text-fill-color: #30332F; }
-.etichetta { font-family: Inter, system-ui, sans-serif !important; font-size: 12px; font-weight: 500 !important; letter-spacing: .2em; text-transform: uppercase; color: #79634F; }
-
-/* Pulsanti */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; padding: .85rem 1.75rem; font-size: 13px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
-.btn-primario { background: #34483D; color: #fff; }
-.btn-primario:hover { background: #283830; }
-.btn-secondario { border: 1px solid currentColor; }
-.btn-secondario:hover { background: rgba(255,255,255,.12); }
-.btn-chiaro { background: #F7F5F0; color: #30332F; }
-.btn-chiaro:hover { background: #fff; }
-.link-freccia { display: inline-flex; gap: .4rem; font-size: 12.5px; font-weight: 500; letter-spacing: .1em; white-space: nowrap; text-transform: uppercase; color: #34483D; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
-
-/* Pulsanti delle pagine interne ancora con le classi vecchie */
-.bg-green-500, .bg-green-600, .from-green-500 { background: #34483D !important; color: #fff !important; border-radius: 0 !important; }
-.bg-blue-500, .bg-blue-600, .bg-gray-800, .bg-gray-900, .from-blue-500, .from-gray-800 { background: transparent !important; color: #30332F !important; border: 1px solid #30332F !important; border-radius: 0 !important; }
-.hover\:bg-green-600:hover { background: #283830 !important; }
-.hover\:bg-blue-600:hover, .hover\:bg-gray-900:hover { background: #30332F !important; color: #F7F5F0 !important; }
-
-/* Ingresso discreto delle sezioni (solo con JS attivo e senza riduzione del movimento) */
-.js .rivela { opacity: 0; transform: translateY(14px); transition: opacity .8s ease, transform .8s cubic-bezier(0.16, 1, 0.3, 1); }
+/* ---------- Ingresso delle sezioni: un solo gesto, visibile senza script ---------- */
+.js .rivela { opacity: 0; transform: translateY(12px); transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out); }
 .js .rivela.visibile { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .js .rivela { opacity: 1; transform: none; } }
 
-/* Zoom leggero delle foto nelle card */
-@media (hover: hover) and (pointer: fine) {
-  .zoom img { transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
-  .zoom:hover img { transform: scale(1.03); }
-}
-
-/* Campi data: icona calendario visibile e cliccabile su tutto il campo */
-.campo-data { position: relative; min-height: 3rem; }
-.campo-data::-webkit-calendar-picker-indicator {
-  cursor: pointer;
-  opacity: 0.7;
-}
-
-/* Pagine legali */
-.legale h2 { font-size: 1.8rem; color: #30332F; margin-top: 2.2rem; }
+/* ---------- Pagine legali ---------- */
+.legale h2 { font-size: var(--text-xl); margin-top: var(--space-xl); }
 .legale ul { list-style: disc; padding-left: 1.25rem; }
-.legale li { margin-top: .35rem; }
-.legale a { color: #34483D; text-decoration: underline; text-underline-offset: 3px; }
-.legale .dacompletare { background: #F4E7C9; color: #30332F; padding: 0 .3em; }
+.legale li + li { margin-top: var(--space-xs); }
+.legale a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; }
+.legale .dacompletare { background: var(--color-paper-2); color: var(--color-ink); box-shadow: inset 0 -2px 0 var(--color-accent); padding: 0 0.25em; }
+
+/* ---------- Safe area per iPhone ---------- */
+@supports (padding: max(0px)) {
+  .pt-safe { padding-top: max(0px, env(safe-area-inset-top)); }
+  .pb-safe { padding-bottom: max(0px, env(safe-area-inset-bottom)); }
+}

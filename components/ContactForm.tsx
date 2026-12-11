@@ -43,9 +43,8 @@ async function invia(dati: Record<string, FormDataEntryValue>) {
   }
 }
 
-const campo =
-  'w-full bg-white border border-linea px-4 py-3 text-[15px] text-inchiostro placeholder:text-cenere/70 focus:outline-none focus:border-oro';
-const label = 'block text-[12px] uppercase tracking-[0.14em] text-cenere mb-2';
+const campo = 'campo';
+const label = 'etichetta-campo';
 
 export default function ContactForm({ appartamento = 'Non ho preferenze' }: { appartamento?: string }) {
   const [stato, setStato] = useState<Stato>('idle');
@@ -78,15 +77,15 @@ export default function ContactForm({ appartamento = 'Non ho preferenze' }: { ap
 
   if (stato === 'ok') {
     return (
-      <div className="bg-white text-inchiostro p-8 md:p-10 border border-linea">
+      <div className="su-chiaro bg-paper-3 text-ink p-8 md:p-10 border border-rule" role="status">
         <p className="font-serif text-3xl">Grazie, abbiamo ricevuto la vostra richiesta.</p>
-        <p className="mt-3 text-cenere">
+        <p className="mt-3 text-ink-2">
           Non è ancora una prenotazione: verifichiamo la disponibilità e vi inviamo una proposta personalizzata il prima possibile. Se avete fretta, scriveteci anche su WhatsApp.
         </p>
         <button
           type="button"
           onClick={() => setStato('idle')}
-          className="mt-6 text-[13px] uppercase tracking-[0.14em] text-oro underline underline-offset-4"
+          className="link mt-6"
         >
           Invia un’altra richiesta
         </button>
@@ -97,7 +96,7 @@ export default function ContactForm({ appartamento = 'Non ho preferenze' }: { ap
   return (
     <form
       onSubmit={onSubmit}
-      className="bg-white text-inchiostro p-6 md:p-10 border border-linea grid sm:grid-cols-2 gap-5"
+      className="su-chiaro bg-paper-3 text-ink p-6 md:p-10 border border-rule grid sm:grid-cols-2 gap-5"
       aria-label="Richiesta informazioni"
     >
       <div>
@@ -140,10 +139,10 @@ export default function ContactForm({ appartamento = 'Non ho preferenze' }: { ap
       {/* trappola per bot, invisibile alle persone */}
       <input type="text" name="_honey" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
 
-      <label className="sm:col-span-2 flex gap-3 items-start text-[14px] text-cenere">
-        <input type="checkbox" name="privacy" value="accettata" required className="mt-1 accent-[#9C5B2E]" />
+      <label className="sm:col-span-2 flex gap-3 items-start text-[14px] text-ink-2">
+        <input type="checkbox" name="privacy" value="accettata" required className="mt-1 h-5 w-5 shrink-0 accent-[var(--color-accent)]" />
         <span>
-          Ho letto l’<a href="/privacy/" target="_blank" className="underline underline-offset-2 text-inchiostro">informativa privacy</a> e acconsento al trattamento dei miei dati per ricevere una risposta a questa richiesta. *
+          Ho letto l’<a href="/privacy/" target="_blank" className="link">informativa privacy</a> e acconsento al trattamento dei miei dati per ricevere una risposta a questa richiesta. *
         </span>
       </label>
 
@@ -151,18 +150,18 @@ export default function ContactForm({ appartamento = 'Non ho preferenze' }: { ap
         <button
           type="submit"
           disabled={stato === 'invio'}
-          className="btn btn-primario disabled:opacity-60"
+          className="btn btn-primario"
         >
           {stato === 'invio' ? 'Invio…' : 'Richiedi disponibilità'}
         </button>
         {stato === 'errore' && (
-          <div className="text-[14px] text-[#A33A2B]" role="alert">
+          <div className="text-[15px] text-[var(--color-error)]" role="alert">
             <p>L’invio non è riuscito. Mandateci la stessa richiesta su WhatsApp, è già compilata:</p>
             <a
               href={testoWhatsApp(ultimi)}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-3 inline-flex bg-inchiostro text-white px-6 py-3 text-[13px] tracking-[0.14em] uppercase"
+              className="btn btn-primario mt-3"
             >
               Invia su WhatsApp
             </a>

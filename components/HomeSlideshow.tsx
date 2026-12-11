@@ -141,7 +141,7 @@ export default function HomeSlideshow() {
                 aria-current={i === current}
                 className="py-3"
               >
-                <span className={`block h-px transition-all ${i === current ? 'w-8 bg-oro' : 'w-4 bg-crema/35 hover:bg-crema/70'}`} />
+                <span className={`block h-px transition-colors ${i === current ? 'w-8 bg-oro' : 'w-4 bg-crema/35 hover:bg-crema/70'}`} />
               </button>
             ))}
           </div>
