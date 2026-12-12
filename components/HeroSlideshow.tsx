@@ -102,37 +102,35 @@ export default function HeroSlideshow() {
         })}
       </div>
 
-      <div className="absolute right-4 top-24 z-10 flex items-center gap-3 md:right-8">
-        <span className="whitespace-nowrap px-2 py-1 text-[length:var(--text-sm)] text-ondark" style={{ background: "var(--color-scrim-strong)" }} aria-live="polite">
-          {current + 1} / {slides.length}
-        </span>
-        <button
-          type="button"
-          onClick={() => setCurrent((c) => (c - 1 + slides.length) % slides.length)}
-          aria-label="Foto precedente"
-          className="flex h-10 w-10 items-center justify-center bg-paper text-ink transition-colors hover:bg-paper-3"
-        >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
-        </button>
-        <button
-          type="button"
-          onClick={() => setCurrent((c) => (c + 1) % slides.length)}
-          aria-label="Foto successiva"
-          className="flex h-10 w-10 items-center justify-center bg-paper text-ink transition-colors hover:bg-paper-3"
-        >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
-        </button>
+      {/* pallini sotto: uno per foto, più il tasto pausa */}
+      <div className="absolute inset-x-0 bottom-3 z-10 flex items-center justify-center gap-1 md:bottom-4">
+        {slides.map((s, i) => (
+          <button
+            key={s.src}
+            type="button"
+            onClick={() => setCurrent(i)}
+            aria-label={`Foto ${i + 1} di ${slides.length}: ${s.alt}`}
+            aria-current={i === current}
+            className="flex h-8 w-6 items-center justify-center"
+          >
+            <span
+              className={`block h-2.5 w-2.5 rounded-full border border-white transition-colors ${i === current ? 'bg-white' : 'bg-transparent hover:bg-white/60'}`}
+              style={{ boxShadow: '0 0 3px rgb(0 0 0 / .5)' }}
+            />
+          </button>
+        ))}
         {!reduced && (
           <button
             type="button"
             onClick={() => setPlaying((p) => !p)}
             aria-label={playing ? 'Metti in pausa le foto' : 'Riprendi le foto'}
-            className="flex h-10 w-10 items-center justify-center bg-paper text-ink transition-colors hover:bg-paper-3"
+            className="ml-2 flex h-8 w-8 items-center justify-center text-white"
+            style={{ filter: 'drop-shadow(0 0 3px rgb(0 0 0 / .6))' }}
           >
             {playing ? (
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" /><rect x="14" y="5" width="4" height="14" /></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" /><rect x="14" y="5" width="4" height="14" /></svg>
             ) : (
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5l12 7-12 7z" /></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5l12 7-12 7z" /></svg>
             )}
           </button>
         )}

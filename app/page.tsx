@@ -60,7 +60,7 @@ export default function HomePage() {
       <section className="su-foto relative flex min-h-[100svh] flex-col justify-end overflow-hidden bg-ink" aria-labelledby="titolo-home">
         <HeroSlideshow />
         <div className="velo absolute inset-0" aria-hidden="true" />
-        <div className="container relative pb-10 pt-40 md:pb-14">
+        <div className="container relative pb-14 pt-40 md:pb-20">
           <h1 id="titolo-home" className="max-w-[16ch]">La montagna, con il piacere di sentirsi a casa.</h1>
           <p className="lead mt-5 !text-ondark">
             Quattro appartamenti indipendenti ad Aprica, a pochi minuti a piedi dagli impianti.
