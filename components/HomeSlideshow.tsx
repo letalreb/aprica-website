@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 const slides = [
   { src: '/images/foto-2026/terrazza-fuoco-campanile.webp', caption: 'Il braciere in terrazza, con il campanile di fronte' },
+  { src: '/images/app1/IMG_20251128_095112.jpg', caption: 'La terrazza sotto la neve' },
   { src: '/images/foto-2026/soggiorno-divano-balcone.webp', caption: 'Il soggiorno con la porta sul balcone' },
   { src: '/images/foto-2026/vista-dal-balcone.webp', caption: 'La vista dal balcone' },
   { src: '/images/foto-2026/casa-autunno-balconi.webp', caption: 'La casa in autunno' },
@@ -65,22 +66,22 @@ export default function HomeSlideshow() {
       ref={ref}
       aria-roledescription="carosello"
       aria-label="Le foto più belle della casa"
-      className="py-16 md:py-24"
+      className="sezione"
       onKeyDown={(e) => {
         if (e.key === 'ArrowRight') manual(current + 1);
         if (e.key === 'ArrowLeft') manual(current - 1);
       }}
     >
-      <div className="container mx-auto px-6 md:px-12">
+      <div className="container">
         <div className="flex items-end justify-between gap-6 mb-8">
-          <h2 className="font-serif text-[2.6rem] md:text-6xl font-medium leading-[1.02]">La casa in foto</h2>
-          <a href="/galleria" className="hidden sm:inline text-oro font-semibold underline underline-offset-4 hover:text-oro-chiaro whitespace-nowrap">
+          <h2>La casa in foto</h2>
+          <a href="/galleria" className="link hidden whitespace-nowrap sm:inline">
             Tutta la galleria
           </a>
         </div>
 
         <div
-          className="relative aspect-[4/5] sm:aspect-[3/2] lg:aspect-[16/9] overflow-hidden bg-legno"
+          className="relative aspect-[4/5] sm:aspect-[3/2] lg:aspect-[16/9] overflow-hidden bg-ink"
           onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
           onTouchEnd={(e) => {
             const dx = e.changedTouches[0].clientX - touchX.current;
@@ -116,7 +117,7 @@ export default function HomeSlideshow() {
             type="button"
             onClick={() => manual(current - 1)}
             aria-label="Foto precedente"
-            className="absolute left-4 top-1/2 -translate-y-1/2 h-12 w-12 flex items-center justify-center bg-notte/60 border border-oro/50 text-crema hover:bg-notte/85 hover:text-oro"
+            className="absolute left-4 top-1/2 -translate-y-1/2 h-12 w-12 flex items-center justify-center bg-paper text-ink transition-colors hover:bg-paper-3"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
           </button>
@@ -124,7 +125,7 @@ export default function HomeSlideshow() {
             type="button"
             onClick={() => manual(current + 1)}
             aria-label="Foto successiva"
-            className="absolute right-4 top-1/2 -translate-y-1/2 h-12 w-12 flex items-center justify-center bg-notte/60 border border-oro/50 text-crema hover:bg-notte/85 hover:text-oro"
+            className="absolute right-4 top-1/2 -translate-y-1/2 h-12 w-12 flex items-center justify-center bg-paper text-ink transition-colors hover:bg-paper-3"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
           </button>
@@ -139,18 +140,18 @@ export default function HomeSlideshow() {
                 onClick={() => manual(i)}
                 aria-label={`Foto ${i + 1}: ${s.caption}`}
                 aria-current={i === current}
-                className="py-3"
+                className="px-1 py-5"
               >
-                <span className={`block h-px transition-colors ${i === current ? 'w-8 bg-oro' : 'w-4 bg-crema/35 hover:bg-crema/70'}`} />
+                <span className={`block h-0.5 w-6 transition-colors ${i === current ? 'bg-accent' : 'bg-rule hover:bg-muted'}`} />
               </button>
             ))}
           </div>
-          <div className="flex items-center gap-4 text-sm text-cenere">
+          <div className="flex items-center gap-4 text-[length:var(--text-sm)] text-muted">
             <span aria-live="polite">
               {current + 1} di {slides.length}
             </span>
             {!reduced && (
-              <button type="button" onClick={() => setPlaying((p) => !p)} className="underline underline-offset-4 hover:text-oro">
+              <button type="button" onClick={() => setPlaying((p) => !p)} className="link">
                 {playing ? 'Pausa' : 'Riprendi'}
               </button>
             )}

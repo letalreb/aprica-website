@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import appartamentiData from '@/data/appartamenti.json';
 import BookingBar from '@/components/BookingBar';
 import ContactForm from '@/components/ContactForm';
+import HomeSlideshow from '@/components/HomeSlideshow';
 import { WHATSAPP_URL, TELEFONO } from '@/lib/contatti';
 import { INDICAZIONI_URL } from '@/components/Mappa';
 
@@ -247,6 +248,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* La casa in foto: la presentazione animata richiesta dal proprietario */}
+      <HomeSlideshow />
 
       {/* 6. Comfort e dotazioni: righe */}
       <section className="sezione" aria-labelledby="dotazioni">
