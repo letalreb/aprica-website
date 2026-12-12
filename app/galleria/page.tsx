@@ -132,6 +132,18 @@ const allImages = [
     src: '/images/app2/IMG_20251220_152054.jpg',
     alt: 'Appartamento Cembro - Dettagli',
   },
+  {
+    src: '/images/app2/soggiorno-tv-cucina.jpg',
+    alt: 'Appartamento Cembro - Soggiorno con TV e cucina',
+  },
+  {
+    src: '/images/app2/magnolta-ingresso-scala.png',
+    alt: 'Appartamento Cembro - Ingresso con la scala in legno',
+  },
+  {
+    src: '/images/app2/magnolta-bagno.png',
+    alt: 'Appartamento Cembro - Bagno con doccia',
+  },
   
   // Appartamento Betulla (app3)
   {
@@ -171,6 +183,18 @@ const allImages = [
   {
     src: '/images/app4/IMG_20251220_152054.jpg',
     alt: 'Appartamento Abete - Dettagli interni',
+  },
+  {
+    src: '/images/app4/soggiorno-tv-cucina.jpg',
+    alt: 'Appartamento Abete - Soggiorno con TV e cucina',
+  },
+  {
+    src: '/images/app4/magnolta-ingresso-scala.png',
+    alt: 'Appartamento Abete - Ingresso con la scala in legno',
+  },
+  {
+    src: '/images/app4/magnolta-bagno.png',
+    alt: 'Appartamento Abete - Bagno con doccia',
   },
 ];
 
