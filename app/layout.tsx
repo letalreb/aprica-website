@@ -111,6 +111,8 @@ export default function RootLayout({
     <html lang="it">
       <head>
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        {/* Guida in testo semplice per gli assistenti AI */}
+        <link rel="alternate" type="text/plain" href="/llms.txt" title="Chalet Holly-Wood per assistenti AI" />
         {/* Structured Data for AI and Search Engines */}
         <RichDataGenerator data={organizationSchema} data-testid="organization-schema" />
         <RichDataGenerator data={lodgingSchema} data-testid="lodging-schema" />
