@@ -36,7 +36,7 @@ export default function BookingBar() {
 
   return (
     <form
-      className="su-chiaro grid grid-cols-2 gap-x-4 gap-y-4 bg-paper p-5 text-ink md:p-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,0.7fr)_minmax(0,0.7fr)_minmax(0,1.1fr)_auto] lg:items-end"
+      className="su-chiaro grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-x-4 gap-y-4 bg-paper p-5 text-ink md:p-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,0.7fr)_minmax(0,0.7fr)_minmax(0,1.1fr)_auto] lg:items-end"
       onSubmit={(e) => {
         e.preventDefault();
         window.open(href, '_blank', 'noopener');

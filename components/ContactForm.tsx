@@ -96,7 +96,7 @@ export default function ContactForm({ appartamento = 'Non ho preferenze' }: { ap
   return (
     <form
       onSubmit={onSubmit}
-      className="su-chiaro bg-paper-3 text-ink p-6 md:p-10 border border-rule grid sm:grid-cols-2 gap-5"
+      className="su-chiaro bg-paper-3 text-ink p-6 md:p-10 border border-rule grid grid-cols-[minmax(0,1fr)] sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-5"
       aria-label="Richiesta informazioni"
     >
       <div>
