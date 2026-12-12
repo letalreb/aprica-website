@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import appartamentiData from '@/data/appartamenti.json';
 import BookingBar from '@/components/BookingBar';
 import ContactForm from '@/components/ContactForm';
-import HomeSlideshow from '@/components/HomeSlideshow';
+import HeroSlideshow from '@/components/HeroSlideshow';
 import { WHATSAPP_URL, TELEFONO } from '@/lib/contatti';
 import { INDICAZIONI_URL } from '@/components/Mappa';
 
@@ -56,14 +56,9 @@ export default function HomePage() {
 
   return (
     <>
-      {/* 1. Poster: la casa contro il bosco, con la richiesta di date */}
+      {/* 1. Poster a tutto schermo: slideshow delle foto più belle, con la richiesta di date */}
       <section className="su-foto relative flex min-h-[100svh] flex-col justify-end overflow-hidden bg-ink" aria-labelledby="titolo-home">
-        <img
-          src="/images/foto-2026/casa-autunno-balconi.webp"
-          alt="La casa Chalet Holly-Wood in larice, con i balconi in legno, tra i boschi d’autunno di Aprica"
-          fetchPriority="high"
-          className="foto absolute inset-0 object-[center_38%]"
-        />
+        <HeroSlideshow />
         <div className="velo absolute inset-0" aria-hidden="true" />
         <div className="container relative pb-10 pt-40 md:pb-14">
           <h1 id="titolo-home" className="max-w-[16ch]">La montagna, con il piacere di sentirsi a casa.</h1>
@@ -78,9 +73,6 @@ export default function HomePage() {
           </p>
         </div>
       </section>
-
-      {/* Le foto più belle: la presentazione animata, subito dopo il poster */}
-      <HomeSlideshow />
 
       {/* 2. Lo chalet: il benvenuto e la casa */}
       <section className="sezione" aria-labelledby="benvenuti">
