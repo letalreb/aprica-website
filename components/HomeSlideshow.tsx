@@ -18,7 +18,7 @@ const slides: Slide[] = [
   { src: '/images/foto-2026/casa-autunno-balconi.webp', caption: 'La casa in autunno, con il bosco alle spalle' },
   { src: '/images/foto-2026/mansarda-camera-matrimoniale.webp', caption: 'La camera sotto le travi' },
   { src: '/images/foto-2026/terrazza-fuoco-tramonto.webp', caption: 'La terrazza al tramonto' },
-  { src: '/images/foto-2026/soggiorno-trilocale-scala.webp', caption: 'Il soggiorno di Cembro, con la scala in legno' },
+  { src: '/images/foto-2026/soggiorno-trilocale-scala.webp', caption: 'Il soggiorno di Abete, con la scala in legno' },
   { src: '/images/esterni/terrazza-estate-relax.webp', caption: 'La terrazza d’estate' },
   { src: '/images/foto-2026/cucina-trilocale-muro-pietra.webp', caption: 'La cucina sotto le travi, con il muro in pietra' },
   { src: '/images/foto-2026/vista-dal-balcone.webp', caption: 'La vista dal balcone' },
