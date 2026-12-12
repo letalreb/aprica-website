@@ -2,10 +2,17 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-const slides = [
+type Slide = { src: string; caption: string; video?: string };
+
+const slides: Slide[] = [
   { src: '/images/foto-2026/terrazza-fuoco-campanile.webp', caption: 'Il braciere in terrazza, con il campanile di fronte' },
   { src: '/images/app1/IMG_20251128_095112.jpg', caption: 'La terrazza sotto la neve' },
   { src: '/images/foto-2026/soggiorno-divano-balcone.webp', caption: 'Il soggiorno con la porta sul balcone' },
+  {
+    src: '/videos/divano-letto-larice-poster.jpg',
+    video: '/videos/divano-letto-larice.mp4',
+    caption: 'Il divano letto del soggiorno, aperto in pochi secondi',
+  },
   { src: '/images/foto-2026/vista-dal-balcone.webp', caption: 'La vista dal balcone' },
   { src: '/images/foto-2026/casa-autunno-balconi.webp', caption: 'La casa in autunno' },
   { src: '/images/foto-2026/cucina-soggiorno.webp', caption: 'Cucina e soggiorno' },
@@ -21,6 +28,7 @@ const slides = [
 ];
 
 const INTERVAL = 5500;
+const VIDEO_INTERVAL = 7000;
 
 export default function HomeSlideshow() {
   const [current, setCurrent] = useState(0);
@@ -52,7 +60,7 @@ export default function HomeSlideshow() {
 
   useEffect(() => {
     if (!auto) return;
-    const id = setTimeout(() => go(current + 1), INTERVAL);
+    const id = setTimeout(() => go(current + 1), slides[current].video ? VIDEO_INTERVAL : INTERVAL);
     return () => clearTimeout(id);
   }, [auto, current, go]);
 
@@ -100,12 +108,16 @@ export default function HomeSlideshow() {
                   <>
                     {/* sfondo sfocato: le foto verticali non vengono tagliate */}
                     <img src={s.src} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover blur-2xl scale-110 brightness-[.45]" />
-                    <img
-                      src={s.src}
-                      alt={s.caption}
-                      loading={i === 0 ? 'eager' : 'lazy'}
-                      className="relative h-full w-full object-contain"
-                    />
+                    {s.video ? (
+                      <SlideVideo src={s.video} poster={s.src} label={s.caption} active={i === current} still={reduced} />
+                    ) : (
+                      <img
+                        src={s.src}
+                        alt={s.caption}
+                        loading={i === 0 ? 'eager' : 'lazy'}
+                        className="relative h-full w-full object-contain"
+                      />
+                    )}
                   </>
                 )}
               </figure>
@@ -159,5 +171,32 @@ export default function HomeSlideshow() {
         </div>
       </div>
     </section>
+  );
+}
+
+function SlideVideo({ src, poster, label, active, still }: { src: string; poster: string; label: string; active: boolean; still: boolean }) {
+  const v = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const el = v.current;
+    if (!el) return;
+    if (active && !still) {
+      el.currentTime = 0;
+      el.play().catch(() => {});
+    } else {
+      el.pause();
+    }
+  }, [active, still]);
+  return (
+    <video
+      ref={v}
+      src={src}
+      poster={poster}
+      aria-label={label}
+      muted
+      playsInline
+      preload="metadata"
+      controls={still}
+      className="relative h-full w-full object-contain"
+    />
   );
 }
