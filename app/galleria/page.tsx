@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/images/intro/IMG_20251220_163427.jpg',
+        url: '/images/og-chalet-holly-wood.jpg',
         width: 1200,
         height: 630,
         alt: 'Galleria foto Chalet Holly-Wood',
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Foto degli appartamenti vacanze ad Aprica | Chalet Holly-Wood',
     description: 'Foto degli appartamenti dello Chalet Holly-Wood ad Aprica.',
-    images: ['/images/intro/IMG_20251220_163427.jpg'],
+    images: ['/images/og-chalet-holly-wood.jpg'],
   },
 };
 
@@ -65,14 +65,6 @@ const allImages = [
     alt: 'Vista panoramica degli appartamenti - Chalet Holly-Wood',
   },
   {
-    src: '/images/intro/IMG_20251220_163424.jpg',
-    alt: 'Esterno e vista montagna - Chalet Holly-Wood',
-  },
-  {
-    src: '/images/intro/IMG_20251220_163427.jpg',
-    alt: 'Vista appartamenti con terrazzo - Chalet Holly-Wood',
-  },
-  {
     src: '/images/intro/IMG_20251220_163607.jpg',
     alt: 'Vista esterna struttura - Chalet Holly-Wood',
   },
@@ -107,10 +99,6 @@ const allImages = [
     alt: 'Appartamento Larice - Vista esterna',
   },
   {
-    src: '/images/app1/IMG_20251220_120620.jpg',
-    alt: 'Appartamento Larice - Soggiorno',
-  },
-  {
     src: '/images/app1/IMG_20251220_120627.jpg',
     alt: 'Appartamento Larice - Cucina',
   },
@@ -133,14 +121,6 @@ const allImages = [
   
   // Appartamento Cembro (app2)
   {
-    src: '/images/app2/IMG_20250831_120852.jpg',
-    alt: 'Appartamento Cembro - Vista panoramica',
-  },
-  {
-    src: '/images/app2/IMG_20251220_115211.jpg',
-    alt: 'Appartamento Cembro - Living',
-  },
-  {
     src: '/images/app2/IMG_20251220_144302.jpg',
     alt: 'Appartamento Cembro - Cucina attrezzata',
   },
@@ -149,20 +129,8 @@ const allImages = [
     alt: 'Appartamento Cembro - Zona giorno',
   },
   {
-    src: '/images/app2/IMG_20251220_151911.jpg',
-    alt: 'Appartamento Cembro - Camera matrimoniale',
-  },
-  {
     src: '/images/app2/IMG_20251220_152054.jpg',
     alt: 'Appartamento Cembro - Dettagli',
-  },
-  {
-    src: '/images/app2/IMG_20251220_163313.jpg',
-    alt: 'Appartamento Cembro - Balcone con vista',
-  },
-  {
-    src: '/images/app2/IMG_20251220_163424.jpg',
-    alt: 'Appartamento Cembro - Esterno',
   },
   
   // Appartamento Betulla (app3)
@@ -193,18 +161,6 @@ const allImages = [
   
   // Appartamento Abete (app4)
   {
-    src: '/images/app4/IMG_20250831_120821.jpg',
-    alt: 'Appartamento Abete - Vista esterna',
-  },
-  {
-    src: '/images/app4/IMG_20250831_120852.jpg',
-    alt: 'Appartamento Abete - Panorama montagne',
-  },
-  {
-    src: '/images/app4/IMG_20251220_115211.jpg',
-    alt: 'Appartamento Abete - Soggiorno',
-  },
-  {
     src: '/images/app4/IMG_20251220_144302.jpg',
     alt: 'Appartamento Abete - Cucina moderna',
   },
@@ -213,16 +169,8 @@ const allImages = [
     alt: 'Appartamento Abete - Living',
   },
   {
-    src: '/images/app4/IMG_20251220_151911.jpg',
-    alt: 'Appartamento Abete - Camera matrimoniale',
-  },
-  {
     src: '/images/app4/IMG_20251220_152054.jpg',
     alt: 'Appartamento Abete - Dettagli interni',
-  },
-  {
-    src: '/images/app4/IMG_20251220_163313.jpg',
-    alt: 'Appartamento Abete - Balcone',
   },
 ];
 
