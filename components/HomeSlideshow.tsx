@@ -5,26 +5,24 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 type Slide = { src: string; caption: string; video?: string };
 
 const slides: Slide[] = [
+  { src: '/images/foto-2026/notte-albero-natale.webp', caption: 'La casa la sera, con l’albero di Natale in terrazza' },
   { src: '/images/foto-2026/terrazza-fuoco-campanile.webp', caption: 'Il braciere in terrazza, con il campanile di fronte' },
-  { src: '/images/app1/IMG_20251128_095112.jpg', caption: 'La terrazza sotto la neve' },
-  { src: '/images/foto-2026/soggiorno-divano-balcone.webp', caption: 'Il soggiorno con la porta sul balcone' },
+  { src: '/images/foto-2026/camera-matrimoniale-larice.webp', caption: 'La camera matrimoniale di Larice' },
   {
     src: '/videos/divano-letto-larice-poster.jpg',
     video: '/videos/divano-letto-larice.mp4',
     caption: 'Il divano letto del soggiorno, aperto in pochi secondi',
   },
-  { src: '/images/foto-2026/vista-dal-balcone.webp', caption: 'La vista dal balcone' },
-  { src: '/images/foto-2026/casa-autunno-balconi.webp', caption: 'La casa in autunno' },
-  { src: '/images/foto-2026/cucina-soggiorno.webp', caption: 'Cucina e soggiorno' },
-  { src: '/images/foto-2026/tavolo-tv-muro-pietra.webp', caption: 'Il tavolo e il muro in pietra' },
-  { src: '/images/foto-2026/terrazza-fuoco-tramonto.webp', caption: 'La terrazza al tramonto' },
-  { src: '/images/foto-2026/cucina-pensili-legno.webp', caption: 'La cucina' },
-  { src: '/images/foto-2026/cucina-corridoio.webp', caption: 'La cucina, dal lato del frigorifero' },
-  { src: '/images/foto-2026/camera-matrimoniale-larice.webp', caption: 'La camera matrimoniale' },
-  { src: '/images/foto-2026/terrazza-luci-notte.webp', caption: 'La terrazza di sera' },
-  { src: '/images/esterni/terrazza-estate-relax.webp', caption: 'La terrazza d’estate' },
+  { src: '/images/app1/IMG_20251128_095112.jpg', caption: 'La terrazza sotto la neve' },
+  { src: '/images/foto-2026/soggiorno-dalla-cucina.webp', caption: 'Il soggiorno, dalla cucina' },
+  { src: '/images/foto-2026/casa-autunno-balconi.webp', caption: 'La casa in autunno, con il bosco alle spalle' },
   { src: '/images/foto-2026/mansarda-camera-matrimoniale.webp', caption: 'La camera sotto le travi' },
-  { src: '/images/foto-2026/cucina-trilocale.webp', caption: 'La cucina sotto le travi, con il muro in pietra' },
+  { src: '/images/foto-2026/terrazza-fuoco-tramonto.webp', caption: 'La terrazza al tramonto' },
+  { src: '/images/foto-2026/soggiorno-trilocale-scala.webp', caption: 'Il soggiorno di Cembro, con la scala in legno' },
+  { src: '/images/esterni/terrazza-estate-relax.webp', caption: 'La terrazza d’estate' },
+  { src: '/images/foto-2026/cucina-trilocale-muro-pietra.webp', caption: 'La cucina sotto le travi, con il muro in pietra' },
+  { src: '/images/foto-2026/vista-dal-balcone.webp', caption: 'La vista dal balcone' },
+  { src: '/images/foto-2026/casa-luci-fiocchi-neve.webp', caption: 'Il balcone con le luci di Natale' },
 ];
 
 const INTERVAL = 5500;
@@ -82,7 +80,7 @@ export default function HomeSlideshow() {
     >
       <div className="container">
         <div className="flex items-end justify-between gap-6 mb-8">
-          <h2>La casa in foto</h2>
+          <h2>Le foto più belle</h2>
           <a href="/galleria" className="link hidden whitespace-nowrap sm:inline">
             Tutta la galleria
           </a>
@@ -158,8 +156,8 @@ export default function HomeSlideshow() {
               </button>
             ))}
           </div>
-          <div className="flex items-center gap-4 text-[length:var(--text-sm)] text-muted">
-            <span aria-live="polite">
+          <div className="flex shrink-0 items-center gap-4 text-[length:var(--text-sm)] text-muted">
+            <span aria-live="polite" className="whitespace-nowrap">
               {current + 1} di {slides.length}
             </span>
             {!reduced && (

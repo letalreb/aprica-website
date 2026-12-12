@@ -79,6 +79,9 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Le foto più belle: la presentazione animata, subito dopo il poster */}
+      <HomeSlideshow />
+
       {/* 2. Lo chalet: il benvenuto e la casa */}
       <section className="sezione" aria-labelledby="benvenuti">
         <div className="container">
@@ -248,9 +251,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
-      {/* La casa in foto: la presentazione animata richiesta dal proprietario */}
-      <HomeSlideshow />
 
       {/* 6. Comfort e dotazioni: righe */}
       <section className="sezione" aria-labelledby="dotazioni">
