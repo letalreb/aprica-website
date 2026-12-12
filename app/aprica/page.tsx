@@ -10,30 +10,55 @@ export const metadata: Metadata = {
 
 
 const inverno = [
-  ['Sci per tutti', 'Circa 50 km di piste collegate, dalle facili per chi inizia alle più impegnative della Magnolta, con scuole sci e campi scuola per i bambini.'],
+  ['Sci per tutti', 'Circa 50 km di piste collegate, dalle facili per chi inizia alle più impegnative della Magnolta, con scuole sci e campi scuola per i bambini.', 'Centro_del_paese_di_Aprica.jpg', 'Il centro di Aprica d’inverno'],
   ['Sci la sera', 'La Superpanoramica del Baradello è illuminata: una lunga discesa sotto le luci, quando il resto della giornata è già finito.'],
   ['Ciaspole e fondo', 'I boschi intorno al paese e la piana di Pian di Gembro si percorrono con le ciaspole o con gli sci da fondo.'],
 ];
 const estate = [
-  ['Sentieri e cabinovia', 'Passeggiate nei boschi e la cabinovia verso la Magnolta, per salire in quota anche con i bambini.'],
+  ['Sentieri e cabinovia', 'Passeggiate nei boschi e la cabinovia verso la Magnolta, per salire in quota anche con i bambini.', 'Panoramica_Aprica.jpg', 'Panoramica di Aprica e delle sue montagne'],
   ['Pian di Gembro', 'Una riserva naturale con una torbiera d’alta quota, da scoprire a piedi lungo il sentiero che la attraversa.'],
-  ['Osservatorio eco-faunistico', 'Un’area protetta dove osservare da vicino la fauna alpina, compresi gli orsi bruni. Le visite seguono gli orari dell’Osservatorio.'],
-  ['In bicicletta', 'Il Passo del Mortirolo, una delle salite più famose del ciclismo, e le strade della Valtellina per chi ama pedalare.'],
+  ['Osservatorio eco-faunistico', 'Un’area protetta dove osservare da vicino la fauna alpina, compresi gli orsi bruni. Le visite seguono gli orari dell’Osservatorio.', 'Eurasian_brown_bear_(Ursus_arctos_arctos)_female_1.jpg', 'Un orso bruno (foto d’archivio, non dell’Osservatorio)'],
+  ['In bicicletta', 'Il Passo del Mortirolo, una delle salite più famose del ciclismo, e le strade della Valtellina per chi ama pedalare.', 'Passo_del_Mortirolo.JPG', 'Il Passo del Mortirolo'],
 ];
 const dintorni = [
-  ['Trenino Rosso del Bernina', 'Da Tirano parte il Trenino Rosso, patrimonio UNESCO, che attraversa le Alpi fino in Svizzera.'],
-  ['La Valtellina', 'Paesi, vigneti terrazzati e cucina di montagna: pizzoccheri, sciatt e formaggi della valle.'],
+  ['Trenino Rosso del Bernina', 'Da Tirano parte il Trenino Rosso, patrimonio UNESCO, che attraversa le Alpi fino in Svizzera.', 'Brusio_spiral_viaduct.jpg', 'Il Trenino Rosso sul viadotto elicoidale di Brusio'],
+  ['La Valtellina', 'Paesi, vigneti terrazzati e cucina di montagna: pizzoccheri, sciatt e formaggi della valle.', 'Pizzoccheri_alla_Valtellinese3.jpg', 'Un piatto di pizzoccheri alla valtellinese'],
 ];
+
+// Foto a licenza libera da Wikimedia Commons, caricate dal file originale con il link alla pagina (autore e licenza).
+const commons = (file: string, w = 1200) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file)}?width=${w}`;
+const paginaCommons = (file: string) => `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file)}`;
 
 function Blocco({ titolo, voci }: { titolo: string; voci: string[][] }) {
   return (
     <section className="rivela griglia gap-y-8 border-t border-rule pt-10" aria-label={titolo}>
       <h2 className="col-span-12 lg:col-span-4">{titolo}</h2>
       <dl className="col-span-12 lg:col-span-8">
-        {voci.map(([t, d]) => (
+        {voci.map(([t, d, foto, alt]) => (
           <div key={t} className="grid gap-2 border-b border-rule py-6 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-[var(--gap-columns)]">
             <dt className="font-serif text-[length:var(--text-title)] text-ink">{t}</dt>
-            <dd className="testo">{d}</dd>
+            <dd className="testo">
+              {d}
+              {foto && (
+                <figure className="mt-5">
+                  <img
+                    src={commons(foto)}
+                    srcSet={`${commons(foto, 800)} 800w, ${commons(foto, 1200)} 1200w`}
+                    sizes="(min-width: 1024px) 40vw, 100vw"
+                    alt={alt}
+                    loading="lazy"
+                    referrerPolicy="no-referrer"
+                    className="aspect-[3/2] w-full object-cover bg-paper-2"
+                  />
+                  <figcaption className="mt-2 text-[length:var(--text-sm)] text-muted">
+                    {alt} · Foto:{' '}
+                    <a href={paginaCommons(foto)} target="_blank" rel="noopener noreferrer" className="underline hover:text-ink">
+                      Wikimedia Commons, autore e licenza
+                    </a>
+                  </figcaption>
+                </figure>
+              )}
+            </dd>
           </div>
         ))}
       </dl>
