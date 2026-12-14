@@ -201,7 +201,7 @@ export default function HomePage() {
           <div className="mt-10 flex flex-col gap-4 md:flex-row md:items-baseline md:justify-between">
             <p className="corsivo max-w-[40ch]">La comodità di una posizione centrale, con la montagna sempre a portata di mano.</p>
             <p className="text-ink-2">
-              <span className="mr-6">Via Valtellina 74, 23031 Aprica (SO)</span>
+              <span className="mr-6">Via Valtellina, 23031 Aprica (SO)</span>
               <a href={INDICAZIONI_URL} target="_blank" rel="noopener noreferrer" className="link whitespace-nowrap">
                 Indicazioni stradali
               </a>
@@ -311,7 +311,7 @@ export default function HomePage() {
             </div>
             <p className="corsivo mt-8">Vi aspettiamo ad Aprica!</p>
             <p className="mt-8 text-ondark-muted">
-              Via Valtellina 74, 23031 Aprica (SO)
+              Via Valtellina, 23031 Aprica (SO)
               <br />
               <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="link">
                 WhatsApp {TELEFONO}

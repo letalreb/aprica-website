@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 
-const INDIRIZZO = 'Via Valtellina 74, 23031 Aprica SO';
+const INDIRIZZO = 'Via Valtellina, 23031 Aprica SO';
 const q = encodeURIComponent(INDIRIZZO);
 export const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${q}`;
 export const INDICAZIONI_URL = `https://www.google.com/maps/dir/?api=1&destination=${q}`;
@@ -14,7 +14,7 @@ export default function Mappa({ className = 'aspect-[4/3]' }: { className?: stri
     <div className={`relative w-full overflow-hidden border border-rule bg-paper-2 ${className}`}>
       {attiva ? (
         <iframe
-          title="Mappa: Chalet Holly-Wood, Via Valtellina 74, Aprica"
+          title="Mappa: Chalet Holly-Wood, Via Valtellina, Aprica"
           src={`https://maps.google.com/maps?q=${q}&z=15&output=embed`}
           className="absolute inset-0 h-full w-full border-0"
           loading="lazy"
@@ -26,7 +26,7 @@ export default function Mappa({ className = 'aspect-[4/3]' }: { className?: stri
             <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z" />
             <circle cx="12" cy="9.5" r="2.5" />
           </svg>
-          <p className="font-serif text-[length:var(--text-2xl)] text-ink">Via Valtellina 74, Aprica</p>
+          <p className="font-serif text-[length:var(--text-2xl)] text-ink">Via Valtellina, Aprica</p>
           <button type="button" onClick={() => setAttiva(true)} className="btn btn-primario">
             Mostra la mappa
           </button>

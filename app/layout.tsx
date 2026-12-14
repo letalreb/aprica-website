@@ -141,7 +141,7 @@ export default function RootLayout({
               <div className="col-span-12 md:col-span-6 lg:col-span-3">
                 <h2 className="!text-[length:var(--text-md)] font-sans !font-medium !tracking-normal">Dove siamo</h2>
                 <address className="mt-4 not-italic leading-relaxed text-ondark-muted">
-                  Via Valtellina 74
+                  Via Valtellina
                   <br />
                   23031 Aprica (SO), Valtellina
                 </address>

@@ -20,7 +20,7 @@ Chalet Holly-Wood gestisce 4 appartamenti indipendenti per vacanze in montagna, 
 
 ## Contatti e posizione
 
-- Indirizzo: Via Valtellina 74, 23031 Aprica (SO), Lombardia, Italia.
+- Indirizzo: Via Valtellina, 23031 Aprica (SO), Lombardia, Italia.
 - Richiesta informazioni: modulo su https://aprica-website.vercel.app/contatti/
 - Telefono/WhatsApp: +39 328 438 4332
 - Distanza impianti sciistici: 800 metri, funivia Aprica-Magnolta.

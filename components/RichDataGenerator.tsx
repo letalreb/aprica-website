@@ -37,7 +37,7 @@ export function generateOrganizationSchema() {
 export function generateLodgingBusinessSchema(): LodgingBusiness {
   const address: PostalAddress = {
     '@type': 'PostalAddress',
-    streetAddress: 'Via Valtellina 74',
+    streetAddress: 'Via Valtellina',
     addressLocality: 'Aprica',
     addressRegion: 'SO',
     postalCode: '23031',
@@ -66,7 +66,7 @@ export function generateLodgingBusinessSchema(): LodgingBusiness {
       `${BASE_URL}/images/og-chalet-holly-wood.jpg`,
     ],
     address,
-    hasMap: 'https://www.google.com/maps/search/?api=1&query=Via%20Valtellina%2074%2C%2023031%20Aprica%20SO',
+    hasMap: 'https://www.google.com/maps/search/?api=1&query=Via%20Valtellina%2C%2023031%20Aprica%20SO',
     telephone: '+39-328-438-4332',
     amenityFeature: amenities,
     numberOfRooms: 4,
@@ -131,7 +131,7 @@ export function generateAccommodationSchema(
     amenityFeature: amenities,
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'Via Valtellina 74',
+      streetAddress: 'Via Valtellina',
       addressLocality: 'Aprica',
       addressRegion: 'SO',
       postalCode: '23031',

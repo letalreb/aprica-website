@@ -159,7 +159,7 @@ export default function AppartamentoPage({ params }: { params: { slug: string } 
           </div>
           <div className="col-span-12 lg:col-span-4 lg:col-start-9">
             <h2 className="!text-[length:var(--text-2xl)]">Dove si trova</h2>
-            <address className="mt-5 not-italic text-ink">Via Valtellina 74, 23031 Aprica (SO)</address>
+            <address className="mt-5 not-italic text-ink">Via Valtellina, 23031 Aprica (SO)</address>
             <p className="testo mt-3">A pochi passi dal centro di Aprica, con gli impianti di risalita comodamente raggiungibili.</p>
             <dl className="mt-6 border-t border-rule">
               {[

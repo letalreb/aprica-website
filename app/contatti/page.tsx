@@ -8,7 +8,7 @@ import { WHATSAPP_URL, TELEFONO, TELEFONO_HREF } from '@/lib/contatti';
 export const metadata: Metadata = {
   title: 'Richiedi disponibilità – Appartamenti vacanze ad Aprica',
   description:
-    'Richiedete la disponibilità degli appartamenti di Chalet Holly-Wood ad Aprica, o dell’intero chalet per gruppi fino a 20 ospiti: modulo, WhatsApp o telefono. Via Valtellina 74, Aprica (SO).',
+    'Richiedete la disponibilità degli appartamenti di Chalet Holly-Wood ad Aprica, o dell’intero chalet per gruppi fino a 20 ospiti: modulo, WhatsApp o telefono. Via Valtellina, Aprica (SO).',
   alternates: { canonical: '/contatti/' },
 };
 
@@ -40,7 +40,7 @@ export default function ContattiPage() {
               </div>
               <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-rule py-4">
                 <dt className="text-muted">Indirizzo</dt>
-                <dd className="text-right text-ink">Via Valtellina 74, 23031 Aprica (SO)</dd>
+                <dd className="text-right text-ink">Via Valtellina, 23031 Aprica (SO)</dd>
               </div>
             </dl>
             <a href={INDICAZIONI_URL} target="_blank" rel="noopener noreferrer" className="link mt-6 inline-block">
